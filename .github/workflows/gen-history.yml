@@ -14,11 +14,11 @@ concurrency:
 
 jobs:
   gen-history:
-    runs-on: ${{ vars.RUNNER_IMAGE || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNNER_IMAGE || 'ubuntu-24.04' }}
 
     steps:
     - name: Git checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
       with:
         fetch-depth: 0
 
