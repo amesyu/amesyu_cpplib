@@ -5,6 +5,8 @@
 
 /**
  * @brief 3 次元の点・ベクトル・平面
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 namespace geometry {
 struct Point3D {

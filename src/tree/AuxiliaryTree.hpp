@@ -5,6 +5,8 @@
 
 /**
  * @brief 補助木 (指定頂点と LCA からなる仮想木, 構築 O(k log k))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct AuxiliaryTree {
     struct Result {

@@ -4,6 +4,8 @@
 
 /**
  * @brief 行列 (加算・乗算とそれぞれの単位元を指定できる半環)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 namespace matrix_internal {
 template <class T> T add(T a, T b) {

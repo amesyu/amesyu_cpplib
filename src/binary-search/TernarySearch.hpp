@@ -4,6 +4,8 @@
 
 /**
  * @brief 三分探索 (閉区間上の単峰関数の最小点)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class T, class F, class Compare = std::less<>>
 T ternary_search(T l, T r, F f, Compare better = {}, int iterations = 100) {

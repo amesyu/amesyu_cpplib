@@ -4,6 +4,8 @@
 
 /**
  * @brief Suffix Array (SA-IS) / LCP Array
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  * @note Based on AtCoder Library (CC0 1.0)
  */
 namespace suffix_array_internal {

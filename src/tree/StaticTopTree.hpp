@@ -5,6 +5,8 @@
 
 /**
  * @brief Static Top Tree (木 DP の一点変更・全体再計算 O(log n))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 // DP::Path, DP::Point と以下の演算を用意する.
 // vertex(v), add_vertex(v, Point) は頂点に対応する Path を作る.

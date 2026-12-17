@@ -4,6 +4,8 @@
 
 /**
  * @brief Stern-Brocot Tree (正の既約分数, 経路は L / R のランレングス圧縮)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct SternBrocotTree {
     using Fraction = std::pair<long long, long long>;

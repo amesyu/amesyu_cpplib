@@ -5,6 +5,8 @@
 
 /**
  * @brief OR Convolution (長さは 2 冪)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class T> std::vector<T> or_convolution(std::vector<T> a, std::vector<T> b) {
     assert(a.size() == b.size());

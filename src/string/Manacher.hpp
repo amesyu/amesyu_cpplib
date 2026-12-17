@@ -4,6 +4,8 @@
 
 /**
  * @brief Manacher (中心 i/2 の最長回文の長さ, 2n-1 要素)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class Sequence> std::vector<int> manacher(const Sequence& s) {
     int n = s.size();

@@ -4,6 +4,8 @@
 
 /**
  * @brief XOR 基底 (非負整数)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class T = unsigned long long> struct XorBasis {
     int rank() const { return dim; }

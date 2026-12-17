@@ -4,6 +4,8 @@
 
 /**
  * @brief 部分集合・上位集合のゼータ変換とメビウス変換
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 namespace subset_internal {
 template <bool Superset, bool Inverse, class T> void transform(std::vector<T>& a) {

@@ -4,6 +4,8 @@
 
 /**
  * @brief 永続遅延セグメント木 (set / apply は新しい版を返す)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class S, S (*op)(S, S), S (*e)(), class F, S (*mapping)(F, S), F (*composition)(F, F),
           F (*id)()>

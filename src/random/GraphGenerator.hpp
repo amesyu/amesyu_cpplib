@@ -5,6 +5,8 @@
 
 /**
  * @brief 単純グラフ生成 (無向, 木, DAG, 二部, 平面)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct GraphGenerator {
     using Edges = TreeGenerator::Edges;

@@ -5,6 +5,8 @@
 
 /**
  * @brief Min-plus Convolution (片方が下に凸, または両方が上に凸)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 // b の差分が広義単調増加. O((n+m) log(n+m)).
 template <class T>

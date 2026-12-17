@@ -4,6 +4,8 @@
 
 /**
  * @brief Z Algorithm (各接尾辞と全体の最長共通接頭辞長)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class Sequence> std::vector<int> z_algorithm(const Sequence& s) {
     int n = s.size();

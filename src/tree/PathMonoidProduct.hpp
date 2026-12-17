@@ -6,6 +6,8 @@
 
 /**
  * @brief パス上のモノイド積 (HLD + セグメント木, 非可換対応, O(log² n))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class S, S (*op)(S, S), S (*e)(), class G = Graph> struct PathMonoidProduct {
     // HLD が隣接リストの順序を変更する.

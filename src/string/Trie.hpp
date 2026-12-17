@@ -4,6 +4,8 @@
 
 /**
  * @brief Trie (重複可, 文字列・接頭辞の個数)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct Trie {
     int insert(std::string_view s) {

@@ -5,6 +5,8 @@
 
 /**
  * @brief 木の生成 (辺リスト, 頂点ラベルはランダム)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct TreeGenerator {
     using Edges = std::vector<std::pair<int, int>>;

@@ -4,6 +4,8 @@
 
 /**
  * @brief Sqrt Tree (静的区間積, 構築 O(n log log n), クエリ O(1))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class S, S (*op)(S, S), S (*e)()> struct SqrtTree {
     explicit SqrtTree(const std::vector<S>& v) : a(v) {

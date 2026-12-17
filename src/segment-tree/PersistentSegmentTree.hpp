@@ -4,6 +4,8 @@
 
 /**
  * @brief 永続セグメント木 (一点更新・区間積, set は新しい版を返す)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class S, S (*op)(S, S), S (*e)()> struct persistent_segtree {
     explicit persistent_segtree(int n = 0) : n(n) { assert(n >= 0); }

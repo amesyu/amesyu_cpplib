@@ -4,6 +4,8 @@
 
 /**
  * @brief オイラーの φ 関数
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 inline long long euler_phi(long long n) {
     assert(n >= 1);

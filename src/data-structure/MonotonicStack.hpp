@@ -4,6 +4,8 @@
 
 /**
  * @brief 単調スタック (左右で最も近い, 自分より小さい要素の添字)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 // 存在しない場合は -1, n を返す.
 template <class T, class Compare = std::less<>>

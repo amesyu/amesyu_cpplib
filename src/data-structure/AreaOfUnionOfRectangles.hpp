@@ -7,6 +7,8 @@
 
 /**
  * @brief Area of Union of Rectangles (長方形の和集合の面積, O(n log n))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class T> struct IntervalUnion {
   private:

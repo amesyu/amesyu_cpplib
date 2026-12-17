@@ -5,6 +5,8 @@
 
 /**
  * @brief Dinic (最大流)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  * @note Based on AtCoder Library (CC0 1.0)
  */
 template <class Cap> struct mf_graph : flow_internal::residual_graph<Cap> {

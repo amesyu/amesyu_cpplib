@@ -4,6 +4,8 @@
 
 /**
  * @brief 疎な形式的冪級数の非負整数乗 (非零項数 k, O(nk))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 // mod は n 以上の素数. f g' = exponent f' g から係数を順に決める.
 template <class Mint>

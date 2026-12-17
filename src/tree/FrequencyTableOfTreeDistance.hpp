@@ -6,6 +6,8 @@
 
 /**
  * @brief 木の距離頻度表 (重心分解 + 畳み込み, O(n log² n))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 // ans[d] は距離 d の異なる頂点の非順序対の個数.
 template <class G> std::vector<long long> frequency_table_of_tree_distance(const G& g) {

@@ -5,6 +5,8 @@
 
 /**
  * @brief Range Mex Query (オフライン, O((n+q) log n))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct RangeMexQuery {
     explicit RangeMexQuery(const std::vector<int>& a) : a(a), queries(a.size() + 1) {}

@@ -4,8 +4,8 @@
 
 /**
  * @brief Lazy Segment Tree
- * @date 2026-12-17 15:07 (JST)
- * @commit a446912
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class S,
           S (*op)(S, S),

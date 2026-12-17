@@ -5,6 +5,8 @@
 
 /**
  * @brief Euler Tour (部分木を半開区間 [in[v],out[v]) に変換)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct EulerTour {
     std::vector<int> in, out, parent, depth, order;

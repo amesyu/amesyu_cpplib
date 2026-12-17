@@ -6,6 +6,8 @@
 
 /**
  * @brief 部分木の頂点積 (Euler Tour 順, 一点更新・部分木積 O(log n))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class S, S (*op)(S, S), S (*e)()> struct SubtreeProduct {
     template <class G>

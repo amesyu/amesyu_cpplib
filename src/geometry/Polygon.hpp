@@ -5,6 +5,8 @@
 
 /**
  * @brief 多角形 (符号付き面積・内外判定・凸性)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 namespace geometry {
 using Polygon = std::vector<Point>;

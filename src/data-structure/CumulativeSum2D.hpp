@@ -4,6 +4,8 @@
 
 /**
  * @brief 二次元累積和 ([x1,x2) × [y1,y2))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class T = long long> struct CumulativeSum2D {
     template <class U>

@@ -5,6 +5,8 @@
 
 /**
  * @brief 凸包 (反時計回り, O(n log n))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 namespace geometry {
 // Monotone Chain. keep_collinear=true で辺上の点を残す.

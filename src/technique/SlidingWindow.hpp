@@ -4,6 +4,8 @@
 
 /**
  * @brief スライド最小値 (比較関数を指定可, O(n))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class T, class Compare = std::less<>>
 std::vector<T> sliding_window(const std::vector<T>& a, int k, Compare better = {}) {

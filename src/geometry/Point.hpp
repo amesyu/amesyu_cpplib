@@ -4,6 +4,8 @@
 
 /**
  * @brief 2 次元の点・ベクトル
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 namespace geometry {
 using Real = long double;

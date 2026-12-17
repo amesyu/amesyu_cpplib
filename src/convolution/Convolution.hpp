@@ -6,6 +6,8 @@
 
 /**
  * @brief NTT 畳み込み (mod は素数, 変換長が mod-1 を割り切ること)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 namespace convolution_internal {
 template <class Mint> void ntt(std::vector<Mint>& a, bool inverse) {

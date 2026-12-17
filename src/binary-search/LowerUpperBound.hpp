@@ -4,6 +4,8 @@
 
 /**
  * @brief ソート済み列に対する lower_bound / upper_bound の添字
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 template <class Range, class T, class Compare = std::less<>>
 int lower_bound_index(const Range& a, const T& x, Compare comp = {}) {

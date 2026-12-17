@@ -4,6 +4,8 @@
 
 /**
  * @brief 最大流用の残余グラフ
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  * @note Based on AtCoder Library (CC0 1.0)
  */
 namespace flow_internal {

@@ -4,6 +4,8 @@
 
 /**
  * @brief Eertree (回文木, 節点 0 と 1 は長さ -1 と 0 の根)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct Eertree {
     struct Node {

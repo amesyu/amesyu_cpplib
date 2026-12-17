@@ -5,6 +5,8 @@
 
 /**
  * @brief Aho-Corasick (複数パターンの出現回数)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct AhoCorasick : private Trie {
     int add(std::string_view s) {

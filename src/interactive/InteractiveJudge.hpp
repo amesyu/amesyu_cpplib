@@ -4,6 +4,8 @@
 
 /**
  * @brief 対話問題用の入出力 (質問回数制限・ローカル実行対応)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 // "? payload" を送信して応答を 1 つ読む. local には模擬ジャッジを渡せる.
 template <class Reply = int> struct InteractiveJudge {

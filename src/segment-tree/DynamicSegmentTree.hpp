@@ -4,6 +4,8 @@
 
 /**
  * @brief Dynamic Segment Tree (AVL 木, 一点更新・区間積 O(log N), 空間 O(N))
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 // N は set された異なる座標数. 未設定の座標の値は e().
 template <class S, S (*op)(S, S), S (*e)(), std::integral Index = long long>

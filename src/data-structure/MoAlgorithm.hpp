@@ -4,6 +4,8 @@
 
 /**
  * @brief Mo's Algorithm (オフライン区間クエリ)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 struct MoAlgorithm {
     explicit MoAlgorithm(int n) : n(n) { assert(n >= 0); }

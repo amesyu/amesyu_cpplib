@@ -4,6 +4,8 @@
 
 /**
  * @brief Convex Hull Trick (傾きは広義単調減少, 最小値)
+ * @date 2026-12-17 16:11 (JST)
+ * @commit b06e13f
  */
 // query は O(log n), x が広義単調増加なら query_monotone が償却 O(1).
 template <class T = long long> struct ConvexHullTrick {
