@@ -68,7 +68,7 @@ struct lazy_segtree {
         return op(sml, smr);
     }
 
-    S all_prod() { return d[1]; }
+    S all_prod() const { return d[1]; }
 
     void apply(int p, F f) {
         assert(0 <= p && p < _n);
