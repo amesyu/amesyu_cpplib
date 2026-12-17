@@ -21,9 +21,7 @@ jobs:
       uses: actions/checkout@v4
       with:
         fetch-depth: 0
-
-    - name: Git pull
-      run: git pull origin ${GITHUB_REF_NAME}
+        ref: ${{ github.ref }}
 
     - name: Generate HISTORY.md and update @date / @commit
       run: python3 .github/scripts/gen_history.py > HISTORY.md

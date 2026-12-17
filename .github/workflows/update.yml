@@ -13,19 +13,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    permissions:
-      contents: write
-    if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
-    uses: ./.github/workflows/verify.yml
-    secrets: inherit
-
+  # @date / @commit と HISTORY.md を先に更新し, verify はその commit を含めた状態で行う
+  # (oj-verify docs は auto-history の commit も含めて最終更新日時を見るため)
   history:
     permissions:
       contents: write
-    needs: verify
-    if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch }}
     uses: ./.github/workflows/gen-history.yml
+    secrets: inherit
+
+  # PR でも実行する (timestamps の push は main のみ)
+  verify:
+    permissions:
+      contents: write
+    needs: history
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/verify.yml
     secrets: inherit
 
   finalize:
@@ -33,7 +36,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    needs: history
-    if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
+    needs: verify
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch }}
     uses: ./.github/workflows/gen-docs.yml
     secrets: inherit
