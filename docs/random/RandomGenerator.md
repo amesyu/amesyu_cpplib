@@ -3,7 +3,7 @@ title: "Xorshift64 (シード指定可, 乱数区間は [l,r))"
 documentation_of: //src/random/RandomGenerator.hpp
 ---
 
-0 以外のシードから再現可能な乱数列を生成します。`uniform(l, r)` は半開区間内の整数、`permutation(n)` は 0 から n − 1 のランダムな順列を返します。
+0 以外のシードから再現可能な乱数列を生成します。`uniform(l, r)` は半開区間内の整数 (`char` や `bool` を含む任意の整数型)、`permutation(n)` は 0 から n − 1 のランダムな順列を返します。
 
 ## 使用例
 

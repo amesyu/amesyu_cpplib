@@ -25,9 +25,11 @@ struct RandomGenerator {
         return state;
     }
 
+    // uniform_int_distribution は char, bool 等を受け付けないため 64 bit で生成して変換する.
     template <std::integral T> T uniform(T l, T r) {
         assert(l < r);
-        return std::uniform_int_distribution<T>(l, r - 1)(*this);
+        using W = std::conditional_t<std::is_signed_v<T>, long long, unsigned long long>;
+        return T(std::uniform_int_distribution<W>(l, W(r) - 1)(*this));
     }
 
     std::vector<int> permutation(int n) {
