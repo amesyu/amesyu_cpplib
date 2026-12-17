@@ -91,7 +91,7 @@
 | 包除原理 (f(mask) は選んだ集合の共通部分の大きさ) | [src/technique/InclusionExclusion.hpp](src/technique/InclusionExclusion.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | スライド最小値 (比較関数を指定可, O(n)) | [src/technique/SlidingWindow.hpp](src/technique/SlidingWindow.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 尺取り法 (各 l で条件を満たす最長の [l,r) の右端) | [src/technique/TwoPointers.hpp](src/technique/TwoPointers.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
-| Contest Template | [src/template/template.hpp](src/template/template.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
+| Contest Template | [src/template/template.hpp](src/template/template.hpp) | 2026-12-17 16:29 | [`36f6fdd`](https://github.com/amesyu/amesyu_cpplib/commit/36f6fdd81aaa4ec0b63a8f66992001f3063e2246) |
 | 補助木 (指定頂点と LCA からなる仮想木, 構築 O(k log k)) | [src/tree/AuxiliaryTree.hpp](src/tree/AuxiliaryTree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Cartesian Tree (最小値が根) | [src/tree/CartesianTree.hpp](src/tree/CartesianTree.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
 | Euler Tour (部分木を半開区間 [in[v],out[v]) に変換) | [src/tree/EulerTour.hpp](src/tree/EulerTour.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
@@ -1202,10 +1202,11 @@
 
 `src/template/template.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-17 16:29 | [`36f6fdd`](https://github.com/amesyu/amesyu_cpplib/commit/36f6fdd81aaa4ec0b63a8f66992001f3063e2246) | Keep GCC target and optimization settings compatible with oj-bundle |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
 </details>
