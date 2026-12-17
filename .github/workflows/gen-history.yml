@@ -5,13 +5,16 @@ on:
   workflow_dispatch:
   workflow_call:
 
+permissions:
+  contents: write
+
 concurrency:
   group: history-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   gen-history:
-    runs-on: ${{ vars.RUNNER_IMAGE }}
+    runs-on: ${{ vars.RUNNER_IMAGE || 'ubuntu-latest' }}
 
     steps:
     - name: Git checkout
