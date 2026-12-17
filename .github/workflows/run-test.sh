@@ -49,8 +49,10 @@ set +e
 
 set -e
 
-jq -n --arg target "${TARGET}" --arg date "${LAST_MODIFY_DATE}" \
-'.[$target] = $date' >> "./.verify-helper/timestamps.json"
+if [ "$EXIT_STATUS" -eq 0 ]; then
+    jq -n --arg target "$TARGET" --arg date "$LAST_MODIFY_DATE" \
+        '.[$target] = $date' >> .verify-helper/timestamps.json
+fi
 
 cat ".log-${PID}.txt"
 

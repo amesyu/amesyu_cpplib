@@ -1,0 +1,19 @@
+---
+title: "平面幾何一式"
+documentation_of: //src/geometry/Geometry2D.hpp
+---
+
+平面幾何の型と関数をまとめて読み込めます。`geometry` 名前空間で点、直線、線分、円、多角形、交点、凸包、直径を扱います。座標は `long double` で、`sign` の許容誤差は 1e-12 です。
+
+## 使用例
+
+```cpp
+#include "src/geometry/Geometry2D.hpp"
+
+int main() {
+    using namespace geometry;
+    Polygon h = convex_hull({ {0, 0}, {2, 0}, {2, 2}, {0, 2}, {1, 1}});
+    assert(area(h) == 4);
+    assert(contains(h, Point{1, 1}) == 1);
+}
+```

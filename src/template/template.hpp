@@ -1,8 +1,8 @@
 #pragma once
 #include <bits/stdc++.h>
 #include <cassert>
-#pragma GCC target("avx2")
-#pragma GCC optimize("O3,unroll-loops")
+_Pragma("GCC target(\"avx2\")")
+_Pragma("GCC optimize(\"O3,unroll-loops\")")
 
 /**
  * @brief Contest Template
