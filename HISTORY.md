@@ -54,11 +54,11 @@
 | 対話問題用の入出力 (質問回数制限・ローカル実行対応) | [src/interactive/InteractiveJudge.hpp](src/interactive/InteractiveJudge.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Baby-step Giant-step (a^x ≡ b mod m の最小の非負解, なければ -1) | [src/math/BabyStepGiantStep.hpp](src/math/BabyStepGiantStep.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Binomial Coefficient (二項係数, 素数 mod) | [src/math/Binom.hpp](src/math/Binom.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
-| Chinese Remainder Theorem (中国剰余定理) | [src/math/ChineseRemainderTheorem.hpp](src/math/ChineseRemainderTheorem.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
+| Chinese Remainder Theorem (中国剰余定理) | [src/math/ChineseRemainderTheorem.hpp](src/math/ChineseRemainderTheorem.hpp) | 2026-12-17 16:43 | [`9af20d1`](https://github.com/amesyu/amesyu_cpplib/commit/9af20d166d8f07b32e61071407675798c381533e) |
 | Sieve of Eratosthenes (最小素因数テーブル) | [src/math/Eratosthenes.hpp](src/math/Eratosthenes.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
 | オイラーの φ 関数 | [src/math/EulerPhi.hpp](src/math/EulerPhi.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Floor Sum | [src/math/FloorSum.hpp](src/math/FloorSum.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
-| Math (mod, pow, extended gcd) | [src/math/Math.hpp](src/math/Math.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
+| Math (mod, pow, extended gcd) | [src/math/Math.hpp](src/math/Math.hpp) | 2026-12-17 16:43 | [`9af20d1`](https://github.com/amesyu/amesyu_cpplib/commit/9af20d166d8f07b32e61071407675798c381533e) |
 | 行列 (加算・乗算とそれぞれの単位元を指定できる半環) | [src/math/Matrix.hpp](src/math/Matrix.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | ModInt (コンパイル時 mod) | [src/math/ModInt.hpp](src/math/ModInt.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 素数計数関数 π(n) (商ごとの篩, 空間 O(√n)) | [src/math/PrimeCount.hpp](src/math/PrimeCount.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
@@ -731,10 +731,12 @@
 
 `src/math/ChineseRemainderTheorem.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-17 16:43 | [`9af20d1`](https://github.com/amesyu/amesyu_cpplib/commit/9af20d166d8f07b32e61071407675798c381533e) | Keep cassert when oj-bundle expands math headers on GCC 16 |
+| 2026-12-17 16:42 | [`dd13de9`](https://github.com/amesyu/amesyu_cpplib/commit/dd13de9c83cb63ba57cf0cf21b444f572592bcf3) | Adopt CC0, credit third-party sources, fix math overflows and gate Pages on verification |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
 </details>
@@ -780,10 +782,12 @@
 
 `src/math/Math.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-17 16:43 | [`9af20d1`](https://github.com/amesyu/amesyu_cpplib/commit/9af20d166d8f07b32e61071407675798c381533e) | Keep cassert when oj-bundle expands math headers on GCC 16 |
+| 2026-12-17 16:42 | [`dd13de9`](https://github.com/amesyu/amesyu_cpplib/commit/dd13de9c83cb63ba57cf0cf21b444f572592bcf3) | Adopt CC0, credit third-party sources, fix math overflows and gate Pages on verification |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
 </details>

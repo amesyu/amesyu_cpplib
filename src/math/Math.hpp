@@ -4,8 +4,8 @@
 
 /**
  * @brief Math (mod, pow, extended gcd)
- * @date 2026-12-17 15:07 (JST)
- * @commit a446912
+ * @date 2026-12-17 16:43 (JST)
+ * @commit 9af20d1
  */
 
 // 非負の剰余
