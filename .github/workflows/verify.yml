@@ -6,8 +6,10 @@ on:
   workflow_call:
     secrets:
       YUKICODER_TOKEN:
-      GH_PAT:
-        required: true
+        required: false
+
+permissions:
+  contents: write
 
 concurrency:
   group: verify-${{ github.ref }}
@@ -15,7 +17,7 @@ concurrency:
 
 jobs:
   pre-run:
-    runs-on: ${{ vars.RUNNER_IMAGE }}
+    runs-on: ${{ vars.RUNNER_IMAGE || 'ubuntu-latest' }}
 
     outputs:
       node_ids: ${{ steps.preapre.outputs.node_ids }}
@@ -54,7 +56,7 @@ jobs:
 
 
   run:
-    runs-on: ${{ vars.RUNNER_IMAGE }}
+    runs-on: ${{ vars.RUNNER_IMAGE || 'ubuntu-latest' }}
     needs: pre-run
 
     strategy:
@@ -143,7 +145,7 @@ jobs:
         path: main/.verify-helper/timestamps-${{ matrix.id }}.json
 
   post-run:
-    runs-on: ${{ vars.RUNNER_IMAGE }}
+    runs-on: ${{ vars.RUNNER_IMAGE || 'ubuntu-latest' }}
     needs: run
     if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
 
