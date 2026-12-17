@@ -4,6 +4,8 @@
 
 /**
  * @brief Binomial Coefficient (二項係数, 素数 mod)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note Binom(n, mod) で [0, n] の階乗を前計算 O(n). mod は素数かつ n < mod
  */
 struct Binom {

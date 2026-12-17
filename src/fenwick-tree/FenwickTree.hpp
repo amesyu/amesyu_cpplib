@@ -4,6 +4,8 @@
 
 /**
  * @brief Fenwick Tree (Binary Indexed Tree)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note FenwickTree : 一点加算・区間和, ExFenwickTree : 区間加算・区間和
  */
 template<class T>

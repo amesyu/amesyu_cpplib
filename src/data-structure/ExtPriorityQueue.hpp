@@ -4,6 +4,8 @@
 
 /**
  * @brief Erasable Priority Queue (削除可能優先度付きキュー)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note erase(x) は x がキューに含まれている場合のみ呼ぶこと
  */
 template<

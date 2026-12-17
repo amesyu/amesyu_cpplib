@@ -6,6 +6,8 @@
 
 /**
  * @brief Contest Template
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  */
 using namespace std;
 using i32 = int;

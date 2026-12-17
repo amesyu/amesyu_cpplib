@@ -4,6 +4,8 @@
 
 /**
  * @brief Sieve of Eratosthenes (最小素因数テーブル)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note 構築 O(N log log N), 素因数分解 O(log x)
  */
 struct Eratosthenes {

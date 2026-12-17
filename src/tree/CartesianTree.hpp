@@ -4,6 +4,8 @@
 
 /**
  * @brief Cartesian Tree (最小値が根)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note par[root] = -1, 子がない場合は -1
  */
 template<class T> struct CartesianTree {

@@ -6,6 +6,8 @@
 
 /**
  * @brief 2-SAT
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note add_clause(i, f, j, g) : (x_i == f) or (x_j == g)
  */
 struct TwoSAT {

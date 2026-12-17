@@ -4,6 +4,8 @@
 
 /**
  * @brief Segment Tree
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  */
 template <class S, S (*op)(S, S), S (*e)()> struct segtree {
   public:

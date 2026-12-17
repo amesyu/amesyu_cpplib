@@ -5,6 +5,8 @@
 
 /**
  * @brief Chinese Remainder Theorem (中国剰余定理)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note 参考: https://qiita.com/drken/items/ae02240cd1f8edfc86fd
  * @note 戻り値を (r, m) とすると解は x ≡ r (mod m). 解なしの場合は (0, -1)
  */

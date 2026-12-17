@@ -4,6 +4,8 @@
 
 /**
  * @brief Prefix Sum Multiset (Treap)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note 挿入・削除・k 番目・lower_bound・prefix sum・prefix sum の二分探索を O(log N)
  */
 template <typename T, typename Compare = std::less<T>>

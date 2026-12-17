@@ -4,6 +4,8 @@
 
 /**
  * @brief Area of Union of Rectangles (長方形の和集合の面積)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note IntervalUnion : 区間の追加・削除と, 被覆されている長さの取得
  */
 // Area of Union of Rectangle 用のセグ木(?)

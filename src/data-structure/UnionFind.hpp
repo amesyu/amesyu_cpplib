@@ -4,6 +4,8 @@
 
 /**
  * @brief Union Find
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  */
 struct UnionFind {
 public:

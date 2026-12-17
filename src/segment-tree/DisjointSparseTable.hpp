@@ -4,6 +4,8 @@
 
 /**
  * @brief Disjoint Sparse Table
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note 構築 O(N log N), クエリ O(1). op は結合的であればよい (冪等性は不要)
  */
 template<class S, S (*op)(S, S), S (*e)()>

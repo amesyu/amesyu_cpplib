@@ -4,6 +4,8 @@
 
 /**
  * @brief Rolling Hash (2 基数)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note get(l, r) は s[l, r) のハッシュ値
  */
 struct RollingHash {

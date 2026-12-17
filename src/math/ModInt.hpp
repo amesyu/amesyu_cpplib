@@ -4,6 +4,8 @@
 
 /**
  * @brief ModInt (コンパイル時 mod)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  */
 template <int m>
 struct ModInt {

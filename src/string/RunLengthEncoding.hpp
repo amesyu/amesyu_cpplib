@@ -4,6 +4,8 @@
 
 /**
  * @brief Run Length Encoding
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  */
 inline std::vector<std::pair<char, int>> RunLengthEncoding(const std::string& s) {
     std::vector<std::pair<char, int>> res;

@@ -5,6 +5,8 @@
 
 /**
  * @brief Heavy Light Decomposition (重軽分解)
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note 参考: https://nyaannyaan.github.io/library/tree/heavy-light-decomposition.hpp
  * @note G は Graph / std::vector<std::vector<int>> など g[v] で隣接リストが取れる型
  */

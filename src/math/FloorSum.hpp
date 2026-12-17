@@ -4,6 +4,8 @@
 
 /**
  * @brief Floor Sum
+ * @date 2026-12-17 15:07 (JST)
+ * @commit a446912
  * @note sum_{0 <= i < n} floor((a * i + b) / m), 0 <= a, b
  */
 template<class T>
