@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 // ChineseRemainderTheorem, PrimitiveRoot, ModInt, Math (ipow, extGcd), Eratosthenes のランダムテスト
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../../src/math/ChineseRemainderTheorem.hpp"
 #include "../../src/math/PrimitiveRoot.hpp"
 #include "../../src/math/ModInt.hpp"
