@@ -26,6 +26,7 @@ jobs:
     - name: Git checkout
       uses: actions/checkout@v4
       with:
+        ref: ${{ github.event.pull_request.head.sha || github.ref }}
         sparse-checkout: verify
 
     - name: Prepare
@@ -70,7 +71,8 @@ jobs:
       with:
         path: main
         fetch-depth: 0
-        ref: ${{ github.ref }}
+        # PR のマージ後も取得できる SHA を使う. main では履歴更新後のブランチを取得する.
+        ref: ${{ github.event.pull_request.head.sha || github.ref }}
 
     - name: Set up Python
       uses: actions/setup-python@v5
@@ -86,19 +88,9 @@ jobs:
     - name: Assign test files
       working-directory: main
       run: |
-        TEST_FILES=$(
-          find verify -type f -name '*.test.cpp' | \
-          sort | \
-          awk -v n=${{ strategy.job-total }} \
-              -v i=${{ strategy.job-index }} \
-              '{
-                if((NR - 1) % n == i) {
-                  print $0
-                }
-              }' \
-          )
-
-        echo ${TEST_FILES} > .verify-helper/targets.txt
+        find verify -type f -name '*.test.cpp' | sort | \
+          awk -v n=${{ strategy.job-total }} -v i=${{ strategy.job-index }} \
+              '(NR - 1) % n == i' > .verify-helper/targets.txt
         cat .verify-helper/targets.txt
 
     - name: Cache judge data
@@ -126,17 +118,17 @@ jobs:
           echo '{}' > ./.verify-helper/timestamps.remote.json
         fi
 
-        oj d https://judge.yosupo.jp/problem/aplusb &> /dev/null
-
-        PARALLEL=$(nproc)
-        echo "Parallel execution: ${PARALLEL}"
-
-        head -c -1 ./.verify-helper/targets.txt | \
-        xargs -P ${PARALLEL} -d ' ' -I {} bash ./.github/workflows/run-test.sh {}
+        # oj-verify は問題 URL ごとにテストデータと実行ファイルを共有する.
+        # 並列化は matrix 間だけにし, 同じ作業ディレクトリでは順に実行する.
+        status=0
+        while IFS= read -r target; do
+          bash .github/workflows/run-test.sh "$target" || status=1
+        done < .verify-helper/targets.txt
 
         jq --slurp --sort-keys 'reduce .[] as $item ({}; . * $item)' \
         ./.verify-helper/timestamps.json > "./.verify-helper/timestamps-${{ matrix.id }}.json"
         cat "./.verify-helper/timestamps-${{ matrix.id }}.json"
+        exit "$status"
 
     - name: Save timestamps
       uses: actions/upload-artifact@v4
