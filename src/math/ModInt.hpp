@@ -13,6 +13,7 @@ struct ModInt {
     static constexpr int mod() { return m; }
     ModInt() : x(0) {}
     ModInt(long long x) : x((x % m + m) % m) {}
+    bool operator==(const ModInt& rhs) const { return x == rhs.x; }
     ModInt operator-() const { return ModInt(-x); }
     ModInt& operator+=(const ModInt& rhs) { x += rhs.x; if (x >= m) x -= m; return *this; }
     ModInt& operator+=(long long rhs) { return *this += ModInt(rhs); }

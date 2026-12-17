@@ -1,0 +1,74 @@
+#define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
+#include "../../src/binary-search/BinarySearch.hpp"
+#include "../../src/binary-search/GoldenSectionSearch.hpp"
+#include "../../src/binary-search/LowerUpperBound.hpp"
+#include "../../src/binary-search/TernarySearch.hpp"
+#include "../../src/technique/Doubling.hpp"
+#include "../../src/technique/TwoPointers.hpp"
+#include "../../src/technique/SlidingWindow.hpp"
+#include "../../src/technique/InclusionExclusion.hpp"
+#include "../../src/random/GraphGenerator.hpp"
+#include "../../src/interactive/InteractiveJudge.hpp"
+using namespace std;
+
+int sum_op(int x, int y) {
+    return x + y;
+}
+
+int zero() {
+    return 0;
+}
+
+void test() {
+    assert(binary_search(INT_MIN, INT_MAX, [](int x) { return x < 42; }) == 41);
+    assert(max_right(0, 100, [](int x) { return x * x <= 50; }) == 7);
+    auto f = [](auto x) { return (x - 3) * (x - 3); };
+    assert(ternary_search(-10, 10, f) == 3);
+    assert(abs(golden_section_search(-5., 5., f) - 3) < 1e-8);
+    vector<int> a{1, 2, 2, 4};
+    assert(lower_bound_index(a, 2) == 1 && upper_bound_index(a, 2) == 3);
+    assert((sliding_window(a, 2) == vector<int>{1, 2, 2}));
+    int sum = 0;
+    auto r = two_pointers(
+        4, [&](int i) { sum += a[i]; }, [&](int i) { sum -= a[i]; },
+        [&](int i) { return sum + a[i] <= 3; });
+    assert((r == vector<int>{2, 2, 3, 3}));
+    assert(inclusion_exclusion(2, [](auto mask) { return mask == 3 ? 2 : 5; }) == 8);
+    Doubling<int, sum_op, zero> d({1, 2, 0}, {1, 2, 3}, 8);
+    assert((d.jump(0, 8) == pair{2, 15}));
+    GraphGenerator g(23);
+    TreeGenerator t(42);
+    for (int n = 3; n < 50; ++n) {
+        auto check = [&](auto edges, int m) {
+            set<pair<int, int>> seen;
+            for (auto [u, v] : edges) {
+                assert(0 <= u && u < n && 0 <= v && v < n && u != v);
+                seen.insert(minmax(u, v));
+            }
+            assert(int(seen.size()) == m);
+        };
+        check(g.planar(n, 3 * n - 6), 3 * n - 6);
+        check(g.dag(n, n), n);
+        check(g.tree(n), n - 1);
+        check(g.bipartite(1, n - 1, n - 1), n - 1);
+        check(t.star(n), n - 1);
+        check(t.path(n), n - 1);
+        check(t.complete(n), n - 1);
+        check(t.caterpillar(n, n / 2), n - 1);
+    }
+    istringstream in("3");
+    ostringstream out;
+    InteractiveJudge<> judge(1, in, out);
+    assert(judge.ask(1, 2) == 3);
+    judge.answer(3);
+    assert(out.str() == "? 1 2\n! 3\n");
+    InteractiveJudge<> local(1, [](string s) { return stoi(s) * 2; });
+    assert(local.ask(10) == 20 && local.count() == 1);
+}
+
+int main() {
+    test();
+    long long a, b;
+    cin >> a >> b;
+    cout << a + b << '\n';
+}
