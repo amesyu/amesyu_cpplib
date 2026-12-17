@@ -24,8 +24,18 @@ ulimit -s unlimited
 oj-verify run verify/tree/lca.test.cpp
 ```
 
+## License
+
+特記のない限り、本ライブラリのソースコード、検証コード、ドキュメントは [CC0 1.0 Universal](LICENSE) で公開しています。出典の明記なしで利用・改変・再配布できます。
+
+第三者の著作物にはそれぞれのライセンスが適用されます。GitHub Pages で使用している verification-helper のテンプレート、CSS、JavaScript については [MIT ライセンスの表示](.verify-helper/docs/static/THIRD_PARTY_NOTICES.txt) を参照してください。
+
 ## Credits
 
-最大流・最小費用流・接尾辞配列には [AtCoder Library](https://github.com/atcoder/ac-library) (CC0 1.0) を一部改変して使用しています.
+最大流・最小費用流・接尾辞配列には [AtCoder Library](https://github.com/atcoder/ac-library) (CC0 1.0) を一部改変して使用しています。
 
-CI (verify / docs のワークフロー) は [lmorinn/library](https://github.com/lmorinn/library) の構成をもとにしています.
+中国剰余定理は [drken1215/algorithm](https://github.com/drken1215/algorithm/blob/master/tests/OtherAlgorithmExamples/NumberTheory/chinese_reminder_theorem.cpp) (CC0 1.0) を一部改変して使用しています。
+
+Heavy-Light Decomposition は [NyaanNyaan/library](https://github.com/NyaanNyaan/library) (CC0 1.0) を参考にしています。
+
+CI (verify / docs のワークフロー) は [lmorinn/library](https://github.com/lmorinn/library) (CC0 1.0) の構成をもとにしています。

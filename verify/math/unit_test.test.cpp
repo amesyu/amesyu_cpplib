@@ -9,25 +9,32 @@
 #include "../../src/math/Math.hpp"
 
 void test_crt() {
+    assert(ChineseRem({}, {}) == std::make_pair(0LL, 1LL));
+    assert(ChineseRem({-1, 0}, {4, 2}) == std::make_pair(0LL, -1LL));
+    assert(ChineseRem({LLONG_MIN}, {LLONG_MAX}) == std::make_pair(LLONG_MAX - 1, LLONG_MAX));
+    constexpr long long m_large = 4000000000000000001LL;
+    assert(ChineseRem({0, -1}, {2, m_large}) == std::make_pair(m_large - 1, 2 * m_large));
+    assert(ChineseRem({-1, 0}, {m_large, 2}) == std::make_pair(m_large - 1, 2 * m_large));
+
     std::mt19937 rng(1);
     for (int it = 0; it < 2000; ++it) {
         int k = rng() % 3 + 1;
         std::vector<long long> b(k), m(k);
         for (int i = 0; i < k; ++i) {
             m[i] = rng() % 30 + 1;
-            b[i] = rng() % m[i];
+            b[i] = (long long)(rng() % 201) - 100;
         }
         long long lcm = 1;
         for (auto x : m) lcm = std::lcm(lcm, x);
         long long naive = -1;
         for (long long x = 0; x < lcm; ++x) {
             bool ok = true;
-            for (int i = 0; i < k; ++i) ok &= x % m[i] == b[i];
+            for (int i = 0; i < k; ++i) ok &= (x - b[i]) % m[i] == 0;
             if (ok) { naive = x; break; }
         }
         auto [r, M] = ChineseRem(b, m);
         if (naive == -1) {
-            assert(M == -1);
+            assert(r == 0 && M == -1);
         } else {
             assert(M == lcm && r == naive);
         }
@@ -88,6 +95,12 @@ void test_factorize() {
 }
 
 void test_math() {
+    assert(mod(1, LLONG_MAX) == 1);
+    assert(mod(LLONG_MIN, LLONG_MAX) == LLONG_MAX - 1);
+    assert(ipow(2LL, 32) == 4294967296LL);
+    assert(ipow(LLONG_MIN, 1) == LLONG_MIN);
+    assert(ipow(LLONG_MAX, 0) == 1);
+
     std::mt19937_64 rng(8);
     using mint = ModInt<1000000007>;
     for (int it = 0; it < 1000; ++it) {

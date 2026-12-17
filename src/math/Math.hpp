@@ -10,17 +10,20 @@
 
 // 非負の剰余
 inline long long mod(long long a, long long m) {
-    return (a % m + m) % m;
+    assert(m > 0);
+    a %= m;
+    return a < 0 ? a + m : a;
 }
 
 // n^k (T は乗算が定義された型)
 template<class T>
 T ipow(T n, long long k) {
+    assert(k >= 0);
     T res(1);
     while (k > 0) {
         if (k & 1) res = res * n;
-        n = n * n;
         k >>= 1;
+        if (k) n = n * n;
     }
     return res;
 }

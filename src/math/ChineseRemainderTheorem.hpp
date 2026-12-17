@@ -7,18 +7,30 @@
  * @brief Chinese Remainder Theorem (中国剰余定理)
  * @date 2026-12-17 15:07 (JST)
  * @commit a446912
- * @note 参考: https://qiita.com/drken/items/ae02240cd1f8edfc86fd
+ * @note drken1215/algorithm (CC0-1.0) を改変
+ * https://github.com/drken1215/algorithm/blob/master/tests/OtherAlgorithmExamples/NumberTheory/chinese_reminder_theorem.cpp
  * @note 戻り値を (r, m) とすると解は x ≡ r (mod m). 解なしの場合は (0, -1)
  */
-inline std::pair<long long, long long> ChineseRem(const std::vector<long long> &b, const std::vector<long long> &m) {
-    long long r = 0, M = 1;
-    for (int i = 0; i < (int)b.size(); ++i) {
+inline std::pair<long long, long long> ChineseRem(const std::vector<long long> &b,
+                                                  const std::vector<long long> &m) {
+    assert(b.size() == m.size());
+    if (b.empty()) return {0, 1};
+    long long R = mod(b[0], m[0]), M = m[0];
+    for (int i = 1; i < (int)b.size(); ++i) {
+        long long r = mod(b[i], m[i]), n = m[i];
+        if (M < n) {
+            std::swap(M, n);
+            std::swap(R, r);
+        }
         long long p, q;
-        long long d = extGcd(M, m[i], p, q); // p is inv of M/d (mod. m[i]/d)
-        if ((b[i] - r) % d != 0) return std::make_pair(0, -1);
-        long long tmp = (b[i] - r) / d * p % (m[i] / d);
-        r += M * tmp;
-        M *= m[i] / d;
+        long long d = extGcd(M, n, p, q);
+        if ((r - R) % d != 0) return {0, -1};
+        // x = R + M*t とおく。|p| <= n/d <= M なので、先に剰余を取れば積は最小公倍数以下。
+        long long md = n / d;
+        assert(M <= LLONG_MAX / md);
+        long long t = mod((r - R) / d % md * p, md);
+        R += M * t;
+        M *= md;
     }
-    return std::make_pair(mod(r, M), M);
+    return {R, M};
 }
