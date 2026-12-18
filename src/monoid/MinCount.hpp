@@ -5,8 +5,8 @@
 /**
  * @brief MinCount (区間加算・最小値とその重みの総和)
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/MinCount.hpp
- * @date 2026-12-18 22:43 (JST)
- * @commit 3fdcf2c
+ * @date 2026-12-19 00:11 (JST)
+ * @commit e43ff2f
  */
 template <class T = int, class Count = int> struct MinCount {
     struct S { T min; Count count = 1; };

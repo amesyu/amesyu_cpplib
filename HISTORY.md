@@ -32,6 +32,7 @@
 | 単調スタック (左右で最も近い, 自分より小さい要素の添字) | [src/data-structure/MonotonicStack.hpp](src/data-structure/MonotonicStack.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Prefix Sum Multiset (Treap) | [src/data-structure/PrefixSumMultiset.hpp](src/data-structure/PrefixSumMultiset.hpp) | 2026-12-18 22:59 | [`ed29fdd`](https://github.com/amesyu/amesyu_cpplib/commit/ed29fdd6f69f006f7bf3020adce8ea2b9aef7090) |
 | Range Mex Query (オフライン, O((n+q) log n)) | [src/data-structure/RangeMexQuery.hpp](src/data-structure/RangeMexQuery.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
+| Rollback Mo (削除の代わりにスナップショットへ巻き戻すオフライン区間クエリ) | [src/data-structure/RollbackMo.hpp](src/data-structure/RollbackMo.hpp) | 2026-12-19 00:11 | [`e43ff2f`](https://github.com/amesyu/amesyu_cpplib/commit/e43ff2fd6282e91b1f8c1cd720a13c3c749b8212) |
 | Union Find | [src/data-structure/UnionFind.hpp](src/data-structure/UnionFind.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Wavelet Matrix (座標圧縮付き, クエリ O(log σ)) | [src/data-structure/WaveletMatrix.hpp](src/data-structure/WaveletMatrix.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 重み付き Union Find (ポテンシャル付き, 償却 O(α(n))) | [src/data-structure/WeightedUnionFind.hpp](src/data-structure/WeightedUnionFind.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -71,7 +72,7 @@
 | Gcd (区間の最大公約数) | [src/monoid/Gcd.hpp](src/monoid/Gcd.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
 | Max (区間最大値) | [src/monoid/Max.hpp](src/monoid/Max.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
 | Min (区間最小値) | [src/monoid/Min.hpp](src/monoid/Min.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
-| MinCount (区間加算・最小値とその重みの総和) | [src/monoid/MinCount.hpp](src/monoid/MinCount.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| MinCount (区間加算・最小値とその重みの総和) | [src/monoid/MinCount.hpp](src/monoid/MinCount.hpp) | 2026-12-19 00:11 | [`e43ff2f`](https://github.com/amesyu/amesyu_cpplib/commit/e43ff2fd6282e91b1f8c1cd720a13c3c749b8212) |
 | モノイドと遅延伝播の作用の型制約 | [src/monoid/Monoid.hpp](src/monoid/Monoid.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | 区間 chmin・chmax・加算・代入と区間最小値・最大値 | [src/monoid/RangeMinMax.hpp](src/monoid/RangeMinMax.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
 | 区間加算・代入・アフィン変換と区間和 | [src/monoid/RangeSum.hpp](src/monoid/RangeSum.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
@@ -98,7 +99,7 @@
 | Trie (重複可, 文字列・接頭辞の個数) | [src/string/Trie.hpp](src/string/Trie.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | ワイルドカード付き文字列照合 (両側の ? に対応, O(n log n)) | [src/string/WildcardPatternMatching.hpp](src/string/WildcardPatternMatching.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Z Algorithm (各接尾辞と全体の最長共通接頭辞長) | [src/string/ZAlgorithm.hpp](src/string/ZAlgorithm.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| ダブリング (k 回の遷移先と遷移に付随するモノイド積) | [src/technique/Doubling.hpp](src/technique/Doubling.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
+| ダブリング (k 回の遷移先と遷移に付随するモノイド積) | [src/technique/Doubling.hpp](src/technique/Doubling.hpp) | 2026-12-19 00:11 | [`e43ff2f`](https://github.com/amesyu/amesyu_cpplib/commit/e43ff2fd6282e91b1f8c1cd720a13c3c749b8212) |
 | 包除原理 (f(mask) は選んだ集合の共通部分の大きさ) | [src/technique/InclusionExclusion.hpp](src/technique/InclusionExclusion.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | スライド最小値 (比較関数を指定可, O(n)) | [src/technique/SlidingWindow.hpp](src/technique/SlidingWindow.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 尺取り法 (各 l で条件を満たす最長の [l,r) の右端) | [src/technique/TwoPointers.hpp](src/technique/TwoPointers.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -486,6 +487,18 @@
 
 </details>
 
+## Rollback Mo (削除の代わりにスナップショットへ巻き戻すオフライン区間クエリ)
+
+`src/data-structure/RollbackMo.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-19 00:11 | [`e43ff2f`](https://github.com/amesyu/amesyu_cpplib/commit/e43ff2fd6282e91b1f8c1cd720a13c3c749b8212) | Connect interactive judge and solver through streams, add Rollback Mo, port Doubling to monoid types |
+
+</details>
+
 ## Union Find
 
 `src/data-structure/UnionFind.hpp`
@@ -790,11 +803,12 @@
 
 `src/interactive/InteractiveJudge.hpp`
 
-<details><summary>commit 履歴 (5)</summary>
+<details><summary>commit 履歴 (6)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
 | 2026-12-19 01:43 | [`8066aa0`](https://github.com/amesyu/amesyu_cpplib/commit/8066aa0b39a676ec3a2c33c174f44addf23765d7) | Run interactive judges and solvers over streams with stdin secrets and printable verdicts |
+| 2026-12-19 00:11 | [`e43ff2f`](https://github.com/amesyu/amesyu_cpplib/commit/e43ff2fd6282e91b1f8c1cd720a13c3c749b8212) | Connect interactive judge and solver through streams, add Rollback Mo, port Doubling to monoid types |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 17:43 | [`26fa13f`](https://github.com/amesyu/amesyu_cpplib/commit/26fa13fad26f504cc01efef0c37ccfaebbd25bb1) | Allow argument-less interactive I/O and any integer type in RandomGenerator::uniform |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -1022,10 +1036,11 @@
 
 `src/monoid/MinCount.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-19 00:11 | [`e43ff2f`](https://github.com/amesyu/amesyu_cpplib/commit/e43ff2fd6282e91b1f8c1cd720a13c3c749b8212) | Connect interactive judge and solver through streams, add Rollback Mo, port Doubling to monoid types |
 | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
@@ -1389,10 +1404,11 @@
 
 `src/technique/Doubling.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-19 00:11 | [`e43ff2f`](https://github.com/amesyu/amesyu_cpplib/commit/e43ff2fd6282e91b1f8c1cd720a13c3c749b8212) | Connect interactive judge and solver through streams, add Rollback Mo, port Doubling to monoid types |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |

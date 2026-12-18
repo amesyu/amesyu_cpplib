@@ -6,8 +6,8 @@
 /**
  * @brief ダブリング (k 回の遷移先と遷移に付随するモノイド積)
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/Doubling.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-19 00:11 (JST)
+ * @commit e43ff2f
  */
 template <monoid::Monoid M> struct Doubling {
     using S = typename M::S;

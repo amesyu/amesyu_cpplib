@@ -4,6 +4,9 @@
 
 /**
  * @brief Rollback Mo (削除の代わりにスナップショットへ巻き戻すオフライン区間クエリ)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/RollbackMo.hpp
+ * @date 2026-12-19 00:11 (JST)
+ * @commit e43ff2f
  */
 // 空区間から追加だけで答えを作り, snapshot() で保存した状態へ rollback() で戻す. O(n√q) 回の追加.
 struct RollbackMo {
