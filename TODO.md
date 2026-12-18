@@ -34,8 +34,6 @@
 - [v]: BIT, Range Update, Point Update — `FenwickTree.hpp` (`FenwickTree`, `ExFenwickTree`)
 
 ## Math (`src/math/`)
-- []: power with no overflow — `SafePow.hpp`
-- []: overflow fixer long long fix — `OverflowSafeInteger.hpp`
 - [v]: Modint — `ModInt.hpp`
 - [v]: Binom Coefficient — `Binom.hpp`
 - [v]: Floor Sum — `FloorSum.hpp`
