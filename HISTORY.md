@@ -17,6 +17,7 @@
 | 疎な形式的冪級数の非負整数乗 (非零項数 k, O(nk)) | [src/convolution/SparseFPSPow.hpp](src/convolution/SparseFPSPow.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | XOR Convolution (Walsh-Hadamard 変換) | [src/convolution/XorConvolution.hpp](src/convolution/XorConvolution.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 部分集合・上位集合のゼータ変換とメビウス変換 | [src/convolution/ZetaMobiusTransform.hpp](src/convolution/ZetaMobiusTransform.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
+| 998244353 専用の高速畳み込み (radix-4 NTT) | [src/convolution/convolution998244353.hpp](src/convolution/convolution998244353.hpp) | 2026-12-19 00:21 | [`490569a`](https://github.com/amesyu/amesyu_cpplib/commit/490569a68ef5b411684395eb3d433adb00c6004a) |
 | Area of Union of Rectangles (長方形の和集合の面積, O(n log n)) | [src/data-structure/AreaOfUnionOfRectangles.hpp](src/data-structure/AreaOfUnionOfRectangles.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | Bit Vector (rank は O(1), select は O(log n)) | [src/data-structure/BitVector.hpp](src/data-structure/BitVector.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Coordinate Compression (座標圧縮) | [src/data-structure/CompressHelper.hpp](src/data-structure/CompressHelper.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -277,6 +278,18 @@
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
+
+</details>
+
+## 998244353 専用の高速畳み込み (radix-4 NTT)
+
+`src/convolution/convolution998244353.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-19 00:21 | [`490569a`](https://github.com/amesyu/amesyu_cpplib/commit/490569a68ef5b411684395eb3d433adb00c6004a) | Add a dedicated radix-4 convolution for modulus 998244353 |
 
 </details>
 
