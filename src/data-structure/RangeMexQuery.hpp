@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../segment-tree/SegmentTree.hpp"
 
 /**
@@ -19,7 +19,7 @@ struct RangeMexQuery {
 
     std::vector<int> run() const {
         int n = a.size();
-        segtree<int, op, e> last(std::vector<int>(n + 1, -1));
+        segtree<Min> last(std::vector<int>(n + 1, -1));
         std::vector<int> ans(q);
         for (int r = 0; r <= n; ++r) {
             if (r && 0 <= a[r - 1] && a[r - 1] < n) last.set(a[r - 1], r - 1);
@@ -30,9 +30,11 @@ struct RangeMexQuery {
     }
 
   private:
-    static int op(int x, int y) { return std::min(x, y); }
-
-    static int e() { return INT_MAX; }
+    struct Min {
+        using S = int;
+        static S op(S x, S y) { return std::min(x, y); }
+        static S e() { return INT_MAX; }
+    };
 
     int q = 0;
     std::vector<int> a;

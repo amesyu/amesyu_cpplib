@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "HeavyLightDecomposition.hpp"
 #include "../segment-tree/SegmentTree.hpp"
 
@@ -9,11 +9,13 @@
  * @date 2026-12-17 16:11 (JST)
  * @commit b06e13f
  */
-template <class S, S (*op)(S, S), S (*e)(), class G = Graph> struct PathMonoidProduct {
+template <monoid::Monoid M, class G = Graph> struct PathMonoidProduct {
+    using S = typename M::S;
+
     // HLD が隣接リストの順序を変更する.
     PathMonoidProduct(G& g, const std::vector<S>& a, int root = 0) : hld(g, root) {
         assert(int(a.size()) == int(g.size()));
-        std::vector<Product> v(a.size(), identity());
+        std::vector<typename Bidirectional::S> v(a.size(), Bidirectional::e());
         for (int i = 0; i < int(a.size()); ++i) v[hld.down[i]] = {a[i], a[i]};
         seg = decltype(seg)(v);
     }
@@ -24,24 +26,26 @@ template <class S, S (*op)(S, S), S (*e)(), class G = Graph> struct PathMonoidPr
 
     // vertex=false なら辺の値を子の位置に置き, LCA を除く.
     S prod(int u, int v, bool vertex = true) {
-        S res = e();
+        S res = M::e();
         hld.path_noncommutative_query(u, v, vertex, [&](int l, int r) {
-            res = op(res, l < r ? seg.prod(l, r).forward : seg.prod(r, l).backward);
+            res = M::op(res, l < r ? seg.prod(l, r).forward : seg.prod(r, l).backward);
         });
         return res;
     }
 
   private:
-    struct Product {
-        S forward, backward;
+    struct Bidirectional {
+        struct S {
+            typename M::S forward, backward;
+        };
+
+        static S op(const S& a, const S& b) {
+            return {M::op(a.forward, b.forward), M::op(b.backward, a.backward)};
+        }
+
+        static S e() { return {M::e(), M::e()}; }
     };
 
-    static Product merge(Product a, Product b) {
-        return {op(a.forward, b.forward), op(b.backward, a.backward)};
-    }
-
-    static Product identity() { return {e(), e()}; }
-
     HeavyLightDecomposition<G> hld;
-    segtree<Product, merge, identity> seg;
+    segtree<Bidirectional> seg;
 };

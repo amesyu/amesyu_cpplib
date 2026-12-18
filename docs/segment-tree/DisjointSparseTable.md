@@ -10,11 +10,14 @@ documentation_of: //src/segment-tree/DisjointSparseTable.hpp
 ```cpp
 #include "src/segment-tree/DisjointSparseTable.hpp"
 
-long long op(long long a, long long b) { return a + b; }
-long long e() { return 0; }
+struct Sum {
+    using S = long long;
+    static S op(S a, S b) { return a + b; }
+    static S e() { return 0; }
+};
 
 int main() {
-    DisjointSparseTable<long long, op, e> table(std::vector<long long>{2, 3, 4});
+    DisjointSparseTable<Sum> table(std::vector<long long>{2, 3, 4});
     assert(table.prod(1, 3) == 7);
 }
 ```

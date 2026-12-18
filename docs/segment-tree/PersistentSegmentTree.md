@@ -10,11 +10,14 @@ documentation_of: //src/segment-tree/PersistentSegmentTree.hpp
 ```cpp
 #include "src/segment-tree/PersistentSegmentTree.hpp"
 
-long long op(long long a, long long b) { return a + b; }
-long long e() { return 0; }
+struct Sum {
+    using S = long long;
+    static S op(S a, S b) { return a + b; }
+    static S e() { return 0; }
+};
 
 int main() {
-    persistent_segtree<long long, op, e> a(8);
+    persistent_segtree<Sum> a(8);
     auto b = a.set(3, 7);
     auto c = b.set(1, 2);
     assert(b.all_prod() == 7 && c.prod(1, 4) == 9);

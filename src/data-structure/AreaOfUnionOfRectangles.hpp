@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../monoid/MinCount.hpp"
 #include "../segment-tree/LazySegmentTree.hpp"
 #include "CompressHelper.hpp"
@@ -14,7 +14,7 @@ template <class T> struct IntervalUnion {
   private:
     using M = MinCount<int, T>;
     CompressHelper<T> xs;
-    lazy_segtree<typename M::S, M::op, M::e, typename M::F, M::mapping, M::composition, M::id> seg;
+    lazy_segtree<M> seg;
 
     void apply(T l, T r, int delta) {
         int a = xs.get(l), b = xs.get(r);

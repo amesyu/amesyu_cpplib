@@ -1,4 +1,5 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
+#include <cassert>
 #include "../../src/segment-tree/PersistentArray.hpp"
 #include "../../src/segment-tree/PersistentSegmentTree.hpp"
 #include "../../src/segment-tree/PersistentLazySegmentTree.hpp"
@@ -7,31 +8,26 @@
 #include "../../src/monoid/MinCount.hpp"
 using namespace std;
 
-int sum_op(int a, int b) {
-    return a + b;
-}
+struct Sum {
+    using S = int;
+    static S op(S a, S b) { return a + b; }
+    static S e() { return 0; }
+};
 
-int zero() {
-    return 0;
-}
-
-string cat(string a, string b) {
-    return a + b;
-}
-
-string unit() {
-    return {};
-}
+struct Concat {
+    using S = string;
+    static S op(const S& a, const S& b) { return a + b; }
+    static S e() { return {}; }
+};
 
 void test() {
     mt19937 rng(42);
     using M = MinCount<>;
-    using Lazy =
-        PersistentLazySegmentTree<M::S, M::op, M::e, int, M::mapping, M::composition, M::id>;
+    using Lazy = PersistentLazySegmentTree<M>;
     constexpr int n = 23;
     vector<Lazy> lazy{Lazy(vector<M::S>(n, {0, 1}))};
     vector<PersistentArray<int>> arr{PersistentArray<int>(n)};
-    vector<persistent_segtree<int, sum_op, zero>> seg{persistent_segtree<int, sum_op, zero>(n)};
+    vector<persistent_segtree<Sum>> seg{persistent_segtree<Sum>(n)};
     vector<vector<int>> versions(1, vector<int>(n));
     for (int i = 1; i <= 300; ++i) {
         int j = rng() % i, p = rng() % n, x = int(rng() % 50) - 25;
@@ -65,7 +61,7 @@ void test() {
     }
     vector<string> words(300);
     for (auto& x : words) x = char('a' + rng() % 26);
-    SqrtTree<string, cat, unit> tree(words);
+    SqrtTree<Concat> tree(words);
     for (int i = 0; i < 300; ++i) {
         string s;
         for (int j = i; j < 300; ++j) {

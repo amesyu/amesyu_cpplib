@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../graph/GraphTemplate.hpp"
 #include "../segment-tree/DisjointSparseTable.hpp"
 
@@ -11,9 +11,11 @@
  * @note 構築 O(N log N), クエリ O(1)
  */
 namespace lca_internal {
-using P = std::pair<int, int>;
-inline P op_min(P a, P b) { return std::min(a, b); }
-inline P e_min() { return std::make_pair(INT_MAX, -1); }
+struct DepthMin {
+    using S = std::pair<int, int>;
+    static S op(S a, S b) { return std::min(a, b); }
+    static S e() { return {INT_MAX, -1}; }
+};
 }  // namespace lca_internal
 
 struct LowestCommonAncestor {
@@ -21,7 +23,7 @@ public:
 	LowestCommonAncestor(const Tree& tree, int root = 0)
 		: n(tree.size()), in(n, -1), parent(n, -1), depth(n, 0) {
 		assert(0 <= root && root < n);
-		std::vector<lca_internal::P> tour;
+		std::vector<lca_internal::DepthMin::S> tour;
 		tour.reserve(2 * n);
 		std::vector<int> it(n, 0), st;
 		st.push_back(root);
@@ -43,7 +45,7 @@ public:
 			}
 		}
 		assert(*std::min_element(in.begin(), in.end()) != -1);
-		dst = DisjointSparseTable<lca_internal::P, lca_internal::op_min, lca_internal::e_min>(tour);
+		dst = DisjointSparseTable<lca_internal::DepthMin>(tour);
 	}
 	int get(int u, int v) const {
 		assert(0 <= u && u < n && 0 <= v && v < n);
@@ -56,5 +58,5 @@ public:
 	int n;
 	std::vector<int> in, parent, depth;
 private:
-	DisjointSparseTable<lca_internal::P, lca_internal::op_min, lca_internal::e_min> dst;
+	DisjointSparseTable<lca_internal::DepthMin> dst;
 };

@@ -1,4 +1,5 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
+#include <cassert>
 #include "../../src/tree/StaticTopTree.hpp"
 #include "../../src/tree/SubtreeProduct.hpp"
 #include "../../src/tree/PathMonoidProduct.hpp"
@@ -7,21 +8,17 @@
 #include "../../src/tree/AuxiliaryTree.hpp"
 using namespace std;
 
-string cat(string a, string b) {
-    return a + b;
-}
+struct Sum {
+    using S = long long;
+    static S op(S a, S b) { return a + b; }
+    static S e() { return 0; }
+};
 
-string unit() {
-    return {};
-}
-
-long long sum_op(long long a, long long b) {
-    return a + b;
-}
-
-long long zero() {
-    return 0;
-}
+struct Concat {
+    using S = string;
+    static S op(const S& a, const S& b) { return a + b; }
+    static S e() { return {}; }
+};
 
 // 各頂点で dp[v] = a[v] + Π dp[child]. 葉は a[v]+1.
 struct DP {
@@ -57,8 +54,8 @@ void test() {
             }
             EulerTour t(g);
             PathSum<> sums(g, a);
-            SubtreeProduct<long long, sum_op, zero> sub(g, a);
-            PathMonoidProduct<string, cat, unit> path(g, s);
+            SubtreeProduct<Sum> sub(g, a);
+            PathMonoidProduct<Concat> path(g, s);
             StaticTopTree top(g, DP{a});
             auto aux = AuxiliaryTree(g).build({0, n - 1, n - 1});
             assert(aux.vertices.size() == size_t(n == 1 ? 1 : 2));

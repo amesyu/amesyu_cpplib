@@ -10,15 +10,18 @@ documentation_of: //src/tree/PathMonoidProduct.hpp
 ```cpp
 #include "src/tree/PathMonoidProduct.hpp"
 
-std::string op(std::string a, std::string b) { return a + b; }
-std::string e() { return {}; }
+struct Concat {
+    using S = std::string;
+    static S op(const S& a, const S& b) { return a + b; }
+    static S e() { return {}; }
+};
 
 int main() {
     Tree g(4);
     g.add_undirected_edge(0, 1);
     g.add_undirected_edge(1, 2);
     g.add_undirected_edge(1, 3);
-    PathMonoidProduct<std::string, op, e> path(g, {"a", "b", "c", "d"});
+    PathMonoidProduct<Concat> path(g, {"a", "b", "c", "d"});
     assert(path.prod(2, 3) == "cbd");
     assert(path.prod(3, 2) == "dbc");
 }

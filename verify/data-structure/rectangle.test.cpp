@@ -6,8 +6,7 @@ void test() {
     using M = MinCount<int, long long>;
     assert(M::mapping(1, M::e()).count == 0);
     assert(M::op({3, 5}, {3, 7}).count == 12);
-    lazy_segtree<M::S, M::op, M::e, M::F, M::mapping, M::composition, M::id> seg(
-        vector<M::S>{{3}, {1}, {5}, {1}, {4}});
+    lazy_segtree<M> seg(vector<M::S>{{3}, {1}, {5}, {1}, {4}});
     assert(seg.all_prod().min == 1 && seg.all_prod().count == 2);
     seg.apply(1, 3, -2);
     assert(seg.prod(0, 4).min == -1 && seg.prod(0, 4).count == 1);

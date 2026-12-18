@@ -10,11 +10,14 @@ documentation_of: //src/segment-tree/SqrtTree.hpp
 ```cpp
 #include "src/segment-tree/SqrtTree.hpp"
 
-long long op(long long a, long long b) { return a + b; }
-long long e() { return 0; }
+struct Sum {
+    using S = long long;
+    static S op(S a, S b) { return a + b; }
+    static S e() { return 0; }
+};
 
 int main() {
-    SqrtTree<long long, op, e> t({2, 3, 4, 5});
+    SqrtTree<Sum> t({2, 3, 4, 5});
     assert(t.prod(1, 4) == 12);
 }
 ```

@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "EulerTour.hpp"
 #include "../segment-tree/SegmentTree.hpp"
 
@@ -9,13 +9,15 @@
  * @date 2026-12-17 16:11 (JST)
  * @commit b06e13f
  */
-template <class S, S (*op)(S, S), S (*e)()> struct SubtreeProduct {
+template <monoid::Monoid M> struct SubtreeProduct {
+    using S = typename M::S;
+
     template <class G>
     SubtreeProduct(const G& g, const std::vector<S>& a, int root = 0) : tour(g, root) {
         assert(a.size() == tour.order.size());
         std::vector<S> v;
         for (int u : tour.order) v.push_back(a[u]);
-        seg = segtree<S, op, e>(v);
+        seg = segtree<M>(v);
     }
 
     void set(int v, S x) { seg.set(tour.in.at(v), x); }
@@ -29,5 +31,5 @@ template <class S, S (*op)(S, S), S (*e)()> struct SubtreeProduct {
 
   private:
     EulerTour tour;
-    segtree<S, op, e> seg;
+    segtree<M> seg;
 };

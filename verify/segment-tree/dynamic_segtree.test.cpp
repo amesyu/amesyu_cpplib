@@ -3,28 +3,22 @@
 #include "../../src/segment-tree/SegmentTree.hpp"
 using namespace std;
 
-long long add(long long a, long long b) {
-    return a + b;
-}
+struct Sum {
+    using S = long long;
+    static S op(S a, S b) { return a + b; }
+    static S e() { return 0; }
+};
 
-long long zero() {
-    return 0;
-}
+struct Concat {
+    using S = string;
+    static S op(const S& a, const S& b) { return a + b; }
+    static S e() { return {}; }
+};
 
-bool small(long long x) {
-    return x < 3;
-}
-
-string cat(string a, string b) {
-    return a + b;
-}
-
-string unit() {
-    return {};
-}
+bool small(long long x) { return x < 3; }
 
 void test() {
-    dynamic_segtree<long long, add, zero> sparse(LLONG_MIN, LLONG_MAX);
+    dynamic_segtree<Sum> sparse(LLONG_MIN, LLONG_MAX);
     assert(sparse.all_prod() == 0 && sparse.node_count() == 0);
     sparse.set(LLONG_MIN, 3);
     sparse.set(LLONG_MAX - 1, 7);
@@ -36,8 +30,8 @@ void test() {
 
     constexpr int n = 137;
     mt19937 rng(50);
-    dynamic_segtree<long long, add, zero> tree(-60, n - 60);
-    segtree<long long, add, zero> ref(n);
+    dynamic_segtree<Sum, int> tree(-60, n - 60);
+    segtree<Sum> ref(n);
     for (int it = 0; it < 5000; ++it) {
         int p = rng() % n, val = rng() % 15;
         tree.set(p - 60, val);
@@ -52,14 +46,14 @@ void test() {
         assert(tree.max_right(l - 60, pred) == ref.max_right(l, pred) - 60);
         assert(tree.min_left(r - 60, pred) == ref.min_left(r, pred) - 60);
     }
-    DynamicSegmentTree<string, cat, unit> words(vector<string>{"a", "b", "c", "d", "e"});
+    DynamicSegmentTree<Concat> words(vector<string>{"a", "b", "c", "d", "e"});
     words.set(2, "x");
     assert(words.prod(1, 4) == "bxd");
     assert(words.max_right(1, [](string s) { return string("bxd").starts_with(s); }) == 4);
     assert(words.min_left(4, [](string s) { return string("bxd").ends_with(s); }) == 1);
 
     // 昇順の疎な座標でも 1 座標につき 1 ノード.
-    dynamic_segtree<long long, add, zero> ordered;
+    dynamic_segtree<Sum> ordered;
     for (int i = 0; i < 10000; ++i) ordered.set(i * 10000000000LL, 1);
     assert(ordered.node_count() == 10000 && ordered.prod(1, 100000000000000LL) == 9999);
 }

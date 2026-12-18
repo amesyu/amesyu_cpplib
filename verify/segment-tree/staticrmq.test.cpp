@@ -1,10 +1,13 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/staticrmq"
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../../src/segment-tree/DisjointSparseTable.hpp"
 
-int op(int a, int b) { return std::min(a, b); }
-int e() { return INT_MAX; }
+struct Min {
+    using S = int;
+    static S op(S a, S b) { return std::min(a, b); }
+    static S e() { return INT_MAX; }
+};
 
 int main() {
     std::ios::sync_with_stdio(false);
@@ -13,7 +16,7 @@ int main() {
     std::cin >> n >> q;
     std::vector<int> a(n);
     for (auto& x : a) std::cin >> x;
-    DisjointSparseTable<int, op, e> dst(a);
+    DisjointSparseTable<Min> dst(a);
     while (q--) {
         int l, r;
         std::cin >> l >> r;

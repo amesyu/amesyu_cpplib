@@ -1,6 +1,7 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
+#include "../monoid/Monoid.hpp"
 
 /**
  * @brief Dynamic Segment Tree (AVL 木, 一点更新・区間積 O(log N), 空間 O(N))
@@ -8,8 +9,10 @@
  * @commit b06e13f
  */
 // N は set された異なる座標数. 未設定の座標の値は e().
-template <class S, S (*op)(S, S), S (*e)(), std::integral Index = long long>
+template <monoid::Monoid M, std::integral Index = long long>
 struct dynamic_segtree {
+    using S = typename M::S;
+
     explicit dynamic_segtree(Index n = std::numeric_limits<Index>::max()) : dynamic_segtree(0, n) {}
 
     dynamic_segtree(Index l, Index r) : lo(l), hi(r) { assert(l <= r); }
@@ -31,12 +34,12 @@ struct dynamic_segtree {
             if (t.key == p) return t.value;
             v = t.child[p > t.key];
         }
-        return e();
+        return M::e();
     }
 
     S prod(Index l, Index r) const {
         assert(lo <= l && l <= r && r <= hi);
-        if (l == r) return e();
+        if (l == r) return M::e();
         return query(root, lo, hi, l, r);
     }
 
@@ -45,16 +48,16 @@ struct dynamic_segtree {
     int node_count() const { return int(nodes.size()); }
 
     template <class G> Index max_right(Index l, G g) const {
-        assert(lo <= l && l <= hi && g(e()));
-        S acc = e();
+        assert(lo <= l && l <= hi && g(M::e()));
+        S acc = M::e();
         return search<false>(root, lo, hi, l, hi, acc, g).value_or(hi);
     }
 
     template <bool (*g)(S)> Index max_right(Index l) const { return max_right(l, g); }
 
     template <class G> Index min_left(Index r, G g) const {
-        assert(lo <= r && r <= hi && g(e()));
-        S acc = e();
+        assert(lo <= r && r <= hi && g(M::e()));
+        S acc = M::e();
         return search<true>(root, lo, hi, lo, r, acc, g).value_or(lo);
     }
 
@@ -74,13 +77,13 @@ struct dynamic_segtree {
 
     int height(int v) const { return v == -1 ? 0 : nodes[v].height; }
 
-    S product(int v) const { return v == -1 ? e() : nodes[v].prod; }
+    S product(int v) const { return v == -1 ? M::e() : nodes[v].prod; }
 
     void pull(int v) {
         Node& t = nodes[v];
         auto [l, r] = t.child;
         t.height = 1 + std::max(height(l), height(r));
-        t.prod = op(op(product(l), t.value), product(r));
+        t.prod = M::op(M::op(product(l), t.value), product(r));
     }
 
     // dir 側の子を新しい根にする.
@@ -116,14 +119,14 @@ struct dynamic_segtree {
 
     // 部分木の全キーが [a,b) に入る. 両端にかかる部分木だけを降りる.
     S query(int v, Index a, Index b, Index l, Index r) const {
-        if (v == -1 || r <= a || b <= l) return e();
+        if (v == -1 || r <= a || b <= l) return M::e();
         const Node& t = nodes[v];
         if (l <= a && b <= r) return t.prod;
         if (r <= t.key) return query(t.child[0], a, t.key, l, r);
         if (t.key < l) return query(t.child[1], t.key + 1, b, l, r);
         S left = query(t.child[0], a, t.key, l, r);
         S right = query(t.child[1], t.key + 1, b, l, r);
-        return op(op(left, t.value), right);
+        return M::op(M::op(left, t.value), right);
     }
 
     // 走査方向に合わせて積を伸ばし, 初めて条件を満たさなくなる境界を返す.
@@ -132,7 +135,7 @@ struct dynamic_segtree {
         if (v == -1 || r <= a || b <= l) return std::nullopt;
         const Node& t = nodes[v];
         auto accept = [&](const S& x) {
-            S next = Reverse ? op(x, acc) : op(acc, x);
+            S next = Reverse ? M::op(x, acc) : M::op(acc, x);
             if (!g(next)) return false;
             acc = std::move(next);
             return true;
@@ -148,5 +151,5 @@ struct dynamic_segtree {
     }
 };
 
-template <class S, S (*op)(S, S), S (*e)(), class Index = long long>
-using DynamicSegmentTree = dynamic_segtree<S, op, e, Index>;
+template <monoid::Monoid M, std::integral Index = long long>
+using DynamicSegmentTree = dynamic_segtree<M, Index>;
