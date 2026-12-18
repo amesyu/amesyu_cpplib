@@ -4,20 +4,13 @@
 #include "../../src/binary-search/LowerUpperBound.hpp"
 #include "../../src/binary-search/TernarySearch.hpp"
 #include "../../src/technique/Doubling.hpp"
+#include "../../src/monoid/Sum.hpp"
 #include "../../src/technique/TwoPointers.hpp"
 #include "../../src/technique/SlidingWindow.hpp"
 #include "../../src/technique/InclusionExclusion.hpp"
 #include "../../src/random/GraphGenerator.hpp"
 #include "../../src/interactive/InteractiveJudge.hpp"
 using namespace std;
-
-int sum_op(int x, int y) {
-    return x + y;
-}
-
-int zero() {
-    return 0;
-}
 
 void test() {
     assert(binary_search(INT_MIN, INT_MAX, [](int x) { return x < 42; }) == 41);
@@ -34,7 +27,7 @@ void test() {
         [&](int i) { return sum + a[i] <= 3; });
     assert((r == vector<int>{2, 2, 3, 3}));
     assert(inclusion_exclusion(2, [](auto mask) { return mask == 3 ? 2 : 5; }) == 8);
-    Doubling<int, sum_op, zero> d({1, 2, 0}, {1, 2, 3}, 8);
+    Doubling<monoid::Sum<int>> d({1, 2, 0}, {1, 2, 3}, 8);
     assert((d.jump(0, 8) == pair{2, 15}));
     GraphGenerator g(23);
     TreeGenerator t(42);

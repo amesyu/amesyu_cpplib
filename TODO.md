@@ -90,6 +90,7 @@
 - [v]: Cumulative Sum (1D) — `CumulativeSum.hpp`
 - [x]: Cumulative Sum (2D) — `CumulativeSum2D.hpp`
 - [x]: Mo's Algorithm — `MoAlgorithm.hpp`
+- [x]: Rollback Mo — `RollbackMo.hpp`
 - [v]: Union Find — `UnionFind.hpp`
 - [x]: Weighted Union Find (group potentials) — `WeightedUnionFind.hpp`
 - [v]: Erasable Priority Queue — `ExtPriorityQueue.hpp` (ランダムテストのみ)

@@ -1,6 +1,7 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
+#include "../monoid/Monoid.hpp"
 
 /**
  * @brief ダブリング (k 回の遷移先と遷移に付随するモノイド積)
@@ -8,7 +9,8 @@
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */
-template <class S, S (*op)(S, S), S (*e)()> struct Doubling {
+template <monoid::Monoid M> struct Doubling {
+    using S = typename M::S;
     using U = unsigned long long;
 
     // max_steps 回分までの積が S に収まるように上限を指定する.
@@ -21,18 +23,18 @@ template <class S, S (*op)(S, S), S (*e)()> struct Doubling {
         for (U k = limit >> 1; k; k >>= 1) {
             auto& prev = table.back();
             std::vector<std::pair<int, S>> row;
-            for (auto [v, x] : prev) row.emplace_back(prev[v].first, op(x, prev[v].second));
+            for (auto [v, x] : prev) row.emplace_back(prev[v].first, M::op(x, prev[v].second));
             table.push_back(std::move(row));
         }
     }
 
     std::pair<int, S> jump(int v, U k) const {
         assert(0 <= v && v < int(table[0].size()) && k <= limit);
-        S ans = e();
+        S ans = M::e();
         for (int i = 0; k; ++i, k >>= 1)
             if (k & 1) {
                 auto [u, x] = table[i][v];
-                ans = op(ans, x);
+                ans = M::op(ans, x);
                 v = u;
             }
         return {v, ans};

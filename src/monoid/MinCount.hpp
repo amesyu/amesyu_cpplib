@@ -9,27 +9,12 @@
  * @commit 3fdcf2c
  */
 template <class T = int, class Count = int> struct MinCount {
-    struct S {
-        T min;
-        Count count = 1;
-    };
-
+    struct S { T min; Count count = 1; };
     using F = T;
-
-    static S op(S a, S b) {
-        if (a.min != b.min) return a.min < b.min ? a : b;
-        return {a.min, a.count + b.count};
-    }
-
+    static S op(S a, S b) { return a.min != b.min ? (a.min < b.min ? a : b) : S{a.min, a.count + b.count}; }
     static S e() { return {std::numeric_limits<T>::max(), 0}; }
-
-    static S mapping(F f, S x) {
-        // 重みは正. 単位元には加算しない.
-        if (x.count != 0) x.min += f;
-        return x;
-    }
-
+    // 重みは正. 単位元には加算しない.
+    static S mapping(F f, S x) { if (x.count) x.min += f; return x; }
     static F composition(F f, F g) { return f + g; }
-
     static F id() { return 0; }
 };
