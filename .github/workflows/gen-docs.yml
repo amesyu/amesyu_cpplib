@@ -37,6 +37,9 @@ jobs:
     - name: Generate documentation
       run: oj-verify docs --jobs $(nproc)
 
+    - name: Check bundled C++ headers and tests
+      run: python3 .github/scripts/check_bundles.py
+
     - name: Build with Jekyll
       uses: actions/jekyll-build-pages@v1
       with:

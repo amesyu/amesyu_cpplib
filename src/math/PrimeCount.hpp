@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 
 /**
  * @brief 素数計数関数 π(n) (商ごとの篩, 空間 O(√n))

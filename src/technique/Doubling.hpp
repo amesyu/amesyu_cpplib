@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 
 /**
  * @brief ダブリング (k 回の遷移先と遷移に付随するモノイド積)

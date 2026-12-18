@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 // CompressHelper, ExtPriorityQueue, CumulativeSum::ring_prod のランダムテスト
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../../src/data-structure/CompressHelper.hpp"
 #include "../../src/data-structure/ExtPriorityQueue.hpp"
 #include "../../src/data-structure/CumulativeSum.hpp"

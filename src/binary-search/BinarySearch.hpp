@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 
 /**
  * @brief 整数の二分探索 (ok から ng に向かって最後に真となる点)

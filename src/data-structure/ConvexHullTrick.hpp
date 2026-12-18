@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 
 /**
  * @brief Convex Hull Trick (傾きは広義単調減少, 最小値)

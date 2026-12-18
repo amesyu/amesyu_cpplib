@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 
 /**
  * @brief Min Cost Flow (非負コスト, flow / slope の呼び出しは合計 1 回)

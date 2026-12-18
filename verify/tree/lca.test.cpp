@@ -1,6 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/lca"
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../../src/graph/GraphTemplate.hpp"
 #include "../../src/tree/LowestCommonAncestor.hpp"
 

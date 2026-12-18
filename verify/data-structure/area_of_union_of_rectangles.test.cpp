@@ -1,6 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/area_of_union_of_rectangles"
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../../src/data-structure/AreaOfUnionOfRectangles.hpp"
 
 int main() {

@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 
 /**
  * @brief Stern-Brocot Tree (正の既約分数, 経路は L / R のランレングス圧縮)

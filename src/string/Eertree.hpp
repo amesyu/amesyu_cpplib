@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 
 /**
  * @brief Eertree (回文木, 節点 0 と 1 は長さ -1 と 0 の根)

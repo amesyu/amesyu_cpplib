@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 // RunLengthEncoding のランダムテスト
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../../src/string/RunLengthEncoding.hpp"
 
 int main() {

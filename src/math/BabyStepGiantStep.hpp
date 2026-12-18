@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 
 /**
  * @brief Baby-step Giant-step (a^x ≡ b mod m の最小の非負解, なければ -1)

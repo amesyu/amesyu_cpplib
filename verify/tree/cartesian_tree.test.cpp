@@ -1,6 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/cartesian_tree"
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../../src/tree/CartesianTree.hpp"
 
 int main() {

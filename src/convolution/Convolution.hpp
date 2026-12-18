@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../math/ModInt.hpp"
 #include "../math/PrimitiveRoot.hpp"
 

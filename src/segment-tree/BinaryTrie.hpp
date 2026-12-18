@@ -1,6 +1,6 @@
 #pragma once
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 
 /**
  * @brief Binary Trie (多重集合, 一括 XOR, 順位, XOR 最小値・最大値)

@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 // PrefixSumMultiset のランダムテスト (愚直解と比較)
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../../src/data-structure/PrefixSumMultiset.hpp"
 
 int main() {

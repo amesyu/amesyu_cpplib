@@ -1,7 +1,7 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 // ExFenwickTree (区間加算・区間和), FenwickTree::set のランダムテスト
-#include <bits/stdc++.h>
 #include <cassert>
+#include <bits/stdc++.h>
 #include "../../src/fenwick-tree/FenwickTree.hpp"
 
 int main() {
