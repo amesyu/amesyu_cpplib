@@ -1,6 +1,6 @@
 ---
 title: "998244353 専用の高速畳み込み (radix-4 NTT)"
-documentation_of: //src/convolution/convolution998244353.hpp
+documentation_of: //src/convolution/Convolution998244353.hpp
 ---
 
 `convolution998244353(a, b)` は次数の低い順に並べた係数列を受け取り、積の係数を 998244353 で割った余りを返します。専用版を使うときはこの関数を直接呼びます。他の法には [汎用の convolution](Convolution.hpp.html) を使えます。
@@ -12,7 +12,7 @@ documentation_of: //src/convolution/convolution998244353.hpp
 ## 使用例
 
 ```cpp
-#include "src/convolution/convolution998244353.hpp"
+#include "src/convolution/Convolution998244353.hpp"
 
 int main() {
     std::vector<int> a{1, -2}, b{3, 4};

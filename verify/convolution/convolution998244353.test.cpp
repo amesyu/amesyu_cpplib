@@ -1,5 +1,5 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/convolution_mod"
-#include "../../src/convolution/convolution998244353.hpp"
+#include "../../src/convolution/Convolution998244353.hpp"
 
 int main() {
     std::ios::sync_with_stdio(false);
