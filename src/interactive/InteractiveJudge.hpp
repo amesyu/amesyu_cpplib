@@ -5,8 +5,8 @@
 /**
  * @brief 対話問題のローカル実行と判定 (judge / solve)
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/interactive/InteractiveJudge.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-19 01:43 (JST)
+ * @commit 8066aa0
  */
 namespace interactive {
 // int のまま return 1 と return QLE を同じラムダで使える。

@@ -54,7 +54,7 @@
 | Graph Template | [src/graph/GraphTemplate.hpp](src/graph/GraphTemplate.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Strongly Connected Components (Kosaraju) | [src/graph/SCC.hpp](src/graph/SCC.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 2-SAT | [src/graph/TwoSAT.hpp](src/graph/TwoSAT.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| 対話問題用の入出力 (質問回数制限・ローカル実行対応) | [src/interactive/InteractiveJudge.hpp](src/interactive/InteractiveJudge.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
+| 対話問題のローカル実行と判定 (judge / solve) | [src/interactive/InteractiveJudge.hpp](src/interactive/InteractiveJudge.hpp) | 2026-12-19 01:43 | [`8066aa0`](https://github.com/amesyu/amesyu_cpplib/commit/8066aa0b39a676ec3a2c33c174f44addf23765d7) |
 | Baby-step Giant-step (a^x ≡ b mod m の最小の非負解, なければ -1) | [src/math/BabyStepGiantStep.hpp](src/math/BabyStepGiantStep.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Binomial Coefficient (二項係数, 素数 mod) | [src/math/Binom.hpp](src/math/Binom.hpp) | 2026-12-18 23:45 | [`278a296`](https://github.com/amesyu/amesyu_cpplib/commit/278a296c36f91dc82f12abf7c1f2525005b25840) |
 | Chinese Remainder Theorem (中国剰余定理) | [src/math/ChineseRemainderTheorem.hpp](src/math/ChineseRemainderTheorem.hpp) | 2026-12-17 16:43 | [`9af20d1`](https://github.com/amesyu/amesyu_cpplib/commit/9af20d166d8f07b32e61071407675798c381533e) |
@@ -786,14 +786,15 @@
 
 </details>
 
-## 対話問題用の入出力 (質問回数制限・ローカル実行対応)
+## 対話問題のローカル実行と判定 (judge / solve)
 
 `src/interactive/InteractiveJudge.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-19 01:43 | [`8066aa0`](https://github.com/amesyu/amesyu_cpplib/commit/8066aa0b39a676ec3a2c33c174f44addf23765d7) | Run interactive judges and solvers over streams with stdin secrets and printable verdicts |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 17:43 | [`26fa13f`](https://github.com/amesyu/amesyu_cpplib/commit/26fa13fad26f504cc01efef0c37ccfaebbd25bb1) | Allow argument-less interactive I/O and any integer type in RandomGenerator::uniform |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
