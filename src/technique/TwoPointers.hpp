@@ -4,6 +4,7 @@
 
 /**
  * @brief 尺取り法 (各 l で条件を満たす最長の [l,r) の右端)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/TwoPointers.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

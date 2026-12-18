@@ -6,6 +6,7 @@
 
 /**
  * @brief Wavelet Matrix (座標圧縮付き, クエリ O(log σ))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/WaveletMatrix.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

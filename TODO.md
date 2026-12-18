@@ -69,6 +69,7 @@
 - [x]: zeta / Möbius transform — `ZetaMobiusTransform.hpp`
 - [x]: xor convolution (Hadamard transform) — `XorConvolution.hpp`
 - [x]: NTT — `Convolution.hpp`
+- [v]: Convolution mod 998244353 (radix-4 NTT) — `Convolution998244353.hpp`
 - [x]: FPS pow inv exp sqrt — `FormalPowerSeries.hpp`
 - [x]: Sparse FPS pow — `SparseFPSPow.hpp`
 - [x]: Min-plus convolution (convex / concave) — `MinPlusConvolution.hpp`
@@ -106,7 +107,7 @@
 - [x]: Graph Generator (random, tree, DAG, bipartite, planar) — `GraphGenerator.hpp`
 
 ## Interactive (`src/interactive/`)
-- [x]: interactive judge (judge と solver を istream / ostream で接続) — `InteractiveJudge.hpp`
+- [v]: Interactive Judge (judge / solve, AC / WA / QLE / IDLE) — `InteractiveJudge.hpp`
 
 ## Flow (`src/flow/`)
 - [x]: Dinic — `Dinic.hpp`
@@ -127,4 +128,4 @@
 - [x]: monoid on doubling — `Doubling.hpp`
 
 ## Template (`src/template/`)
-- [v]: Contest Template — `template.hpp`
+- [v]: Contest Template — `Template.hpp`

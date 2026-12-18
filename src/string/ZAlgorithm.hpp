@@ -4,6 +4,7 @@
 
 /**
  * @brief Z Algorithm (各接尾辞と全体の最長共通接頭辞長)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/ZAlgorithm.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

@@ -5,6 +5,7 @@
 
 /**
  * @brief Sqrt Tree (静的区間積, 構築 O(n log log n), クエリ O(1))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/SqrtTree.hpp
  * @date 2026-12-18 22:43 (JST)
  * @commit 3fdcf2c
  */

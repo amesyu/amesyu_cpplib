@@ -11,6 +11,7 @@
 | 三分探索 (閉区間上の単峰関数の最小点) | [src/binary-search/TernarySearch.hpp](src/binary-search/TernarySearch.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | AND Convolution (長さは 2 冪) | [src/convolution/AndConvolution.hpp](src/convolution/AndConvolution.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | NTT 畳み込み (mod は素数, 変換長が mod-1 を割り切ること) | [src/convolution/Convolution.hpp](src/convolution/Convolution.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
+| 998244353 専用の高速畳み込み (radix-4 NTT) | [src/convolution/Convolution998244353.hpp](src/convolution/Convolution998244353.hpp) | 2026-12-19 00:49 | [`56c82dc`](https://github.com/amesyu/amesyu_cpplib/commit/56c82dc607e5e84c48ed6fce75371f6627801155) |
 | 形式的冪級数 (NTT 対応の奇素数 mod, 精度 n < mod) | [src/convolution/FormalPowerSeries.hpp](src/convolution/FormalPowerSeries.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Min-plus Convolution (片方が下に凸, または両方が上に凸) | [src/convolution/MinPlusConvolution.hpp](src/convolution/MinPlusConvolution.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | OR Convolution (長さは 2 冪) | [src/convolution/OrConvolution.hpp](src/convolution/OrConvolution.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -53,7 +54,7 @@
 | Graph Template | [src/graph/GraphTemplate.hpp](src/graph/GraphTemplate.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Strongly Connected Components (Kosaraju) | [src/graph/SCC.hpp](src/graph/SCC.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 2-SAT | [src/graph/TwoSAT.hpp](src/graph/TwoSAT.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| 対話問題用の入出力 (質問回数制限・ローカル実行対応) | [src/interactive/InteractiveJudge.hpp](src/interactive/InteractiveJudge.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
+| 対話問題のローカル実行と判定 (judge / solve) | [src/interactive/InteractiveJudge.hpp](src/interactive/InteractiveJudge.hpp) | 2026-12-19 01:43 | [`8066aa0`](https://github.com/amesyu/amesyu_cpplib/commit/8066aa0b39a676ec3a2c33c174f44addf23765d7) |
 | Baby-step Giant-step (a^x ≡ b mod m の最小の非負解, なければ -1) | [src/math/BabyStepGiantStep.hpp](src/math/BabyStepGiantStep.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Binomial Coefficient (二項係数, 素数 mod) | [src/math/Binom.hpp](src/math/Binom.hpp) | 2026-12-18 23:45 | [`278a296`](https://github.com/amesyu/amesyu_cpplib/commit/278a296c36f91dc82f12abf7c1f2525005b25840) |
 | Chinese Remainder Theorem (中国剰余定理) | [src/math/ChineseRemainderTheorem.hpp](src/math/ChineseRemainderTheorem.hpp) | 2026-12-17 16:43 | [`9af20d1`](https://github.com/amesyu/amesyu_cpplib/commit/9af20d166d8f07b32e61071407675798c381533e) |
@@ -101,7 +102,7 @@
 | 包除原理 (f(mask) は選んだ集合の共通部分の大きさ) | [src/technique/InclusionExclusion.hpp](src/technique/InclusionExclusion.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | スライド最小値 (比較関数を指定可, O(n)) | [src/technique/SlidingWindow.hpp](src/technique/SlidingWindow.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 尺取り法 (各 l で条件を満たす最長の [l,r) の右端) | [src/technique/TwoPointers.hpp](src/technique/TwoPointers.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| Contest Template | [src/template/template.hpp](src/template/template.hpp) | 2026-12-18 23:45 | [`278a296`](https://github.com/amesyu/amesyu_cpplib/commit/278a296c36f91dc82f12abf7c1f2525005b25840) |
+| Contest Template | [src/template/Template.hpp](src/template/Template.hpp) | 2026-12-19 00:49 | [`56c82dc`](https://github.com/amesyu/amesyu_cpplib/commit/56c82dc607e5e84c48ed6fce75371f6627801155) |
 | 補助木 (指定頂点と LCA からなる仮想木, 構築 O(k log k)) | [src/tree/AuxiliaryTree.hpp](src/tree/AuxiliaryTree.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Cartesian Tree (最小値が根) | [src/tree/CartesianTree.hpp](src/tree/CartesianTree.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Euler Tour (部分木を半開区間 [in[v],out[v]) に変換) | [src/tree/EulerTour.hpp](src/tree/EulerTour.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -193,6 +194,19 @@
 | --- | --- | --- |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
+
+</details>
+
+## 998244353 専用の高速畳み込み (radix-4 NTT)
+
+`src/convolution/Convolution998244353.hpp`
+
+<details><summary>commit 履歴 (2)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-19 00:49 | [`56c82dc`](https://github.com/amesyu/amesyu_cpplib/commit/56c82dc607e5e84c48ed6fce75371f6627801155) | Capitalize Convolution998244353 and Template header names and update references |
+| 2026-12-19 00:21 | [`490569a`](https://github.com/amesyu/amesyu_cpplib/commit/490569a68ef5b411684395eb3d433adb00c6004a) | Add a dedicated radix-4 convolution for modulus 998244353 |
 
 </details>
 
@@ -772,14 +786,15 @@
 
 </details>
 
-## 対話問題用の入出力 (質問回数制限・ローカル実行対応)
+## 対話問題のローカル実行と判定 (judge / solve)
 
 `src/interactive/InteractiveJudge.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-19 01:43 | [`8066aa0`](https://github.com/amesyu/amesyu_cpplib/commit/8066aa0b39a676ec3a2c33c174f44addf23765d7) | Run interactive judges and solvers over streams with stdin secrets and printable verdicts |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 17:43 | [`26fa13f`](https://github.com/amesyu/amesyu_cpplib/commit/26fa13fad26f504cc01efef0c37ccfaebbd25bb1) | Allow argument-less interactive I/O and any integer type in RandomGenerator::uniform |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -1428,12 +1443,13 @@
 
 ## Contest Template
 
-`src/template/template.hpp`
+`src/template/Template.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-19 00:49 | [`56c82dc`](https://github.com/amesyu/amesyu_cpplib/commit/56c82dc607e5e84c48ed6fce75371f6627801155) | Capitalize Convolution998244353 and Template header names and update references |
 | 2026-12-18 23:45 | [`278a296`](https://github.com/amesyu/amesyu_cpplib/commit/278a296c36f91dc82f12abf7c1f2525005b25840) | Overload rep with ranges and steps, compact the template, and accept 2^31-1 in Binom |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:29 | [`36f6fdd`](https://github.com/amesyu/amesyu_cpplib/commit/36f6fdd81aaa4ec0b63a8f66992001f3063e2246) | Keep GCC target and optimization settings compatible with oj-bundle |

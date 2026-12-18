@@ -4,6 +4,7 @@
 
 /**
  * @brief Erasable Priority Queue (削除可能優先度付きキュー)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/ExtPriorityQueue.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  * @note erase(x) は x がキューに含まれている場合のみ呼ぶこと

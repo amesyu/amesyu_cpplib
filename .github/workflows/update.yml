@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # @date / @commit と HISTORY.md を先に更新し, verify はその commit を含めた状態で行う
+  # @link / @date / @commit と HISTORY.md を先に更新し, verify はその commit を含めた状態で行う
   # (oj-verify docs は auto-history の commit も含めて最終更新日時を見るため)
   history:
     permissions:

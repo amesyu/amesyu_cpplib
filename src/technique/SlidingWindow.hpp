@@ -4,6 +4,7 @@
 
 /**
  * @brief スライド最小値 (比較関数を指定可, O(n))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/SlidingWindow.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

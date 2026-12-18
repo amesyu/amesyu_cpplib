@@ -4,6 +4,7 @@
 
 /**
  * @brief Dynamic Fenwick Tree (座標の事前登録不要、一点更新・区間和・境界探索)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/fenwick-tree/DynamicFenwickTree.hpp
  * @date 2026-12-18 23:15 (JST)
  * @commit f713eb2
  */

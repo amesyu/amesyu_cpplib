@@ -5,6 +5,7 @@
 
 /**
  * @brief Disjoint Sparse Table
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/DisjointSparseTable.hpp
  * @date 2026-12-18 22:43 (JST)
  * @commit 3fdcf2c
  * @note 構築 O(N log N), クエリ O(1). op は結合的であればよい (冪等性は不要)

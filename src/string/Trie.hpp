@@ -4,6 +4,7 @@
 
 /**
  * @brief Trie (重複可, 文字列・接頭辞の個数)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/Trie.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

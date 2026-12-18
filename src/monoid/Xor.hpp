@@ -4,6 +4,7 @@
 
 /**
  * @brief Xor (区間 XOR)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/Xor.hpp
  * @date 2026-12-18 22:52 (JST)
  * @commit 36d8419
  */

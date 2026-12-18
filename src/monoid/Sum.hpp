@@ -4,6 +4,7 @@
 
 /**
  * @brief Sum (区間和)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/Sum.hpp
  * @date 2026-12-18 22:52 (JST)
  * @commit 36d8419
  */

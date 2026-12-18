@@ -4,6 +4,7 @@
 
 /**
  * @brief 行列 (加算・乗算とそれぞれの単位元を指定できる半環)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/Matrix.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

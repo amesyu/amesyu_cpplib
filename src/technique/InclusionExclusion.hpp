@@ -4,6 +4,7 @@
 
 /**
  * @brief 包除原理 (f(mask) は選んだ集合の共通部分の大きさ)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/InclusionExclusion.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

@@ -4,6 +4,7 @@
 
 /**
  * @brief Eertree (回文木, 節点 0 と 1 は長さ -1 と 0 の根)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/Eertree.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

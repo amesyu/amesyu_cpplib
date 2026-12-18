@@ -1,6 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 #include <cassert>
-#include "../../src/template/template.hpp"
+#include "../../src/template/Template.hpp"
 
 void test() {
     auto collect = [](auto f) { vector<i64> v; f(v); return v; };

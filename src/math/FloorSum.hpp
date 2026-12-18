@@ -4,6 +4,7 @@
 
 /**
  * @brief Floor Sum
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/FloorSum.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  * @note sum_{0 <= i < n} floor((a * i + b) / m), 0 <= a, b

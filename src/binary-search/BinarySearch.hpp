@@ -4,6 +4,7 @@
 
 /**
  * @brief 整数の二分探索 (ok から ng に向かって最後に真となる点)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/binary-search/BinarySearch.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

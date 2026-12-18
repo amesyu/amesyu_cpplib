@@ -4,6 +4,7 @@
 
 /**
  * @brief Bit Vector (rank は O(1), select は O(log n))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/BitVector.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

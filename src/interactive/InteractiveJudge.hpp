@@ -3,114 +3,193 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief 対話問題のローカル実行 (ジャッジと解答を istream / ostream でつなぐ)
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @brief 対話問題のローカル実行と判定 (judge / solve)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/interactive/InteractiveJudge.hpp
+ * @date 2026-12-19 01:43 (JST)
+ * @commit 8066aa0
  */
-// 解答は solve(in, out), ジャッジは judge(in, out, secret) と書く. 提出時は solve(std::cin, std::cout).
-// 解答の出力は flush した時点で相手に届く. 応答がないまま timeout が過ぎると EOF として扱う.
-namespace interactive_internal {
-class Pipe {
-  public:
-    void write(const std::string& s) {
-        if (s.empty()) return;
-        { std::lock_guard lock(m); buf += s; }
-        cv.notify_all();
-    }
-    void close() {
-        { std::lock_guard lock(m); closed = true; }
-        cv.notify_all();
-    }
-    // 空文字列は相手が閉じたか時間切れ.
-    std::string read(std::chrono::milliseconds timeout) {
-        // 応答はすぐ来ることが多いので, 眠る前に少し待ち回る.
-        for (int spin = 0; spin < 4096; ++spin) {
-            {
-                std::lock_guard lock(m);
-                if (!buf.empty() || closed) return std::exchange(buf, {});
-            }
-            std::this_thread::yield();
+namespace interactive {
+// int のまま return 1 と return QLE を同じラムダで使える。
+inline constexpr int AC = 0, WA = 1, QLE = 2, IDLE = 3;
+
+struct Verdict {
+    int code;
+    constexpr operator int() const { return code; }
+
+    friend std::ostream& operator<<(std::ostream& os, Verdict v) {
+        switch (v.code) {
+            case AC: return os << "AC";
+            case WA: return os << "WA";
+            case QLE: return os << "QLE";
+            case IDLE: return os << "IDLE";
+            default: return os << v.code;
         }
-        std::unique_lock lock(m);
-        if (!cv.wait_for(lock, timeout, [&] { return !buf.empty() || closed; }))
-            std::cerr << "interactive: no response in " << timeout.count() << " ms (missing flush?)\n";
-        return std::exchange(buf, {});
     }
-  private:
-    std::mutex m;
+};
+} // namespace interactive
+
+namespace interactive_internal {
+struct Channel {
+    std::string data;
+    bool waiting = false, closed = false;
+};
+
+struct Session {
+    Channel queries, replies;
+    std::mutex mutex;
     std::condition_variable cv;
-    std::string buf;
-    bool closed = false;
-};
-class OutBuf : public std::streambuf {
-  public:
-    explicit OutBuf(Pipe& p) : pipe(p) {}
-  protected:
-    int_type overflow(int_type c) override {
-        if (!traits_type::eq_int_type(c, traits_type::eof())) pending += traits_type::to_char_type(c);
-        return traits_type::not_eof(c);
+    bool idle = false;
+
+    void send(Channel& ch, std::string data, bool close = false) {
+        {
+            std::lock_guard lock(mutex);
+            if (ch.data.empty()) ch.data = std::move(data);
+            else ch.data += data;
+            ch.closed = close;
+        }
+        cv.notify_all();
     }
-    std::streamsize xsputn(const char* s, std::streamsize n) override { pending.append(s, n); return n; }
-    int sync() override { pipe.write(std::exchange(pending, {})); return 0; }
-  private:
-    Pipe& pipe;
-    std::string pending;
+
+    std::string receive(Channel& in, const Channel& out) {
+        std::unique_lock lock(mutex);
+        if (in.data.empty() && !in.closed && !idle) {
+            // 通知直後は相手がまだ起きていない場合がある。両方向とも空なら進めない。
+            if (out.waiting && out.data.empty()) {
+                idle = true;
+                cv.notify_all();
+                return {};
+            }
+            in.waiting = true;
+            cv.wait(lock, [&] { return idle || in.closed || !in.data.empty(); });
+            in.waiting = false;
+        }
+        if (idle) return {};
+        return std::exchange(in.data, {});
+    }
 };
-class InBuf : public std::streambuf {
-  public:
-    InBuf(Pipe& p, std::chrono::milliseconds t) : pipe(p), timeout(t) {}
-  protected:
+
+class Input : public std::streambuf {
+    Session& session;
+    Channel& in;
+    Channel& out;
+    std::string data;
+
     int_type underflow() override {
         if (gptr() == egptr()) {
-            data = pipe.read(timeout);
+            data = session.receive(in, out);
             if (data.empty()) return traits_type::eof();
             setg(data.data(), data.data(), data.data() + data.size());
         }
         return traits_type::to_int_type(*gptr());
     }
-  private:
-    Pipe& pipe;
-    std::chrono::milliseconds timeout;
-    std::string data;
+
+  public:
+    Input(Session& session, Channel& in, Channel& out) : session(session), in(in), out(out) {}
 };
-} // namespace interactive_internal
-// judge の戻り値 (判定結果) を返す. solve が投げた例外は judge の終了後に投げ直す.
-template <class Solve, class Judge>
-auto run_interactive(Solve solve, Judge judge, std::istream& secret,
-                     std::chrono::milliseconds timeout = std::chrono::seconds(5)) {
-    using namespace interactive_internal;
-    Pipe to_judge, to_solver;
-    std::exception_ptr error;
-    std::thread solver([&] {
-        InBuf ib(to_solver, timeout);
-        OutBuf ob(to_judge);
-        std::istream in(&ib);
-        std::ostream out(&ob);
-        try {
-            solve(in, out);
-        } catch (...) {
-            error = std::current_exception();
-        }
-        out.flush();
-        to_judge.close();
-    });
-    InBuf ib(to_judge, timeout);
-    OutBuf ob(to_solver);
-    std::istream in(&ib);
-    std::ostream out(&ob);
-    auto finish = [&] {
-        out.flush();
-        to_solver.close();
-        solver.join();
-        if (error) std::rethrow_exception(error);
-    };
+
+class Output : public std::stringbuf {
+    Session& session;
+    Channel& out;
+
+    int sync() override {
+        session.send(out, std::move(*this).str());
+        return 0;
+    }
+
+  public:
+    Output(Session& session, Channel& out) : session(session), out(out) {}
+};
+
+// 終了時は残った出力を渡し、例外時も必ず相手の読み取りを解除する。
+template <class F>
+void run(Session& session, Channel& in, Channel& out, F f) {
     try {
-        auto result = judge(in, out, secret);
-        finish();
-        return result;
+        Input ib(session, in, out);
+        Output ob(session, out);
+        std::istream is(&ib);
+        std::ostream os(&ob);
+        f(is, os);
+        session.send(out, std::move(ob).str(), true);
     } catch (...) {
-        to_solver.close();
-        if (solver.joinable()) solver.join();
+        session.send(out, {}, true);
         throw;
     }
 }
+} // namespace interactive_internal
+
+// judge(is, os, secret) と solve(is, os) を接続し、judge の判定を返す。
+template <class Judge, class Solve>
+interactive::Verdict run_interactive(Judge&& judge, Solve&& solve, std::istream& secret = std::cin) {
+    interactive_internal::Session session;
+    std::exception_ptr error;
+    std::jthread solver([&] {
+        try {
+            interactive_internal::run(session, session.replies, session.queries, std::ref(solve));
+        } catch (...) {
+            error = std::current_exception();
+        }
+    });
+    int code;
+    interactive_internal::run(session, session.queries, session.replies,
+                              [&](std::istream& is, std::ostream& os) { code = judge(is, os, secret); });
+    solver.join();
+    if (error) std::rethrow_exception(error);
+    return {session.idle ? interactive::IDLE : code};
+}
+
+// "? payload" を送信して応答を 1 つ読む. local には模擬ジャッジを渡せる.
+template <class Reply = int> struct InteractiveJudge {
+    using Handler = std::function<Reply(const std::string&)>;
+
+    explicit InteractiveJudge(int limit, std::istream& in = std::cin, std::ostream& out = std::cout)
+        : limit(limit), in(in), out(out) {
+        assert(limit >= 0);
+    }
+
+    InteractiveJudge(int limit, Handler local) : InteractiveJudge(limit) {
+        handler = std::move(local);
+    }
+
+    int count() const { return used; }
+
+    template <class... Args> Reply ask(const Args&... args) {
+        assert(!finished && used < limit);
+        ++used;
+        auto s = join(args...);
+        if (handler) return handler(s);
+        out << line('?', s) << std::endl;
+        Reply value;
+        if (!(in >> value)) throw std::runtime_error("interactive input failed");
+        return value;
+    }
+
+    // 模擬ジャッジ使用時は出力せず, submitted() で回答を取得できる.
+    template <class... Args> void answer(const Args&... args) {
+        assert(!finished);
+        finished = true;
+        result = join(args...);
+        if (!handler) out << line('!', *result) << std::endl;
+    }
+
+    const std::optional<std::string>& submitted() const { return result; }
+
+  private:
+    int limit, used = 0;
+    bool finished = false;
+    std::istream& in;
+    std::ostream& out;
+    Handler handler;
+    std::optional<std::string> result;
+
+    // 引数なしなら空文字列.
+    template <class... Args> static std::string join(const Args&... args) {
+        std::ostringstream os;
+        [[maybe_unused]] bool first = true;
+        ((os << (first ? "" : " ") << args, first = false), ...);
+        return os.str();
+    }
+
+    static std::string line(char mark, const std::string& s) {
+        return s.empty() ? std::string(1, mark) : mark + (' ' + s);
+    }
+};
