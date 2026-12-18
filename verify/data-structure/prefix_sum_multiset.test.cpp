@@ -4,7 +4,32 @@
 #include <bits/stdc++.h>
 #include "../../src/data-structure/PrefixSumMultiset.hpp"
 
+void test_copy_and_move() {
+    PrefixSumMultiset<int> a;
+    a.insert(10);
+    auto b = a;
+    assert(b.erase(10));
+    assert(a.size() == 1 && a.get(0) == 10 && b.size() == 0);
+
+    a.insert(10);
+    a.insert(3);
+    b.insert(100);
+    b = a;
+    assert(a.erase(10));
+    b.insert(1);
+    assert(a.size() == 2 && a.prefix_sum(2) == 13);
+    assert(b.size() == 4 && b.prefix_sum(4) == 24 && b.lower_bound(10) == 2);
+    b = b;
+    auto c = std::move(b);
+    assert(b.size() == 0 && c.size() == 4);
+    a = std::move(c);
+    assert(c.size() == 0 && a.get(0) == 1 && a.prefix_sum(4) == 24);
+    a = b;
+    assert(a.size() == 0);
+}
+
 int main() {
+    test_copy_and_move();
     std::mt19937 rng(4);
     std::uniform_int_distribution<int> type_dist(1, 6);
     std::uniform_int_distribution<long long> val_dist(0, 1000);

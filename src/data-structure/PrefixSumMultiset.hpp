@@ -10,125 +10,142 @@
  */
 template <typename T, typename Compare = std::less<T>>
 struct PrefixSumMultiset {
+  private:
+    struct Node;
+    using Ptr = std::unique_ptr<Node>;
+
     struct Node {
-        T val;
-        T sum;
-        int size;
+        T val, sum;
+        int size = 1;
         unsigned int priority;
-        Node *l, *r;
-        Node(T val, unsigned int priority) 
-            : val(val), sum(val), size(1), priority(priority), l(nullptr), r(nullptr) {}
+        Ptr l, r;
+
+        Node(T val, unsigned int priority) : val(val), sum(val), priority(priority) {}
     };
 
-    Node* root = nullptr;
+    Ptr root;
     std::mt19937 rng;
     Compare cmp;
 
+    static int size(const Ptr& t) { return t ? t->size : 0; }
+    static T sum(const Ptr& t) { return t ? t->sum : T(0); }
+
+    static void update(Node& t) {
+        t.size = 1 + size(t.l) + size(t.r);
+        t.sum = t.val + sum(t.l) + sum(t.r);
+    }
+
+    static Ptr clone(const Ptr& t) {
+        if (!t) return {};
+        auto copy = std::make_unique<Node>(t->val, t->priority);
+        copy->l = clone(t->l);
+        copy->r = clone(t->r);
+        update(*copy);
+        return copy;
+    }
+
+    static Ptr merge(Ptr l, Ptr r) {
+        if (!l) return r;
+        if (!r) return l;
+        if (l->priority > r->priority) {
+            l->r = merge(std::move(l->r), std::move(r));
+            update(*l);
+            return l;
+        }
+        r->l = merge(std::move(l), std::move(r->l));
+        update(*r);
+        return r;
+    }
+
+    // cmp の順で v 以下と v より後ろに分ける。
+    std::pair<Ptr, Ptr> split(Ptr t, const T& v) {
+        if (!t) return {};
+        if (!cmp(v, t->val)) {
+            auto [a, b] = split(std::move(t->r), v);
+            t->r = std::move(a);
+            update(*t);
+            return {std::move(t), std::move(b)};
+        }
+        auto [a, b] = split(std::move(t->l), v);
+        t->l = std::move(b);
+        update(*t);
+        return {std::move(a), std::move(t)};
+    }
+
+    bool erase_one(Ptr& t, const T& x) {
+        if (!t) return false;
+        if (!cmp(t->val, x) && !cmp(x, t->val)) {
+            t = merge(std::move(t->l), std::move(t->r));
+            return true;
+        }
+        bool erased = erase_one(cmp(x, t->val) ? t->l : t->r, x);
+        if (erased) update(*t);
+        return erased;
+    }
+
+  public:
     PrefixSumMultiset(Compare c = Compare()) : rng(std::random_device{}()), cmp(c) {}
+
+    PrefixSumMultiset(const PrefixSumMultiset& other)
+        : root(clone(other.root)), rng(other.rng), cmp(other.cmp) {}
+
+    PrefixSumMultiset& operator=(const PrefixSumMultiset& other) {
+        if (this != &other) *this = PrefixSumMultiset(other);
+        return *this;
+    }
+
+    PrefixSumMultiset(PrefixSumMultiset&&) = default;
+    PrefixSumMultiset& operator=(PrefixSumMultiset&&) = default;
 
     int size() const { return size(root); }
 
-    int size(Node* t) const { return t ? t->size : 0; }
-    T sum(Node* t) const { return t ? t->sum : T(0); }
-
-    Node* update(Node* t) {
-        if (t) {
-            t->size = 1 + size(t->l) + size(t->r);
-            t->sum = t->val + sum(t->l) + sum(t->r);
-        }
-        return t;
-    }
-
-    Node* merge(Node* l, Node* r) {
-        if (!l || !r) return l ? l : r;
-        if (l->priority > r->priority) {
-            l->r = merge(l->r, r);
-            return update(l);
-        } else {
-            r->l = merge(l, r->l);
-            return update(r);
-        }
-    }
-
-    std::pair<Node*, Node*> split(Node* t, T v) {
-        if (!t) return {nullptr, nullptr};
-        // t->val <= v  =>  !(v < t->val)
-        if (!cmp(v, t->val)) {
-            auto p = split(t->r, v);
-            t->r = p.first;
-            return {update(t), p.second};
-        } else {
-            auto p = split(t->l, v);
-            t->l = p.second;
-            return {p.first, update(t)};
-        }
-    }
-
     void insert(T x) {
-        auto p = split(root, x);
-        Node* n = new Node(x, rng());
-        root = merge(merge(p.first, n), p.second);
+        auto node = std::make_unique<Node>(x, rng());
+        auto [l, r] = split(std::move(root), x);
+        root = merge(merge(std::move(l), std::move(node)), std::move(r));
     }
 
-    bool erase_one(Node*& t, T x) {
-        if (!t) return false;
-        // t->val == x => !(t->val < x) && !(x < t->val)
-        if (!cmp(t->val, x) && !cmp(x, t->val)) {
-            Node* old = t;
-            t = merge(t->l, t->r);
-            delete old;
-            return true;
-        }
-        bool res;
-        if (cmp(x, t->val)) res = erase_one(t->l, x);
-        else res = erase_one(t->r, x);
-        update(t);
-        return res;
-    }
-
-    bool erase(T x) {
-        return erase_one(root, x);
-    }
+    bool erase(T x) { return erase_one(root, x); }
 
     T get(int k) const { // 0-indexed k-th
         assert(k >= 0 && k < size(root));
-        Node* t = root;
+        const Node* t = root.get();
         while (t) {
             int lsz = size(t->l);
             if (k == lsz) return t->val;
-            if (k < lsz) t = t->l;
+            if (k < lsz) t = t->l.get();
             else {
                 k -= lsz + 1;
-                t = t->r;
+                t = t->r.get();
             }
         }
         return T();
     }
 
     int lower_bound(T x) const {
-        Node* t = root;
+        const Node* t = root.get();
         int count = 0;
         while (t) {
             if (cmp(t->val, x)) {
                 count += size(t->l) + 1;
-                t = t->r;
+                t = t->r.get();
             } else {
-                t = t->l;
+                t = t->l.get();
             }
         }
         return count;
     }
 
     int upper_bound(T x) const {
-        Node* t = root;
+        const Node* t = root.get();
         int count = 0;
         while (t) {
             // t->val <= x => !(x < t->val)
             if (!cmp(x, t->val)) {
                 count += size(t->l) + 1;
-                t = t->r;
+                t = t->r.get();
             } else {
-                t = t->l;
+                t = t->l.get();
             }
         }
         return count;
@@ -137,7 +154,7 @@ struct PrefixSumMultiset {
     T prefix_sum(int k) const {
         if (k <= 0) return 0;
         if (k >= size(root)) return sum(root);
-        Node* t = root;
+        const Node* t = root.get();
         T res = 0;
         while (t) {
             int lsz = size(t->l);
@@ -146,11 +163,11 @@ struct PrefixSumMultiset {
                 break;
             }
             if (k < lsz) {
-                t = t->l;
+                t = t->l.get();
             } else {
                 res += sum(t->l) + t->val;
                 k -= lsz + 1;
-                t = t->r;
+                t = t->r.get();
             }
         }
         return res;
@@ -159,18 +176,18 @@ struct PrefixSumMultiset {
     int lower_bound_prefix_sum(T target) const {
         if (target <= 0) return 0;
         if (sum(root) < target) return size(root) + 1;
-        Node* t = root;
+        const Node* t = root.get();
         int res_k = 0;
         while (t) {
             T left_sum = sum(t->l);
             if (target <= left_sum) {
-                t = t->l;
+                t = t->l.get();
             } else if (target <= left_sum + t->val) {
                 return res_k + size(t->l) + 1;
             } else {
                 target -= left_sum + t->val;
                 res_k += size(t->l) + 1;
-                t = t->r;
+                t = t->r.get();
             }
         }
         return res_k;
