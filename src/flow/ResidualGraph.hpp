@@ -4,6 +4,7 @@
 
 /**
  * @brief 最大流用の残余グラフ
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/flow/ResidualGraph.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  * @note Based on AtCoder Library (CC0 1.0)

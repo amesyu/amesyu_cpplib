@@ -4,6 +4,7 @@
 
 /**
  * @brief Primitive Root (原始根)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/PrimitiveRoot.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  * @note m は素数. m - 1 の素因数分解に O(sqrt(m)) かかる

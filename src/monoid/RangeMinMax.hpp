@@ -6,6 +6,7 @@
 
 /**
  * @brief 区間 chmin・chmax・加算・代入と区間最小値・最大値
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/RangeMinMax.hpp
  * @date 2026-12-18 22:52 (JST)
  * @commit 36d8419
  */

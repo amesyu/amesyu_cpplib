@@ -5,6 +5,7 @@
 
 /**
  * @brief 線分・点との距離
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/Segment.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

@@ -6,6 +6,7 @@
 
 /**
  * @brief パス上のモノイド積 (HLD + セグメント木, 非可換対応, O(log² n))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/PathMonoidProduct.hpp
  * @date 2026-12-18 22:43 (JST)
  * @commit 3fdcf2c
  */

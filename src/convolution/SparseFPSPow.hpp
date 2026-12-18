@@ -4,6 +4,7 @@
 
 /**
  * @brief 疎な形式的冪級数の非負整数乗 (非零項数 k, O(nk))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/convolution/SparseFPSPow.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

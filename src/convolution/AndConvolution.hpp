@@ -5,6 +5,7 @@
 
 /**
  * @brief AND Convolution (長さは 2 冪)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/convolution/AndConvolution.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

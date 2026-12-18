@@ -5,6 +5,7 @@
 
 /**
  * @brief Chinese Remainder Theorem (中国剰余定理)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/ChineseRemainderTheorem.hpp
  * @date 2026-12-17 16:43 (JST)
  * @commit 9af20d1
  * @note drken1215/algorithm (CC0-1.0) を改変

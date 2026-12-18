@@ -4,6 +4,7 @@
 
 /**
  * @brief ダブリング (k 回の遷移先と遷移に付随するモノイド積)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/Doubling.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

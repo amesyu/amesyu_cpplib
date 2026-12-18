@@ -5,6 +5,7 @@
 
 /**
  * @brief Euler Tour (部分木を半開区間 [in[v],out[v]) に変換)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/EulerTour.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

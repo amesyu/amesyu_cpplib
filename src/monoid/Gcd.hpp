@@ -4,6 +4,7 @@
 
 /**
  * @brief Gcd (区間の最大公約数)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/Gcd.hpp
  * @date 2026-12-18 22:52 (JST)
  * @commit 36d8419
  */

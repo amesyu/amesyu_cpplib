@@ -7,6 +7,7 @@ _Pragma("GCC optimize(\"O3,unroll-loops\")")
 
 /**
  * @brief Contest Template
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/template/Template.hpp
  * @date 2026-12-19 00:49 (JST)
  * @commit 56c82dc
  */

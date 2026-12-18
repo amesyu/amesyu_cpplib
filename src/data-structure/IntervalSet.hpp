@@ -6,6 +6,7 @@
 
 /**
  * @brief Interval Set (整数の半開区間の和集合、順位・前後の値)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/IntervalSet.hpp
  * @date 2026-12-18 23:15 (JST)
  * @commit f713eb2
  */

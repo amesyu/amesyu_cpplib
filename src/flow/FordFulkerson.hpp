@@ -5,6 +5,7 @@
 
 /**
  * @brief Ford-Fulkerson (整数容量, O(F (V+E)))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/flow/FordFulkerson.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

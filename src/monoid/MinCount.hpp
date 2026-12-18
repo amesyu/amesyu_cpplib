@@ -4,6 +4,7 @@
 
 /**
  * @brief MinCount (区間加算・最小値とその重みの総和)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/MinCount.hpp
  * @date 2026-12-18 22:43 (JST)
  * @commit 3fdcf2c
  */

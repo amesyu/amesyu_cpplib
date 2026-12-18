@@ -5,6 +5,7 @@
 
 /**
  * @brief 永続遅延セグメント木 (set / apply は新しい版を返す)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/PersistentLazySegmentTree.hpp
  * @date 2026-12-18 22:43 (JST)
  * @commit 3fdcf2c
  */

@@ -4,6 +4,7 @@
 
 /**
  * @brief Prefix Sum Multiset (Treap)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/PrefixSumMultiset.hpp
  * @date 2026-12-18 22:59 (JST)
  * @commit ed29fdd
  * @note 挿入・削除・k 番目・lower_bound・prefix sum・prefix sum の二分探索を O(log N)

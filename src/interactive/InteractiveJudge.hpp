@@ -4,6 +4,7 @@
 
 /**
  * @brief 対話問題用の入出力 (質問回数制限・ローカル実行対応)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/interactive/InteractiveJudge.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

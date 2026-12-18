@@ -4,6 +4,7 @@
 
 /**
  * @brief Binary Trie (多重集合, 一括 XOR, 順位, XOR 最小値・最大値)
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/BinaryTrie.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

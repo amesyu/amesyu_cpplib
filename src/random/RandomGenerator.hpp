@@ -4,6 +4,7 @@
 
 /**
  * @brief Xorshift64 (シード指定可, 乱数区間は [l,r))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/random/RandomGenerator.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

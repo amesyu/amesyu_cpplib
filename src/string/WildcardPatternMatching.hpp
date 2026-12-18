@@ -5,6 +5,7 @@
 
 /**
  * @brief ワイルドカード付き文字列照合 (両側の ? に対応, O(n log n))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/WildcardPatternMatching.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */

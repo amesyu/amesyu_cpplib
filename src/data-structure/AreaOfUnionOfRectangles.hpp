@@ -7,6 +7,7 @@
 
 /**
  * @brief Area of Union of Rectangles (長方形の和集合の面積, O(n log n))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/AreaOfUnionOfRectangles.hpp
  * @date 2026-12-18 22:43 (JST)
  * @commit 3fdcf2c
  */

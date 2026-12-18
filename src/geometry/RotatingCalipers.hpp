@@ -5,6 +5,7 @@
 
 /**
  * @brief 回転キャリパー法 (凸多角形の直径, O(n))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/RotatingCalipers.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513
  */
