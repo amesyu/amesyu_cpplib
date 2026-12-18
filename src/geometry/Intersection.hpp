@@ -73,7 +73,11 @@ inline std::vector<Point> intersection(Circle c, Segment s) {
     if (equal(s.a, s.b))
         return c.contains(s.a) == 0 ? std::vector<Point>{s.a} : std::vector<Point>{};
     auto points = intersection(c, Line(s.a, s.b));
-    std::erase_if(points, [&](Point p) { return !s.contains(p); });
+    // 直線上にあることは既知。外積を再計算せず、線分方向の距離で両端を判定する。
+    Point dir = (s.b - s.a) / length(s.b - s.a);
+    std::erase_if(points, [&](Point p) {
+        return dot(p - s.a, dir) < -eps || dot(p - s.b, dir) > eps;
+    });
     return points;
 }
 

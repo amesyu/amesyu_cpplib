@@ -4,7 +4,29 @@
 using namespace std;
 using namespace geometry;
 
+void test_circle_segment() {
+    Circle c({0, 0}, 1);
+    // 原点を通る長い斜めの線分。外積で共線性を再判定すると交点を失う。
+    for (Real scale : {1000.L, 1000000.L}) {
+        Point d{scale, 10 * scale};
+        for (Segment s : {Segment{{-d.x, -d.y}, d}, Segment{d, {-d.x, -d.y}}}) {
+            auto points = intersection(c, s);
+            assert(intersects(c, s) && points.size() == 2);
+            Point unit = d / length(d);
+            if (s.a.x > 0) unit = unit * -1;
+            assert(equal(points[0], unit * -1) && equal(points[1], unit));
+        }
+    }
+    assert(intersection(c, Segment{{0, 0}, {2, 0}}).size() == 1);
+    assert(intersection(c, Segment{{1, 0}, {2, 0}}).size() == 1);
+    assert(intersection(c, Segment{{1, 0}, {1, 0}}).size() == 1);
+    assert(intersection(c, Segment{{-1, 1}, {1, 1}}).size() == 1);
+    assert(intersection(c, Segment{{-0.5L, 0}, {0.5L, 0}}).empty());
+    assert(intersection(c, Segment{{1 + 10 * eps, 0}, {2, 0}}).empty());
+}
+
 void test() {
+    test_circle_segment();
     mt19937 rng(13);
     for (int it = 0; it < 200; ++it) {
         Polygon p;
