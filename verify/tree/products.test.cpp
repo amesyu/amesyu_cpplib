@@ -38,16 +38,32 @@ struct DP {
 };
 
 void test() {
+    assert(frequency_table_of_tree_distance(Tree(0)).empty());
+    // 長い枝を複数持つ木で補正項の NTT も通す。
+    Tree fork(601);
+    for (int i = 1; i <= 600; ++i) fork.add_undirected_edge(i, i % 100 == 1 ? 0 : i - 1);
+    auto histogram = frequency_table_of_tree_distance(fork);
+    for (int d = 1; d <= 600; ++d) {
+        int same = 6 * max(0, 101 - d);
+        int across = 15 * max(0, min(100, d - 1) - max(1, d - 100) + 1);
+        assert(histogram[d] == same + across);
+    }
     mt19937 rng(42);
     for (int n : {1, 2, 11, 49, 100, 251})
-        for (int type = 0; type < 3; ++type) {
+        for (int type = 0; type < 4; ++type) {
             Tree g(n);
             vector<long long> a(n);
             vector<string> s(n);
             for (int i = 0; i < n; ++i) {
                 a[i] = rng() % 20;
                 s[i] = char('a' + a[i]);
-                if (i) g.add_undirected_edge(i, type == 0 ? i - 1 : type == 1 ? 0 : rng() % i);
+                if (!i) continue;
+                int p = i - 1;
+                if (type == 1) p = 0;
+                if (type == 2) p = rng() % i;
+                // 長いパスの途中の異なる位置に、複数の長い枝を付ける。
+                if (type == 3 && i >= 100 && i % 50 == 0) p = i / 5;
+                g.add_undirected_edge(i, p);
             }
             EulerTour t(g);
             PathSum<> sums(g, a);

@@ -27,9 +27,10 @@
 - [x]: Path Monoid Product (HLD + Segment Tree) — `PathMonoidProduct.hpp`
 - [x]: SubTree Product (Euler Tour + Segment Tree) — `SubtreeProduct.hpp`
 
-- [x]: frequency-table-of-tree-distance — `FrequencyTableOfTreeDistance.hpp`
+- [v]: frequency-table-of-tree-distance (O(n log n)) — `FrequencyTableOfTreeDistance.hpp`
 
 ## Fenwick Tree (BIT) (`src/fenwick-tree/`)
+- [v]: Dynamic Fenwick Tree (online, sum, max_right, min_left) — `DynamicFenwickTree.hpp`
 - [v]: BIT, Range Update, Point Update — `FenwickTree.hpp` (`FenwickTree`, `ExFenwickTree`)
 
 ## Math (`src/math/`)
@@ -79,6 +80,7 @@
 ## Other Data Structures / Algorithms (`src/data-structure/`)
 - [x]: AreaOfUnionOfRectangles (MinCount + lazy_segtree) — `AreaOfUnionOfRectangles.hpp`
 - [x]: Convex Hull Trick (Deque, online) — `ConvexHullTrick.hpp`
+- [x]: Interval Set (rank, k-th, prev, next) — `IntervalSet.hpp`
 - [v]: Treap with prefix sum — `PrefixSumMultiset.hpp` (ランダムテストのみ. モノイド一般化は TODO)
 - [x]: Monotonic Stack — `MonotonicStack.hpp`
 - [x]: Monotone Minima — `MonotoneMinima.hpp`

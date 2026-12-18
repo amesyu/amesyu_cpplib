@@ -13,23 +13,22 @@ struct segtree {
     using S = typename M::S;
 
     segtree() : segtree(0) {}
-    segtree(int n) : segtree(std::vector<S>(n, M::e())) {}
-    segtree(const std::vector<S>& v) : _n(int(v.size())) {
-        log = 0;
-        while ((1U << log) < (unsigned int)(_n)) log++;
-        size = 1 << log;
-        d = std::vector<S>(2 * size, M::e());
-        for (int i = 0; i < _n; i++) d[size + i] = v[i];
-        for (int i = size - 1; i >= 1; i--) {
-            update(i);
-        }
+    segtree(int n)
+        : _n(n), size(std::bit_ceil(unsigned(std::max(n, 1)))),
+          d(2 * size, M::e()) {
+        assert(n >= 0);
+    }
+
+    segtree(const std::vector<S>& v) : segtree(int(v.size())) {
+        std::copy(v.begin(), v.end(), d.begin() + size);
+        for (int i = size - 1; i >= 1; --i) update(i);
     }
 
     void set(int p, S x) {
         assert(0 <= p && p < _n);
         p += size;
-        d[p] = x;
-        for (int i = 1; i <= log; i++) update(p >> i);
+        d[p] = std::move(x);
+        for (p >>= 1; p; p >>= 1) update(p);
     }
 
     S get(int p) const {
@@ -39,15 +38,20 @@ struct segtree {
 
     S prod(int l, int r) const {
         assert(0 <= l && l <= r && r <= _n);
-        S sml = M::e(), smr = M::e();
+        if (l == r) return M::e();
+        if (l == 0 && r == _n) return all_prod();
         l += size;
         r += size;
 
+        // 左端から取れる最大の整列区間を飛び、残りは右端から取る。
+        S sml = M::e(), smr = M::e();
+        while ((l & -l) <= r - l) {
+            sml = M::op(sml, d[l >> std::countr_zero(unsigned(l))]);
+            l += l & -l;
+        }
         while (l < r) {
-            if (l & 1) sml = M::op(sml, d[l++]);
-            if (r & 1) smr = M::op(d[--r], smr);
-            l >>= 1;
-            r >>= 1;
+            smr = M::op(d[(r >> std::countr_zero(unsigned(r))) - 1], smr);
+            r &= r - 1;
         }
         return M::op(sml, smr);
     }
@@ -64,18 +68,20 @@ struct segtree {
         l += size;
         S sm = M::e();
         do {
-            while (l % 2 == 0) l >>= 1;
-            if (!f(M::op(sm, d[l]))) {
+            l >>= std::countr_zero(unsigned(l));
+            S next = M::op(sm, d[l]);
+            if (!f(next)) {
                 while (l < size) {
                     l = (2 * l);
-                    if (f(M::op(sm, d[l]))) {
-                        sm = M::op(sm, d[l]);
+                    next = M::op(sm, d[l]);
+                    if (f(next)) {
+                        sm = std::move(next);
                         l++;
                     }
                 }
                 return l - size;
             }
-            sm = M::op(sm, d[l]);
+            sm = std::move(next);
             l++;
         } while ((l & -l) != l);
         return _n;
@@ -91,25 +97,26 @@ struct segtree {
         r += size;
         S sm = M::e();
         do {
-            r--;
-            while (r > 1 && (r % 2)) r >>= 1;
-            if (!f(M::op(d[r], sm))) {
+            r = std::max(1, (r >> std::countr_zero(unsigned(r))) - 1);
+            S next = M::op(d[r], sm);
+            if (!f(next)) {
                 while (r < size) {
                     r = (2 * r + 1);
-                    if (f(M::op(d[r], sm))) {
-                        sm = M::op(d[r], sm);
+                    next = M::op(d[r], sm);
+                    if (f(next)) {
+                        sm = std::move(next);
                         r--;
                     }
                 }
                 return r + 1 - size;
             }
-            sm = M::op(d[r], sm);
+            sm = std::move(next);
         } while ((r & -r) != r);
         return 0;
     }
 
   private:
-    int _n, size, log;
+    int _n, size;
     std::vector<S> d;
 
     void update(int k) { d[k] = M::op(d[2 * k], d[2 * k + 1]); }

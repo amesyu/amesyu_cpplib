@@ -5,6 +5,8 @@ documentation_of: //src/segment-tree/DynamicSegmentTree.hpp
 
 `dynamic_segtree<M, Index>` は `[0, n)` または `[l, r)` を指定して構築します。座標型 `Index` の既定値は `long long` です。`set(p, x)` で上書きし、`prod(l, r)` は座標順に積を取ります。未設定の座標は `M::e()` です。
 
+配列を渡すと、中央の要素を根に選んで左右を再帰的に構築します。長さ n の配列からの構築は O(n) です。
+
 AVL 木に更新済みの座標のみを保持します。異なる更新座標数を N として空間 O(N)、`set`・`get`・`prod`・`max_right`・`min_left` は各 O(log(N + 1))、`all_prod` は O(1) です。境界探索の述語は単位元で真、区間を伸ばすと単調に偽になるものを指定します。
 
 ## 使用例

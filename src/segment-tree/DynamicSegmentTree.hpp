@@ -18,7 +18,7 @@ struct dynamic_segtree {
     dynamic_segtree(Index l, Index r) : lo(l), hi(r) { assert(l <= r); }
 
     explicit dynamic_segtree(const std::vector<S>& a) : dynamic_segtree(Index(a.size())) {
-        for (int i = 0; i < int(a.size()); ++i) set(i, a[i]);
+        root = build(a, 0, int(a.size()));
     }
 
     void set(Index p, S x) {
@@ -84,6 +84,18 @@ struct dynamic_segtree {
         auto [l, r] = t.child;
         t.height = 1 + std::max(height(l), height(r));
         t.prod = M::op(M::op(product(l), t.value), product(r));
+    }
+
+    // 配列は座標順なので平衡木を線形時間で構築できる。
+    int build(const std::vector<S>& a, int l, int r) {
+        if (l == r) return -1;
+        int m = std::midpoint(l, r);
+        int v = int(nodes.size());
+        nodes.push_back({Index(m), a[m], a[m]});
+        nodes[v].child[0] = build(a, l, m);
+        nodes[v].child[1] = build(a, m + 1, r);
+        pull(v);
+        return v;
     }
 
     // dir 側の子を新しい根にする.
