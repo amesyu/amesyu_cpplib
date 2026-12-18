@@ -89,6 +89,7 @@
 - [v]: Cumulative Sum (1D) — `CumulativeSum.hpp`
 - [x]: Cumulative Sum (2D) — `CumulativeSum2D.hpp`
 - [x]: Mo's Algorithm — `MoAlgorithm.hpp`
+- [x]: Rollback Mo — `RollbackMo.hpp`
 - [v]: Union Find — `UnionFind.hpp`
 - [x]: Weighted Union Find (group potentials) — `WeightedUnionFind.hpp`
 - [v]: Erasable Priority Queue — `ExtPriorityQueue.hpp` (ランダムテストのみ)
@@ -105,7 +106,7 @@
 - [x]: Graph Generator (random, tree, DAG, bipartite, planar) — `GraphGenerator.hpp`
 
 ## Interactive (`src/interactive/`)
-- [x]: interactive judge — `InteractiveJudge.hpp`
+- [x]: interactive judge (judge と solver を istream / ostream で接続) — `InteractiveJudge.hpp`
 
 ## Flow (`src/flow/`)
 - [x]: Dinic — `Dinic.hpp`

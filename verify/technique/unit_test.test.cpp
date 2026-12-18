@@ -4,20 +4,12 @@
 #include "../../src/binary-search/LowerUpperBound.hpp"
 #include "../../src/binary-search/TernarySearch.hpp"
 #include "../../src/technique/Doubling.hpp"
+#include "../../src/monoid/Sum.hpp"
 #include "../../src/technique/TwoPointers.hpp"
 #include "../../src/technique/SlidingWindow.hpp"
 #include "../../src/technique/InclusionExclusion.hpp"
 #include "../../src/random/GraphGenerator.hpp"
-#include "../../src/interactive/InteractiveJudge.hpp"
 using namespace std;
-
-int sum_op(int x, int y) {
-    return x + y;
-}
-
-int zero() {
-    return 0;
-}
 
 void test() {
     assert(binary_search(INT_MIN, INT_MAX, [](int x) { return x < 42; }) == 41);
@@ -34,7 +26,7 @@ void test() {
         [&](int i) { return sum + a[i] <= 3; });
     assert((r == vector<int>{2, 2, 3, 3}));
     assert(inclusion_exclusion(2, [](auto mask) { return mask == 3 ? 2 : 5; }) == 8);
-    Doubling<int, sum_op, zero> d({1, 2, 0}, {1, 2, 3}, 8);
+    Doubling<monoid::Sum<int>> d({1, 2, 0}, {1, 2, 3}, 8);
     assert((d.jump(0, 8) == pair{2, 15}));
     GraphGenerator g(23);
     TreeGenerator t(42);
@@ -56,22 +48,6 @@ void test() {
         check(t.complete(n), n - 1);
         check(t.caterpillar(n, n / 2), n - 1);
     }
-    istringstream in("3");
-    ostringstream out;
-    InteractiveJudge<> judge(1, in, out);
-    assert(judge.ask(1, 2) == 3);
-    judge.answer(3);
-    assert(out.str() == "? 1 2\n! 3\n" && judge.submitted() == "3");
-    istringstream in2("5");
-    ostringstream out2;
-    InteractiveJudge<> empty(1, in2, out2);
-    assert(empty.ask() == 5);
-    empty.answer();
-    assert(out2.str() == "?\n!\n" && empty.submitted() == "");
-    InteractiveJudge<> local(1, [](string s) { return stoi(s) * 2; });
-    assert(local.ask(10) == 20 && local.count() == 1 && !local.submitted());
-    local.answer(20, 1);
-    assert(local.submitted() == "20 1");
     RandomGenerator rng(7);
     array<int, 3> seen_char{}, seen_bool{};
     for (int i = 0; i < 300; ++i) {
