@@ -43,7 +43,6 @@ template <class T = long long> struct RangeAffineSum : RangeSum<T> {
     };
 
     static S mapping(F f, S x) { return {T(f.a * x.sum + f.b * T(x.len)), x.len}; }
-    // f(g(x)) = a_f * (a_g * x + b_g) + b_f
     static F composition(F f, F g) { return {T(f.a * g.a), T(f.a * g.b + f.b)}; }
     static F id() { return {T(1), T(0)}; }
 

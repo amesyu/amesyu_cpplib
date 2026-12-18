@@ -140,7 +140,6 @@ struct PrefixSumMultiset {
         const Node* t = root.get();
         int count = 0;
         while (t) {
-            // t->val <= x => !(x < t->val)
             if (!cmp(x, t->val)) {
                 count += size(t->l) + 1;
                 t = t->r.get();

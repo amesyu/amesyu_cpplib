@@ -35,7 +35,6 @@ public:
         }
         return ret;
     }
-    // 最小素因数
     int min_factor(int x) const {
         assert(2 <= x && x < n_);
         return lpf[x];

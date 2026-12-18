@@ -15,7 +15,6 @@ inline long long mod(long long a, long long m) {
     return a < 0 ? a + m : a;
 }
 
-// n^k (T は乗算が定義された型)
 template<class T>
 T ipow(T n, long long k) {
     assert(k >= 0);

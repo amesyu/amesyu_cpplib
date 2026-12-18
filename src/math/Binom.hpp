@@ -35,7 +35,6 @@ public:
         assert(n <= n_);
         return fac[n] * (finv[k] * finv[n - k] % mod_) % mod_;
     }
-    // nPk
     long long perm(int n, int k) const {
         if (n < 0 || k < 0 || n < k) return 0;
         assert(n <= n_);

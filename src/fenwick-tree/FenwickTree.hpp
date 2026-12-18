@@ -18,7 +18,6 @@ public:
         for (int i = 0; i < _n; ++i) add(i, a[i]);
     }
 
-    // a[i] += x
     void add(int i, T x) {
         assert(0 <= i && i < _n);
         i++;
@@ -39,13 +38,11 @@ public:
         return r;
     }
 
-    // a[l] + ... + a[r - 1]
     T sum(int l, int r) const {
         assert(0 <= l && l <= r && r <= _n);
         return get(r) - get(l);
     }
 
-    // a[i] = x
     void set(int i, T x) {
         add(i, x - sum(i, i + 1));
     }
@@ -63,7 +60,6 @@ public:
     ExFenwickTree() : ExFenwickTree(0) {}
     ExFenwickTree(int n) : _n(n), p(n + 1), q(n + 1) {}
 
-    // a[l, r) += w
     void add(int l, int r, T w) {
         assert(0 <= l && l <= r && r <= _n);
         p.add(l, -w * l);
@@ -78,7 +74,6 @@ public:
         return p.get(r) + q.get(r) * r;
     }
 
-    // a[l] + ... + a[r - 1]
     T sum(int l, int r) const {
         assert(0 <= l && l <= r && r <= _n);
         return get(r) - get(l);

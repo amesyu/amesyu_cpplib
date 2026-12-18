@@ -1,7 +1,6 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
-// oj-bundle は #pragma GCC を扱えないため _Pragma で書く
 _Pragma("GCC target(\"avx2\")")
 _Pragma("GCC optimize(\"O3,unroll-loops\")")
 
@@ -13,7 +12,6 @@ _Pragma("GCC optimize(\"O3,unroll-loops\")")
 using namespace std;
 using i32 = int; using i64 = long long; using f32 = float; using f64 = double; using f80 = long double;
 
-// rep(i, n): [0, n), rep(i, l, r): [l, r), rep(i, l, r, d): d > 0 なら [l, r) を昇順, d < 0 なら (r, l] を降順 (d != 0). 端点は最初に 1 回だけ評価する.
 #define overload4(a, b, c, d, e, ...) e
 #define rep1(i, n) for (i64 i = 0, i##_end = (n); i < i##_end; ++i)
 #define rep2(i, l, r) for (i64 i = (l), i##_end = (r); i < i##_end; ++i)

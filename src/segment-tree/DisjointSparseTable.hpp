@@ -36,7 +36,6 @@ struct DisjointSparseTable {
         assert(0 <= p && p < n - 2);
         return prod(p, p + 1);
     }
-    // [l, r)
     S prod(int l, int r) const {
         assert(0 <= l && l <= r && r <= n - 2);
         if (l == r) return M::e();

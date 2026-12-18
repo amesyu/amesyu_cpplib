@@ -71,7 +71,6 @@ struct WeightedUnionFind {
         return a;
     }
 
-    // UnionFind と同様, 新しく連結した場合のみ true.
     bool unite(int x, int y, T w) {
         if (same(x, y)) return false;
         merge(x, y, w);

@@ -51,7 +51,6 @@ template <class Reply = int> struct InteractiveJudge {
     Handler handler;
     std::optional<std::string> result;
 
-    // 引数なしなら空文字列.
     template <class... Args> static std::string join(const Args&... args) {
         std::ostringstream os;
         [[maybe_unused]] bool first = true;

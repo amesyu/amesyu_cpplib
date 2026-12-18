@@ -24,7 +24,6 @@ struct CumulativeSum {
         assert(0 <= x && x <= _n);
         return d[x];
     }
-    // [l, r)
     T prod(int l, int r) const {
         assert(0 <= l && l <= r && r <= _n);
         return d[r] - d[l];
