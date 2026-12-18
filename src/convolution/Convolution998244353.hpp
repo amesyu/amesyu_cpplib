@@ -5,8 +5,8 @@
 
 /**
  * @brief 998244353 専用の高速畳み込み (radix-4 NTT)
- * @date 2026-12-19 00:21 (JST)
- * @commit 490569a
+ * @date 2026-12-19 00:49 (JST)
+ * @commit 56c82dc
  */
 namespace convolution998244353_internal {
 using u32 = std::uint32_t;
