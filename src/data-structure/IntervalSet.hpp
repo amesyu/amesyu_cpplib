@@ -6,6 +6,8 @@
 
 /**
  * @brief Interval Set (整数の半開区間の和集合、順位・前後の値)
+ * @date 2026-12-18 23:15 (JST)
+ * @commit f713eb2
  */
 template <std::integral T = long long>
     requires (!std::same_as<T, bool>)

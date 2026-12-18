@@ -24,6 +24,7 @@
 | Cumulative Sum (1D) | [src/data-structure/CumulativeSum.hpp](src/data-structure/CumulativeSum.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 二次元累積和 ([x1,x2) × [y1,y2)) | [src/data-structure/CumulativeSum2D.hpp](src/data-structure/CumulativeSum2D.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Erasable Priority Queue (削除可能優先度付きキュー) | [src/data-structure/ExtPriorityQueue.hpp](src/data-structure/ExtPriorityQueue.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
+| Interval Set (整数の半開区間の和集合、順位・前後の値) | [src/data-structure/IntervalSet.hpp](src/data-structure/IntervalSet.hpp) | 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) |
 | Li Chao Tree (座標先読み, 直線・線分追加, 最小値) | [src/data-structure/LiChaoTree.hpp](src/data-structure/LiChaoTree.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Mo's Algorithm (オフライン区間クエリ) | [src/data-structure/MoAlgorithm.hpp](src/data-structure/MoAlgorithm.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Monotone Minima (各行の最左の最小列が広義単調増加) | [src/data-structure/MonotoneMinima.hpp](src/data-structure/MonotoneMinima.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -33,6 +34,7 @@
 | Union Find | [src/data-structure/UnionFind.hpp](src/data-structure/UnionFind.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Wavelet Matrix (座標圧縮付き, クエリ O(log σ)) | [src/data-structure/WaveletMatrix.hpp](src/data-structure/WaveletMatrix.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 重み付き Union Find (ポテンシャル付き, 償却 O(α(n))) | [src/data-structure/WeightedUnionFind.hpp](src/data-structure/WeightedUnionFind.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
+| Dynamic Fenwick Tree (座標の事前登録不要、一点更新・区間和・境界探索) | [src/fenwick-tree/DynamicFenwickTree.hpp](src/fenwick-tree/DynamicFenwickTree.hpp) | 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) |
 | Fenwick Tree (Binary Indexed Tree) | [src/fenwick-tree/FenwickTree.hpp](src/fenwick-tree/FenwickTree.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Dinic (最大流) | [src/flow/Dinic.hpp](src/flow/Dinic.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Ford-Fulkerson (整数容量, O(F (V+E))) | [src/flow/FordFulkerson.hpp](src/flow/FordFulkerson.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -79,12 +81,12 @@
 | 木の生成 (辺リスト, 頂点ラベルはランダム) | [src/random/TreeGenerator.hpp](src/random/TreeGenerator.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Binary Trie (多重集合, 一括 XOR, 順位, XOR 最小値・最大値) | [src/segment-tree/BinaryTrie.hpp](src/segment-tree/BinaryTrie.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Disjoint Sparse Table | [src/segment-tree/DisjointSparseTable.hpp](src/segment-tree/DisjointSparseTable.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
-| Dynamic Segment Tree (AVL 木, 一点更新・区間積 O(log N), 空間 O(N)) | [src/segment-tree/DynamicSegmentTree.hpp](src/segment-tree/DynamicSegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
-| Lazy Segment Tree | [src/segment-tree/LazySegmentTree.hpp](src/segment-tree/LazySegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| Dynamic Segment Tree (AVL 木, 一点更新・区間積 O(log N), 空間 O(N)) | [src/segment-tree/DynamicSegmentTree.hpp](src/segment-tree/DynamicSegmentTree.hpp) | 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) |
+| Lazy Segment Tree | [src/segment-tree/LazySegmentTree.hpp](src/segment-tree/LazySegmentTree.hpp) | 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) |
 | 永続配列 (set は新しい版を返す, get / set は O(log n)) | [src/segment-tree/PersistentArray.hpp](src/segment-tree/PersistentArray.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 永続遅延セグメント木 (set / apply は新しい版を返す) | [src/segment-tree/PersistentLazySegmentTree.hpp](src/segment-tree/PersistentLazySegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | 永続セグメント木 (一点更新・区間積, set は新しい版を返す) | [src/segment-tree/PersistentSegmentTree.hpp](src/segment-tree/PersistentSegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
-| Segment Tree | [src/segment-tree/SegmentTree.hpp](src/segment-tree/SegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| Segment Tree | [src/segment-tree/SegmentTree.hpp](src/segment-tree/SegmentTree.hpp) | 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) |
 | Sqrt Tree (静的区間積, 構築 O(n log log n), クエリ O(1)) | [src/segment-tree/SqrtTree.hpp](src/segment-tree/SqrtTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | Aho-Corasick (複数パターンの出現回数) | [src/string/AhoCorasick.hpp](src/string/AhoCorasick.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Eertree (回文木, 節点 0 と 1 は長さ -1 と 0 の根) | [src/string/Eertree.hpp](src/string/Eertree.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -103,7 +105,7 @@
 | 補助木 (指定頂点と LCA からなる仮想木, 構築 O(k log k)) | [src/tree/AuxiliaryTree.hpp](src/tree/AuxiliaryTree.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Cartesian Tree (最小値が根) | [src/tree/CartesianTree.hpp](src/tree/CartesianTree.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Euler Tour (部分木を半開区間 [in[v],out[v]) に変換) | [src/tree/EulerTour.hpp](src/tree/EulerTour.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| 木の距離頻度表 (重心分解 + 畳み込み, O(n log² n)) | [src/tree/FrequencyTableOfTreeDistance.hpp](src/tree/FrequencyTableOfTreeDistance.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
+| 木の距離頻度表 (最長パス分解と畳み込み, O(n log n)) | [src/tree/FrequencyTableOfTreeDistance.hpp](src/tree/FrequencyTableOfTreeDistance.hpp) | 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) |
 | Heavy Light Decomposition (重軽分解) | [src/tree/HeavyLightDecomposition.hpp](src/tree/HeavyLightDecomposition.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Lowest Common Ancestor (Euler Tour + Disjoint Sparse Table) | [src/tree/LowestCommonAncestor.hpp](src/tree/LowestCommonAncestor.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | パス上のモノイド積 (HLD + セグメント木, 非可換対応, O(log² n)) | [src/tree/PathMonoidProduct.hpp](src/tree/PathMonoidProduct.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
@@ -373,6 +375,18 @@
 
 </details>
 
+## Interval Set (整数の半開区間の和集合、順位・前後の値)
+
+`src/data-structure/IntervalSet.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
+
+</details>
+
 ## Li Chao Tree (座標先読み, 直線・線分追加, 最小値)
 
 `src/data-structure/LiChaoTree.hpp`
@@ -495,6 +509,18 @@
 | --- | --- | --- |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
+
+</details>
+
+## Dynamic Fenwick Tree (座標の事前登録不要、一点更新・区間和・境界探索)
+
+`src/fenwick-tree/DynamicFenwickTree.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
 
 </details>
 
@@ -1122,10 +1148,11 @@
 
 `src/segment-tree/DynamicSegmentTree.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
 | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 
@@ -1135,10 +1162,11 @@
 
 `src/segment-tree/LazySegmentTree.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
 | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
@@ -1191,10 +1219,11 @@
 
 `src/segment-tree/SegmentTree.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
 | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
@@ -1449,14 +1478,15 @@
 
 </details>
 
-## 木の距離頻度表 (重心分解 + 畳み込み, O(n log² n))
+## 木の距離頻度表 (最長パス分解と畳み込み, O(n log n))
 
 `src/tree/FrequencyTableOfTreeDistance.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |

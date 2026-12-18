@@ -7,6 +7,8 @@
 
 /**
  * @brief 木の距離頻度表 (最長パス分解と畳み込み, O(n log n))
+ * @date 2026-12-18 23:15 (JST)
+ * @commit f713eb2
  * @note https://codeforces.com/blog/entry/157677
  */
 namespace tree_distance_internal {

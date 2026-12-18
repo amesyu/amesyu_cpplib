@@ -4,6 +4,8 @@
 
 /**
  * @brief Dynamic Fenwick Tree (座標の事前登録不要、一点更新・区間和・境界探索)
+ * @date 2026-12-18 23:15 (JST)
+ * @commit f713eb2
  */
 // 幅固定の多分岐木。各ブロックの子の和を小さな Fenwick 木に格納する。
 template <class T = long long, std::integral Index = long long>

@@ -5,8 +5,8 @@
 
 /**
  * @brief Lazy Segment Tree
- * @date 2026-12-18 22:43 (JST)
- * @commit 3fdcf2c
+ * @date 2026-12-18 23:15 (JST)
+ * @commit f713eb2
  */
 template <monoid::LazyMonoid M>
 struct lazy_segtree {
