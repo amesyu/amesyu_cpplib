@@ -96,7 +96,7 @@ void test_factorize() {
 }
 
 void test_math() {
-    for (long long p : {998244353LL, 1000000007LL, 2147483629LL}) {
+    for (long long p : {998244353LL, 1000000007LL, 2147483629LL, 2147483647LL}) {
         Binom b(100, p);
         assert(b.get(100, 10) == 17310309456440LL % p);
         assert(b.perm(100, 3) == 970200);
