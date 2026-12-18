@@ -29,7 +29,7 @@
 | Monotone Minima (各行の最左の最小列が広義単調増加) | [src/data-structure/MonotoneMinima.hpp](src/data-structure/MonotoneMinima.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 単調スタック (左右で最も近い, 自分より小さい要素の添字) | [src/data-structure/MonotonicStack.hpp](src/data-structure/MonotonicStack.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Prefix Sum Multiset (Treap) | [src/data-structure/PrefixSumMultiset.hpp](src/data-structure/PrefixSumMultiset.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
-| Range Mex Query (オフライン, O((n+q) log n)) | [src/data-structure/RangeMexQuery.hpp](src/data-structure/RangeMexQuery.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| Range Mex Query (オフライン, O((n+q) log n)) | [src/data-structure/RangeMexQuery.hpp](src/data-structure/RangeMexQuery.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
 | Union Find | [src/data-structure/UnionFind.hpp](src/data-structure/UnionFind.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
 | Wavelet Matrix (座標圧縮付き, クエリ O(log σ)) | [src/data-structure/WaveletMatrix.hpp](src/data-structure/WaveletMatrix.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 重み付き Union Find (ポテンシャル付き, 償却 O(α(n))) | [src/data-structure/WeightedUnionFind.hpp](src/data-structure/WeightedUnionFind.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
@@ -65,8 +65,15 @@
 | Primitive Root (原始根) | [src/math/PrimitiveRoot.hpp](src/math/PrimitiveRoot.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
 | Stern-Brocot Tree (正の既約分数, 経路は L / R のランレングス圧縮) | [src/math/SternBrocotTree.hpp](src/math/SternBrocotTree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | XOR 基底 (非負整数) | [src/math/XorBasis.hpp](src/math/XorBasis.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
+| Gcd (区間の最大公約数) | [src/monoid/Gcd.hpp](src/monoid/Gcd.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
+| Max (区間最大値) | [src/monoid/Max.hpp](src/monoid/Max.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
+| Min (区間最小値) | [src/monoid/Min.hpp](src/monoid/Min.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
 | MinCount (区間加算・最小値とその重みの総和) | [src/monoid/MinCount.hpp](src/monoid/MinCount.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | モノイドと遅延伝播の作用の型制約 | [src/monoid/Monoid.hpp](src/monoid/Monoid.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| 区間 chmin・chmax・加算・代入と区間最小値・最大値 | [src/monoid/RangeMinMax.hpp](src/monoid/RangeMinMax.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
+| 区間加算・代入・アフィン変換と区間和 | [src/monoid/RangeSum.hpp](src/monoid/RangeSum.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
+| Sum (区間和) | [src/monoid/Sum.hpp](src/monoid/Sum.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
+| Xor (区間 XOR) | [src/monoid/Xor.hpp](src/monoid/Xor.hpp) | 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) |
 | 単純グラフ生成 (無向, 木, DAG, 二部, 平面) | [src/random/GraphGenerator.hpp](src/random/GraphGenerator.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Xorshift64 (シード指定可, 乱数区間は [l,r)) | [src/random/RandomGenerator.hpp](src/random/RandomGenerator.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 木の生成 (辺リスト, 頂点ラベルはランダム) | [src/random/TreeGenerator.hpp](src/random/TreeGenerator.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
@@ -416,10 +423,11 @@
 
 `src/data-structure/RangeMexQuery.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) | Add reusable monoids for range sums, extrema, gcd, xor and lazy updates |
 | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
@@ -872,6 +880,42 @@
 
 </details>
 
+## Gcd (区間の最大公約数)
+
+`src/monoid/Gcd.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) | Add reusable monoids for range sums, extrema, gcd, xor and lazy updates |
+
+</details>
+
+## Max (区間最大値)
+
+`src/monoid/Max.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) | Add reusable monoids for range sums, extrema, gcd, xor and lazy updates |
+
+</details>
+
+## Min (区間最小値)
+
+`src/monoid/Min.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) | Add reusable monoids for range sums, extrema, gcd, xor and lazy updates |
+
+</details>
+
 ## MinCount (区間加算・最小値とその重みの総和)
 
 `src/monoid/MinCount.hpp`
@@ -895,6 +939,54 @@
 | 日時 | commit | message |
 | --- | --- | --- |
 | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
+
+</details>
+
+## 区間 chmin・chmax・加算・代入と区間最小値・最大値
+
+`src/monoid/RangeMinMax.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) | Add reusable monoids for range sums, extrema, gcd, xor and lazy updates |
+
+</details>
+
+## 区間加算・代入・アフィン変換と区間和
+
+`src/monoid/RangeSum.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) | Add reusable monoids for range sums, extrema, gcd, xor and lazy updates |
+
+</details>
+
+## Sum (区間和)
+
+`src/monoid/Sum.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) | Add reusable monoids for range sums, extrema, gcd, xor and lazy updates |
+
+</details>
+
+## Xor (区間 XOR)
+
+`src/monoid/Xor.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 22:52 | [`36d8419`](https://github.com/amesyu/amesyu_cpplib/commit/36d84191151f9176c14f6e06f23c4a6227d541e2) | Add reusable monoids for range sums, extrema, gcd, xor and lazy updates |
 
 </details>
 

@@ -4,6 +4,8 @@
 
 /**
  * @brief Gcd (区間の最大公約数)
+ * @date 2026-12-18 22:52 (JST)
+ * @commit 36d8419
  */
 namespace monoid {
 template <std::integral T = long long>

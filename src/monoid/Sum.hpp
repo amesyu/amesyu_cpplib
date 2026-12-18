@@ -4,6 +4,8 @@
 
 /**
  * @brief Sum (区間和)
+ * @date 2026-12-18 22:52 (JST)
+ * @commit 36d8419
  */
 namespace monoid {
 template <class T = long long>

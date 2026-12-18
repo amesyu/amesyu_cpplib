@@ -6,6 +6,8 @@
 
 /**
  * @brief 区間 chmin・chmax・加算・代入と区間最小値・最大値
+ * @date 2026-12-18 22:52 (JST)
+ * @commit 36d8419
  */
 namespace monoid {
 template <class T = long long> struct RangeMinMax {
