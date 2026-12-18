@@ -6,12 +6,14 @@
  * @brief Binomial Coefficient (二項係数, 素数 mod)
  * @date 2026-12-17 15:07 (JST)
  * @commit a446912
- * @note Binom(n, mod) で [0, n] の階乗を前計算 O(n). mod は素数かつ n < mod
+ * @note Binom(n, mod) で [0, n] の階乗を前計算 O(n). mod は素数かつ 0 <= n < mod < 2^31 - 1
  */
 struct Binom {
 public:
-    Binom(int n = 2000000, long long mod = 998244353) : n_(n), mod_(mod), fac(n + 1), finv(n + 1) {
-        assert(0 <= n && n < mod);
+    Binom(int n = 2000000, long long mod = 998244353) : n_(n), mod_(mod) {
+        assert(0 <= n && n < mod && 2 <= mod && mod < (1LL << 31) - 1);
+        fac.resize(n + 1);
+        finv.resize(n + 1);
         fac[0] = 1;
         for (int i = 1; i <= n; ++i) fac[i] = fac[i - 1] * i % mod_;
         finv[n] = pow_mod(fac[n], mod_ - 2);

@@ -7,6 +7,7 @@
 #include "../../src/math/ModInt.hpp"
 #include "../../src/math/Eratosthenes.hpp"
 #include "../../src/math/Math.hpp"
+#include "../../src/math/Binom.hpp"
 
 void test_crt() {
     assert(ChineseRem({}, {}) == std::make_pair(0LL, 1LL));
@@ -95,6 +96,12 @@ void test_factorize() {
 }
 
 void test_math() {
+    for (long long p : {998244353LL, 1000000007LL, 2147483629LL}) {
+        Binom b(100, p);
+        assert(b.get(100, 10) == 17310309456440LL % p);
+        assert(b.perm(100, 3) == 970200);
+        assert(b.factorial(100) * b.inv_factorial(100) % p == 1);
+    }
     assert(mod(1, LLONG_MAX) == 1);
     assert(mod(LLONG_MIN, LLONG_MAX) == LLONG_MAX - 1);
     assert(ipow(2LL, 32) == 4294967296LL);
