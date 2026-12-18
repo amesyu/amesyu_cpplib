@@ -69,6 +69,7 @@
 - [x]: zeta / Möbius transform — `ZetaMobiusTransform.hpp`
 - [x]: xor convolution (Hadamard transform) — `XorConvolution.hpp`
 - [x]: NTT — `Convolution.hpp`
+- [v]: Convolution mod 998244353 (radix-4 NTT) — `convolution998244353.hpp`
 - [x]: FPS pow inv exp sqrt — `FormalPowerSeries.hpp`
 - [x]: Sparse FPS pow — `SparseFPSPow.hpp`
 - [x]: Min-plus convolution (convex / concave) — `MinPlusConvolution.hpp`

@@ -1,4 +1,5 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
+#include "../../src/convolution/convolution998244353.hpp"
 #include "../../src/convolution/AndConvolution.hpp"
 #include "../../src/convolution/OrConvolution.hpp"
 #include "../../src/convolution/XorConvolution.hpp"
@@ -6,6 +7,31 @@
 #include "../../src/convolution/FormalPowerSeries.hpp"
 #include "../../src/convolution/SparseFPSPow.hpp"
 using namespace std;
+
+void test_convolution998244353() {
+    mt19937 rng(998);
+    using Mint = ModInt<998244353>;
+    for (int n : {0, 1, 18, 19, 32, 33, 64, 65, 128, 257}) {
+        vector<Mint> a(n);
+        for (auto& x : a) x = rng();
+        assert(convolution998244353(a, a) == convolution(a, a));
+        for (int m : {0, 1, 17, 32, 33, 64, 65, 129}) {
+            vector<Mint> b(m);
+            for (auto& x : b) x = rng();
+            assert(convolution998244353(a, b) == convolution(a, b));
+        }
+    }
+    vector<int> minus_one(32, Mint::mod() - 1);
+    assert(convolution998244353(minus_one, minus_one)[31] == 32);
+    vector<long long> a64{LLONG_MIN, -1, LLONG_MAX};
+    vector<Mint> am(a64.begin(), a64.end());
+    auto c64 = convolution998244353(a64, a64);
+    auto cm = convolution(am, am);
+    for (int i = 0; i < int(cm.size()); ++i) assert(c64[i] == cm[i].x);
+    vector<unsigned long long> u{ULLONG_MAX};
+    auto r = ULLONG_MAX % Mint::mod();
+    assert(convolution998244353(u, u)[0] == r * r % Mint::mod());
+}
 
 void test() {
     mt19937 rng(12);
@@ -51,6 +77,7 @@ void test() {
 }
 
 int main() {
+    test_convolution998244353();
     test();
     long long a, b;
     cin >> a >> b;
