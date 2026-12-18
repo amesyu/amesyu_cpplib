@@ -4,8 +4,8 @@
 
 /**
  * @brief 永続配列 (set は新しい版を返す, get / set は O(log n))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 template <class T> struct PersistentArray {
     explicit PersistentArray(int n = 0, T x = T{}) : PersistentArray(std::vector<T>(n, x)) {}

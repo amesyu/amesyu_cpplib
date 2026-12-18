@@ -7,8 +7,8 @@
 
 /**
  * @brief 木の頂点和 (Euler Tour + Fenwick Tree, 更新・パス和 O(log n))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 template <class T = long long> struct PathSum {
     PathSum(const Tree& g, const std::vector<T>& a, int root = 0)

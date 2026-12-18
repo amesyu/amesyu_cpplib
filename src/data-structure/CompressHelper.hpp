@@ -4,8 +4,8 @@
 
 /**
  * @brief Coordinate Compression (座標圧縮)
- * @date 2026-12-17 15:07 (JST)
- * @commit a446912
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  * @note get(x) : x 以上の最小の値の番号, teg(k) : k 番目の値
  */
 template<class T>

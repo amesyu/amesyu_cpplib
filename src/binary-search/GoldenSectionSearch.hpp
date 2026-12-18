@@ -4,8 +4,8 @@
 
 /**
  * @brief 黄金分割探索 (閉区間上の単峰関数の最小点)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 template <std::floating_point T, class F, class Compare = std::less<>>
 T golden_section_search(T l, T r, F f, Compare better = {}, int iterations = 100) {

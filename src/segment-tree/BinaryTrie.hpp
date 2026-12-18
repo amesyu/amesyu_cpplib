@@ -4,8 +4,8 @@
 
 /**
  * @brief Binary Trie (多重集合, 一括 XOR, 順位, XOR 最小値・最大値)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 // 0 <= x < 2^Bits. 順位・大小のクエリは各値を bias と XOR してから評価する.
 template <class T = unsigned int, int Bits = std::numeric_limits<T>::digits> struct BinaryTrie {

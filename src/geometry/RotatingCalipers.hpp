@@ -5,8 +5,8 @@
 
 /**
  * @brief 回転キャリパー法 (凸多角形の直径, O(n))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 namespace geometry {
 // convex_hull の出力 (辺上の中間点なし) に対して最遠点対の添字を返す.

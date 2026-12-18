@@ -6,8 +6,8 @@ _Pragma("GCC optimize(\"O3,unroll-loops\")")
 
 /**
  * @brief Contest Template
- * @date 2026-12-17 16:29 (JST)
- * @commit 36f6fdd
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 using namespace std;
 using i32 = int;

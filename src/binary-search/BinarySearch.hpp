@@ -4,8 +4,8 @@
 
 /**
  * @brief 整数の二分探索 (ok から ng に向かって最後に真となる点)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 template <std::integral T, class Pred> T binary_search(T ok, T ng, const Pred& pred) {
     while (true) {

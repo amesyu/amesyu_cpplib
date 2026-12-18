@@ -5,8 +5,8 @@
 
 /**
  * @brief ワイルドカード付き文字列照合 (両側の ? に対応, O(n log n))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 // 各開始位置で Σ x y (x-y)^2 が 0 かを判定. ワイルドカードは 0 とする.
 inline std::vector<bool> wildcard_pattern_matching(std::string_view text, std::string_view pattern,

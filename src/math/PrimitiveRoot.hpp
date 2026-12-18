@@ -4,8 +4,8 @@
 
 /**
  * @brief Primitive Root (原始根)
- * @date 2026-12-17 15:07 (JST)
- * @commit a446912
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  * @note m は素数. m - 1 の素因数分解に O(sqrt(m)) かかる
  */
 namespace primitive_root_internal {

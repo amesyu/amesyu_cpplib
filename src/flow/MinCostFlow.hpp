@@ -4,8 +4,8 @@
 
 /**
  * @brief Min Cost Flow (非負コスト, flow / slope の呼び出しは合計 1 回)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  * @note Based on AtCoder Library (CC0 1.0)
  */
 template <class Cap, class Cost> struct mcf_graph {

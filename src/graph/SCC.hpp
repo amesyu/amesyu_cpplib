@@ -5,8 +5,8 @@
 
 /**
  * @brief Strongly Connected Components (Kosaraju)
- * @date 2026-12-17 15:07 (JST)
- * @commit a446912
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  * @note comp[v] は強連結成分の番号で, トポロジカル順に 0, 1, ... と振られる. 戻り値は成分数
  */
 inline int StronglyConnectedComponents(const Graph& G, std::vector<int>& comp, std::vector<int>& order) {

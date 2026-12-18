@@ -4,8 +4,8 @@
 
 /**
  * @brief 素数計数関数 π(n) (商ごとの篩, 空間 O(√n))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 // n/i の異なる値だけを大きい順に保持する.
 inline long long prime_count(long long n) {

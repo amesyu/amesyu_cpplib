@@ -5,8 +5,8 @@
 
 /**
  * @brief 直線・射影・反射
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 namespace geometry {
 struct Line {

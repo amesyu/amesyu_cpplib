@@ -4,8 +4,8 @@
 
 /**
  * @brief XOR Convolution (Walsh-Hadamard 変換)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 template <class T> void hadamard_transform(std::vector<T>& a) {
     int n = a.size();

@@ -6,8 +6,8 @@
 
 /**
  * @brief Wavelet Matrix (座標圧縮付き, クエリ O(log σ))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 template <class T> struct WaveletMatrix {
     explicit WaveletMatrix(const std::vector<T>& a) : n(a.size()), xs(a) {

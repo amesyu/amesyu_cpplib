@@ -4,8 +4,8 @@
 
 /**
  * @brief 尺取り法 (各 l で条件を満たす最長の [l,r) の右端)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 // can_add(r) は要素 r を追加できるかを判定. 区間を縮めても条件を満たすこと.
 template <class Add, class Remove, class Check>

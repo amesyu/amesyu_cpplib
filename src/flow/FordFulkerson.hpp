@@ -5,8 +5,8 @@
 
 /**
  * @brief Ford-Fulkerson (整数容量, O(F (V+E)))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 template <class Cap> struct FordFulkerson : flow_internal::residual_graph<Cap> {
   private:

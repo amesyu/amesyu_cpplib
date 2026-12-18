@@ -4,8 +4,8 @@
 
 /**
  * @brief Xorshift64 (シード指定可, 乱数区間は [l,r))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 struct RandomGenerator {
     using result_type = std::uint64_t;

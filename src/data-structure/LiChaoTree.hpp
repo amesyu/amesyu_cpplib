@@ -5,8 +5,8 @@
 
 /**
  * @brief Li Chao Tree (座標先読み, 直線・線分追加, 最小値)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 template <class T = long long> struct LiChaoTree {
     explicit LiChaoTree(std::vector<T> x) : xs(std::move(x)), tree(4 * xs.size()) {}

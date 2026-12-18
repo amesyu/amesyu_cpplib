@@ -4,8 +4,8 @@
 
 /**
  * @brief Baby-step Giant-step (a^x ≡ b mod m の最小の非負解, なければ -1)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 // 32 bit 正整数 m. gcd(a,m) != 1 の間は共通因子を除く.
 inline int baby_step_giant_step(int a, int b, int m) {

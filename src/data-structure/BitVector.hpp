@@ -4,8 +4,8 @@
 
 /**
  * @brief Bit Vector (rank は O(1), select は O(log n))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 struct BitVector {
     explicit BitVector(int n = 0) : n(n), bits(n / 64 + 1), sum(bits.size() + 1) {}

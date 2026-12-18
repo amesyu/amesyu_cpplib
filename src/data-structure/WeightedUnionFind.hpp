@@ -4,8 +4,8 @@
 
 /**
  * @brief 重み付き Union Find (ポテンシャル付き, 償却 O(α(n)))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:56 (JST)
+ * @commit 7dfb513
  */
 namespace weighted_uf_internal {
 template <class T> T add(T a, T b) {
