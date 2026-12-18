@@ -55,7 +55,7 @@
 | 2-SAT | [src/graph/TwoSAT.hpp](src/graph/TwoSAT.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 対話問題用の入出力 (質問回数制限・ローカル実行対応) | [src/interactive/InteractiveJudge.hpp](src/interactive/InteractiveJudge.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Baby-step Giant-step (a^x ≡ b mod m の最小の非負解, なければ -1) | [src/math/BabyStepGiantStep.hpp](src/math/BabyStepGiantStep.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| Binomial Coefficient (二項係数, 素数 mod) | [src/math/Binom.hpp](src/math/Binom.hpp) | 2026-12-18 22:59 | [`8ca04ee`](https://github.com/amesyu/amesyu_cpplib/commit/8ca04ee6613cc53f4d0658ed653656c033c3e41e) |
+| Binomial Coefficient (二項係数, 素数 mod) | [src/math/Binom.hpp](src/math/Binom.hpp) | 2026-12-18 23:45 | [`278a296`](https://github.com/amesyu/amesyu_cpplib/commit/278a296c36f91dc82f12abf7c1f2525005b25840) |
 | Chinese Remainder Theorem (中国剰余定理) | [src/math/ChineseRemainderTheorem.hpp](src/math/ChineseRemainderTheorem.hpp) | 2026-12-17 16:43 | [`9af20d1`](https://github.com/amesyu/amesyu_cpplib/commit/9af20d166d8f07b32e61071407675798c381533e) |
 | Sieve of Eratosthenes (最小素因数テーブル) | [src/math/Eratosthenes.hpp](src/math/Eratosthenes.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | オイラーの φ 関数 | [src/math/EulerPhi.hpp](src/math/EulerPhi.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -101,7 +101,7 @@
 | 包除原理 (f(mask) は選んだ集合の共通部分の大きさ) | [src/technique/InclusionExclusion.hpp](src/technique/InclusionExclusion.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | スライド最小値 (比較関数を指定可, O(n)) | [src/technique/SlidingWindow.hpp](src/technique/SlidingWindow.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 尺取り法 (各 l で条件を満たす最長の [l,r) の右端) | [src/technique/TwoPointers.hpp](src/technique/TwoPointers.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| Contest Template | [src/template/template.hpp](src/template/template.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
+| Contest Template | [src/template/template.hpp](src/template/template.hpp) | 2026-12-18 23:45 | [`278a296`](https://github.com/amesyu/amesyu_cpplib/commit/278a296c36f91dc82f12abf7c1f2525005b25840) |
 | 補助木 (指定頂点と LCA からなる仮想木, 構築 O(k log k)) | [src/tree/AuxiliaryTree.hpp](src/tree/AuxiliaryTree.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Cartesian Tree (最小値が根) | [src/tree/CartesianTree.hpp](src/tree/CartesianTree.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Euler Tour (部分木を半開区間 [in[v],out[v]) に変換) | [src/tree/EulerTour.hpp](src/tree/EulerTour.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -805,10 +805,11 @@
 
 `src/math/Binom.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 23:45 | [`278a296`](https://github.com/amesyu/amesyu_cpplib/commit/278a296c36f91dc82f12abf7c1f2525005b25840) | Overload rep with ranges and steps, compact the template, and accept 2^31-1 in Binom |
 | 2026-12-18 22:59 | [`8ca04ee`](https://github.com/amesyu/amesyu_cpplib/commit/8ca04ee6613cc53f4d0658ed653656c033c3e41e) | Document and assert the supported 31-bit prime range in Binom |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
@@ -1429,10 +1430,11 @@
 
 `src/template/template.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 23:45 | [`278a296`](https://github.com/amesyu/amesyu_cpplib/commit/278a296c36f91dc82f12abf7c1f2525005b25840) | Overload rep with ranges and steps, compact the template, and accept 2^31-1 in Binom |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:29 | [`36f6fdd`](https://github.com/amesyu/amesyu_cpplib/commit/36f6fdd81aaa4ec0b63a8f66992001f3063e2246) | Keep GCC target and optimization settings compatible with oj-bundle |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
