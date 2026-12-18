@@ -5,8 +5,8 @@
 
 /**
  * @brief Sqrt Tree (静的区間積, 構築 O(n log log n), クエリ O(1))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:43 (JST)
+ * @commit 3fdcf2c
  */
 template <monoid::Monoid M>
 struct SqrtTree {

@@ -4,8 +4,8 @@
 
 /**
  * @brief MinCount (区間加算・最小値とその重みの総和)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:43 (JST)
+ * @commit 3fdcf2c
  */
 template <class T = int, class Count = int> struct MinCount {
     struct S {

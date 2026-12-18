@@ -5,8 +5,8 @@
 
 /**
  * @brief 永続セグメント木 (一点更新・区間積, set は新しい版を返す)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:43 (JST)
+ * @commit 3fdcf2c
  */
 template <monoid::Monoid M>
 struct persistent_segtree {

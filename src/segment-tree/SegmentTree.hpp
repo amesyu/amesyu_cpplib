@@ -5,8 +5,8 @@
 
 /**
  * @brief Segment Tree
- * @date 2026-12-17 15:07 (JST)
- * @commit a446912
+ * @date 2026-12-18 22:43 (JST)
+ * @commit 3fdcf2c
  */
 template <monoid::Monoid M>
 struct segtree {

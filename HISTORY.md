@@ -17,7 +17,7 @@
 | 疎な形式的冪級数の非負整数乗 (非零項数 k, O(nk)) | [src/convolution/SparseFPSPow.hpp](src/convolution/SparseFPSPow.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | XOR Convolution (Walsh-Hadamard 変換) | [src/convolution/XorConvolution.hpp](src/convolution/XorConvolution.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 部分集合・上位集合のゼータ変換とメビウス変換 | [src/convolution/ZetaMobiusTransform.hpp](src/convolution/ZetaMobiusTransform.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
-| Area of Union of Rectangles (長方形の和集合の面積, O(n log n)) | [src/data-structure/AreaOfUnionOfRectangles.hpp](src/data-structure/AreaOfUnionOfRectangles.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
+| Area of Union of Rectangles (長方形の和集合の面積, O(n log n)) | [src/data-structure/AreaOfUnionOfRectangles.hpp](src/data-structure/AreaOfUnionOfRectangles.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | Bit Vector (rank は O(1), select は O(log n)) | [src/data-structure/BitVector.hpp](src/data-structure/BitVector.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Coordinate Compression (座標圧縮) | [src/data-structure/CompressHelper.hpp](src/data-structure/CompressHelper.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
 | Convex Hull Trick (傾きは広義単調減少, 最小値) | [src/data-structure/ConvexHullTrick.hpp](src/data-structure/ConvexHullTrick.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
@@ -29,7 +29,7 @@
 | Monotone Minima (各行の最左の最小列が広義単調増加) | [src/data-structure/MonotoneMinima.hpp](src/data-structure/MonotoneMinima.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 単調スタック (左右で最も近い, 自分より小さい要素の添字) | [src/data-structure/MonotonicStack.hpp](src/data-structure/MonotonicStack.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Prefix Sum Multiset (Treap) | [src/data-structure/PrefixSumMultiset.hpp](src/data-structure/PrefixSumMultiset.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
-| Range Mex Query (オフライン, O((n+q) log n)) | [src/data-structure/RangeMexQuery.hpp](src/data-structure/RangeMexQuery.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
+| Range Mex Query (オフライン, O((n+q) log n)) | [src/data-structure/RangeMexQuery.hpp](src/data-structure/RangeMexQuery.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | Union Find | [src/data-structure/UnionFind.hpp](src/data-structure/UnionFind.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
 | Wavelet Matrix (座標圧縮付き, クエリ O(log σ)) | [src/data-structure/WaveletMatrix.hpp](src/data-structure/WaveletMatrix.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 重み付き Union Find (ポテンシャル付き, 償却 O(α(n))) | [src/data-structure/WeightedUnionFind.hpp](src/data-structure/WeightedUnionFind.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
@@ -65,19 +65,20 @@
 | Primitive Root (原始根) | [src/math/PrimitiveRoot.hpp](src/math/PrimitiveRoot.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
 | Stern-Brocot Tree (正の既約分数, 経路は L / R のランレングス圧縮) | [src/math/SternBrocotTree.hpp](src/math/SternBrocotTree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | XOR 基底 (非負整数) | [src/math/XorBasis.hpp](src/math/XorBasis.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
-| MinCount (区間加算・最小値とその重みの総和) | [src/monoid/MinCount.hpp](src/monoid/MinCount.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
+| MinCount (区間加算・最小値とその重みの総和) | [src/monoid/MinCount.hpp](src/monoid/MinCount.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| モノイドと遅延伝播の作用の型制約 | [src/monoid/Monoid.hpp](src/monoid/Monoid.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | 単純グラフ生成 (無向, 木, DAG, 二部, 平面) | [src/random/GraphGenerator.hpp](src/random/GraphGenerator.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Xorshift64 (シード指定可, 乱数区間は [l,r)) | [src/random/RandomGenerator.hpp](src/random/RandomGenerator.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 木の生成 (辺リスト, 頂点ラベルはランダム) | [src/random/TreeGenerator.hpp](src/random/TreeGenerator.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Binary Trie (多重集合, 一括 XOR, 順位, XOR 最小値・最大値) | [src/segment-tree/BinaryTrie.hpp](src/segment-tree/BinaryTrie.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
-| Disjoint Sparse Table | [src/segment-tree/DisjointSparseTable.hpp](src/segment-tree/DisjointSparseTable.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
-| Dynamic Segment Tree (AVL 木, 一点更新・区間積 O(log N), 空間 O(N)) | [src/segment-tree/DynamicSegmentTree.hpp](src/segment-tree/DynamicSegmentTree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
-| Lazy Segment Tree | [src/segment-tree/LazySegmentTree.hpp](src/segment-tree/LazySegmentTree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
+| Disjoint Sparse Table | [src/segment-tree/DisjointSparseTable.hpp](src/segment-tree/DisjointSparseTable.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| Dynamic Segment Tree (AVL 木, 一点更新・区間積 O(log N), 空間 O(N)) | [src/segment-tree/DynamicSegmentTree.hpp](src/segment-tree/DynamicSegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| Lazy Segment Tree | [src/segment-tree/LazySegmentTree.hpp](src/segment-tree/LazySegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | 永続配列 (set は新しい版を返す, get / set は O(log n)) | [src/segment-tree/PersistentArray.hpp](src/segment-tree/PersistentArray.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
-| 永続遅延セグメント木 (set / apply は新しい版を返す) | [src/segment-tree/PersistentLazySegmentTree.hpp](src/segment-tree/PersistentLazySegmentTree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
-| 永続セグメント木 (一点更新・区間積, set は新しい版を返す) | [src/segment-tree/PersistentSegmentTree.hpp](src/segment-tree/PersistentSegmentTree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
-| Segment Tree | [src/segment-tree/SegmentTree.hpp](src/segment-tree/SegmentTree.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
-| Sqrt Tree (静的区間積, 構築 O(n log log n), クエリ O(1)) | [src/segment-tree/SqrtTree.hpp](src/segment-tree/SqrtTree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
+| 永続遅延セグメント木 (set / apply は新しい版を返す) | [src/segment-tree/PersistentLazySegmentTree.hpp](src/segment-tree/PersistentLazySegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| 永続セグメント木 (一点更新・区間積, set は新しい版を返す) | [src/segment-tree/PersistentSegmentTree.hpp](src/segment-tree/PersistentSegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| Segment Tree | [src/segment-tree/SegmentTree.hpp](src/segment-tree/SegmentTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| Sqrt Tree (静的区間積, 構築 O(n log log n), クエリ O(1)) | [src/segment-tree/SqrtTree.hpp](src/segment-tree/SqrtTree.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | Aho-Corasick (複数パターンの出現回数) | [src/string/AhoCorasick.hpp](src/string/AhoCorasick.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Eertree (回文木, 節点 0 と 1 は長さ -1 と 0 の根) | [src/string/Eertree.hpp](src/string/Eertree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Manacher (中心 i/2 の最長回文の長さ, 2n-1 要素) | [src/string/Manacher.hpp](src/string/Manacher.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
@@ -97,11 +98,11 @@
 | Euler Tour (部分木を半開区間 [in[v],out[v]) に変換) | [src/tree/EulerTour.hpp](src/tree/EulerTour.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | 木の距離頻度表 (重心分解 + 畳み込み, O(n log² n)) | [src/tree/FrequencyTableOfTreeDistance.hpp](src/tree/FrequencyTableOfTreeDistance.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Heavy Light Decomposition (重軽分解) | [src/tree/HeavyLightDecomposition.hpp](src/tree/HeavyLightDecomposition.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
-| Lowest Common Ancestor (Euler Tour + Disjoint Sparse Table) | [src/tree/LowestCommonAncestor.hpp](src/tree/LowestCommonAncestor.hpp) | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) |
-| パス上のモノイド積 (HLD + セグメント木, 非可換対応, O(log² n)) | [src/tree/PathMonoidProduct.hpp](src/tree/PathMonoidProduct.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
+| Lowest Common Ancestor (Euler Tour + Disjoint Sparse Table) | [src/tree/LowestCommonAncestor.hpp](src/tree/LowestCommonAncestor.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
+| パス上のモノイド積 (HLD + セグメント木, 非可換対応, O(log² n)) | [src/tree/PathMonoidProduct.hpp](src/tree/PathMonoidProduct.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 | 木の頂点和 (Euler Tour + Fenwick Tree, 更新・パス和 O(log n)) | [src/tree/PathSum.hpp](src/tree/PathSum.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
 | Static Top Tree (木 DP の一点変更・全体再計算 O(log n)) | [src/tree/StaticTopTree.hpp](src/tree/StaticTopTree.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
-| 部分木の頂点積 (Euler Tour 順, 一点更新・部分木積 O(log n)) | [src/tree/SubtreeProduct.hpp](src/tree/SubtreeProduct.hpp) | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) |
+| 部分木の頂点積 (Euler Tour 順, 一点更新・部分木積 O(log n)) | [src/tree/SubtreeProduct.hpp](src/tree/SubtreeProduct.hpp) | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) |
 
 ## 整数の二分探索 (ok から ng に向かって最後に真となる点)
 
@@ -262,10 +263,11 @@
 
 `src/data-structure/AreaOfUnionOfRectangles.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
@@ -414,10 +416,11 @@
 
 `src/data-structure/RangeMexQuery.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
@@ -873,12 +876,25 @@
 
 `src/monoid/MinCount.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
+
+</details>
+
+## モノイドと遅延伝播の作用の型制約
+
+`src/monoid/Monoid.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 
 </details>
 
@@ -938,10 +954,11 @@
 
 `src/segment-tree/DisjointSparseTable.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
 </details>
@@ -950,10 +967,11 @@
 
 `src/segment-tree/DynamicSegmentTree.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 
 </details>
@@ -962,10 +980,11 @@
 
 `src/segment-tree/LazySegmentTree.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
@@ -988,10 +1007,11 @@
 
 `src/segment-tree/PersistentLazySegmentTree.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
@@ -1001,10 +1021,11 @@
 
 `src/segment-tree/PersistentSegmentTree.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
@@ -1014,10 +1035,11 @@
 
 `src/segment-tree/SegmentTree.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
 </details>
@@ -1026,10 +1048,11 @@
 
 `src/segment-tree/SqrtTree.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
@@ -1282,10 +1305,11 @@
 
 `src/tree/LowestCommonAncestor.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
 </details>
@@ -1294,10 +1318,11 @@
 
 `src/tree/PathMonoidProduct.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
@@ -1333,10 +1358,11 @@
 
 `src/tree/SubtreeProduct.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 

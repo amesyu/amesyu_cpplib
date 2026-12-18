@@ -3,6 +3,8 @@
 
 /**
  * @brief モノイドと遅延伝播の作用の型制約
+ * @date 2026-12-18 22:43 (JST)
+ * @commit 3fdcf2c
  */
 namespace monoid {
 // 結合則と単位元の性質は利用側で保証する。

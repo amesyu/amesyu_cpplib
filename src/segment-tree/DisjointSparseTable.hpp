@@ -5,8 +5,8 @@
 
 /**
  * @brief Disjoint Sparse Table
- * @date 2026-12-17 15:07 (JST)
- * @commit a446912
+ * @date 2026-12-18 22:43 (JST)
+ * @commit 3fdcf2c
  * @note 構築 O(N log N), クエリ O(1). op は結合的であればよい (冪等性は不要)
  */
 template <monoid::Monoid M>

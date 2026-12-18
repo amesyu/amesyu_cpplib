@@ -5,8 +5,8 @@
 
 /**
  * @brief 永続遅延セグメント木 (set / apply は新しい版を返す)
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:43 (JST)
+ * @commit 3fdcf2c
  */
 template <monoid::LazyMonoid M>
 struct persistent_lazy_segtree {

@@ -6,8 +6,8 @@
 
 /**
  * @brief パス上のモノイド積 (HLD + セグメント木, 非可換対応, O(log² n))
- * @date 2026-12-17 16:11 (JST)
- * @commit b06e13f
+ * @date 2026-12-18 22:43 (JST)
+ * @commit 3fdcf2c
  */
 template <monoid::Monoid M, class G = Graph> struct PathMonoidProduct {
     using S = typename M::S;
