@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """src/ 以下の @brief を持つ各ファイルについて, 最終更新日時と commit 履歴を書き出す.
 
-- 各ファイルの @brief の直下に `@date` (最終更新日時, JST) と `@commit` (その commit hash) を書き込む
+- 各ファイルの @brief の直下に @link, @date (最終更新日時, JST), @commit (その commit hash) を順に書き込む
 - 標準出力に HISTORY.md (全 commit 履歴) を出力する
 
 使い方: python3 .github/scripts/gen_history.py > HISTORY.md
-環境変数 GITHUB_REPOSITORY (owner/repo) があれば commit へのリンクを付ける.
+ヘッダと commit のリンク先には環境変数 GITHUB_REPOSITORY (owner/repo) を使う.
 この自動更新自体の commit ("[auto-history] ...") は履歴から除外する.
 """
 import os
@@ -15,8 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BRIEF = re.compile(r"@brief\s+(.+)")
-BRIEF_LINE = re.compile(r"^(?P<indent>.*?)@brief\s+.+$", re.M)
-STAMP_LINE = re.compile(r"^.*@(date|commit)\s+.*\n", re.M)
+HEADER = re.compile(
+    r"^(?P<brief>(?P<indent>.*?)@brief[ \t]+.+\n)"
+    r"(?:(?P=indent)@(?:link|date|commit)[ \t]+.*\n)*",
+    re.M,
+)
 AUTO_COMMIT = "^\\[auto-history\\]"
 REPO = os.environ.get("GITHUB_REPOSITORY", "amesyu/amesyu_cpplib")
 
@@ -33,15 +36,20 @@ def git_log(path: Path) -> list[tuple[str, str, str]]:
 
 def update_header(path: Path, log: list[tuple[str, str, str]]) -> None:
     text = path.read_text(encoding="utf-8")
-    text = STAMP_LINE.sub("", text)
-    if log:
-        sha, date, _ = log[0]
-        m = BRIEF_LINE.search(text)
-        indent = m.group("indent")
-        stamp = f"{indent}@date {date} (JST)\n{indent}@commit {sha[:7]}\n"
-        text = text[:m.end() + 1] + stamp + text[m.end() + 1:]
-    if text != path.read_text(encoding="utf-8"):
-        path.write_text(text, encoding="utf-8")
+    m = HEADER.search(text)
+    if not m or not log:
+        return
+    sha, date, _ = log[0]
+    indent = m.group("indent")
+    rel = path.relative_to(ROOT).as_posix()
+    stamp = (
+        f"{indent}@link https://github.com/{REPO}/blob/main/{rel}\n"
+        f"{indent}@date {date} (JST)\n"
+        f"{indent}@commit {sha[:7]}\n"
+    )
+    updated = text[:m.end("brief")] + stamp + text[m.end():]
+    if updated != text:
+        path.write_text(updated, encoding="utf-8")
 
 
 def commit_link(sha: str) -> str:

@@ -23,7 +23,7 @@ jobs:
         fetch-depth: 0
         ref: ${{ github.ref }}
 
-    - name: Generate HISTORY.md and update @date / @commit
+    - name: Generate HISTORY.md and update @link / @date / @commit
       run: python3 .github/scripts/gen_history.py > HISTORY.md
 
     - name: Push history
