@@ -27,17 +27,21 @@ template <class Reply = int> struct InteractiveJudge {
         ++used;
         auto s = join(args...);
         if (handler) return handler(s);
-        out << "? " << s << std::endl;
+        out << line('?', s) << std::endl;
         Reply value;
         if (!(in >> value)) throw std::runtime_error("interactive input failed");
         return value;
     }
 
+    // 模擬ジャッジ使用時は出力せず, submitted() で回答を取得できる.
     template <class... Args> void answer(const Args&... args) {
         assert(!finished);
         finished = true;
-        out << "! " << join(args...) << std::endl;
+        result = join(args...);
+        if (!handler) out << line('!', *result) << std::endl;
     }
+
+    const std::optional<std::string>& submitted() const { return result; }
 
   private:
     int limit, used = 0;
@@ -45,11 +49,17 @@ template <class Reply = int> struct InteractiveJudge {
     std::istream& in;
     std::ostream& out;
     Handler handler;
+    std::optional<std::string> result;
 
-    template <class T, class... Args> static std::string join(const T& first, const Args&... rest) {
+    // 引数なしなら空文字列.
+    template <class... Args> static std::string join(const Args&... args) {
         std::ostringstream os;
-        os << first;
-        ((os << ' ' << rest), ...);
+        [[maybe_unused]] bool first = true;
+        ((os << (first ? "" : " ") << args, first = false), ...);
         return os.str();
+    }
+
+    static std::string line(char mark, const std::string& s) {
+        return s.empty() ? std::string(1, mark) : mark + (' ' + s);
     }
 };

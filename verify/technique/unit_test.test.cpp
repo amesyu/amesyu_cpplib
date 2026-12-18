@@ -61,9 +61,30 @@ void test() {
     InteractiveJudge<> judge(1, in, out);
     assert(judge.ask(1, 2) == 3);
     judge.answer(3);
-    assert(out.str() == "? 1 2\n! 3\n");
+    assert(out.str() == "? 1 2\n! 3\n" && judge.submitted() == "3");
+    istringstream in2("5");
+    ostringstream out2;
+    InteractiveJudge<> empty(1, in2, out2);
+    assert(empty.ask() == 5);
+    empty.answer();
+    assert(out2.str() == "?\n!\n" && empty.submitted() == "");
     InteractiveJudge<> local(1, [](string s) { return stoi(s) * 2; });
-    assert(local.ask(10) == 20 && local.count() == 1);
+    assert(local.ask(10) == 20 && local.count() == 1 && !local.submitted());
+    local.answer(20, 1);
+    assert(local.submitted() == "20 1");
+    RandomGenerator rng(7);
+    array<int, 3> seen_char{}, seen_bool{};
+    for (int i = 0; i < 300; ++i) {
+        char c = rng.uniform('a', 'd');
+        assert('a' <= c && c < 'd');
+        ++seen_char[c - 'a'];
+        ++seen_bool[rng.uniform(false, true)];
+        auto u = rng.uniform<unsigned char>(250, 255);
+        assert(250 <= u && u < 255);
+        auto x = rng.uniform(LLONG_MIN, LLONG_MAX);
+        assert(x < LLONG_MAX);
+    }
+    assert(*min_element(seen_char.begin(), seen_char.end()) > 0 && seen_bool[0] == 300);
 }
 
 int main() {
