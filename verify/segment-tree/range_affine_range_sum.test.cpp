@@ -1,19 +1,12 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/range_affine_range_sum"
 #include <cassert>
 #include <bits/stdc++.h>
+#include "../../src/monoid/RangeSum.hpp"
 #include "../../src/segment-tree/LazySegmentTree.hpp"
 #include "../../src/math/ModInt.hpp"
 
 using mint = ModInt<998244353>;
-struct AffineSum {
-    struct S { mint sum; int len; };
-    struct F { mint a, b; };
-    static S op(S l, S r) { return {l.sum + r.sum, l.len + r.len}; }
-    static S e() { return {0, 0}; }
-    static S mapping(F f, S x) { return {f.a * x.sum + f.b * x.len, x.len}; }
-    static F composition(F f, F g) { return {f.a * g.a, f.a * g.b + f.b}; }
-    static F id() { return {1, 0}; }
-};
+using AffineSum = monoid::RangeAffineSum<mint>;
 
 int main() {
     std::ios::sync_with_stdio(false);

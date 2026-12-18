@@ -5,6 +5,23 @@ documentation_of: //src/monoid/Monoid.hpp
 
 `segtree<M>` などに渡す型 `M` の要件を C++ の concept で検査します。値の型と演算を一つの構造体にまとめると、異なるデータ構造で同じ定義を使えます。
 
+## 用途別の一覧
+
+以下はすべて `monoid` 名前空間にあり、値の型 `T` の既定値は `long long` です。
+
+| 取得する値 | 更新 | 型 | ヘッダー |
+| --- | --- | --- | --- |
+| 和 | 一点代入 | `Sum<T>` | [Sum.hpp](./Sum.hpp.html) |
+| 最小値 | 一点代入 | `Min<T>` | [Min.hpp](./Min.hpp.html) |
+| 最大値 | 一点代入 | `Max<T>` | [Max.hpp](./Max.hpp.html) |
+| 最大公約数 | 一点代入 | `Gcd<T>` | [Gcd.hpp](./Gcd.hpp.html) |
+| XOR | 一点代入 | `Xor<T>` | [Xor.hpp](./Xor.hpp.html) |
+| 和 | 区間加算・代入・アフィン変換 | `RangeAddSum<T>`、`RangeSetSum<T>`、`RangeAffineSum<T>` | [RangeSum.hpp](./RangeSum.hpp.html) |
+| 最小値と最大値 | 区間加算・代入 | `RangeAddMinMax<T>`、`RangeSetMinMax<T>` | [RangeMinMax.hpp](./RangeMinMax.hpp.html) |
+| 最小値と最大値 | 区間 chmin・chmax・上下限制約 | `RangeChmin<T>`、`RangeChmax<T>`、`RangeClamp<T>` | [RangeMinMax.hpp](./RangeMinMax.hpp.html) |
+
+区間加算で最小値とその出現回数を求める場合は [MinCount](./MinCount.hpp.html) を使えます。
+
 ## monoid::Monoid
 
 | 必要な型・式 | 要件 |

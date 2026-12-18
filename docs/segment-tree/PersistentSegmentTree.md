@@ -8,16 +8,11 @@ documentation_of: //src/segment-tree/PersistentSegmentTree.hpp
 ## 使用例
 
 ```cpp
+#include "src/monoid/Sum.hpp"
 #include "src/segment-tree/PersistentSegmentTree.hpp"
 
-struct Sum {
-    using S = long long;
-    static S op(S a, S b) { return a + b; }
-    static S e() { return 0; }
-};
-
 int main() {
-    persistent_segtree<Sum> a(8);
+    persistent_segtree<monoid::Sum<>> a(8);
     auto b = a.set(3, 7);
     auto c = b.set(1, 2);
     assert(b.all_prod() == 7 && c.prod(1, 4) == 9);

@@ -1,5 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 #include <cassert>
+#include "../../src/monoid/Sum.hpp"
 #include "../../src/tree/StaticTopTree.hpp"
 #include "../../src/tree/SubtreeProduct.hpp"
 #include "../../src/tree/PathMonoidProduct.hpp"
@@ -8,11 +9,7 @@
 #include "../../src/tree/AuxiliaryTree.hpp"
 using namespace std;
 
-struct Sum {
-    using S = long long;
-    static S op(S a, S b) { return a + b; }
-    static S e() { return 0; }
-};
+using Sum = monoid::Sum<long long>;
 
 struct Concat {
     using S = string;

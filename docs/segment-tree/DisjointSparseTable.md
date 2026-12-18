@@ -8,16 +8,11 @@ documentation_of: //src/segment-tree/DisjointSparseTable.hpp
 ## 使用例
 
 ```cpp
+#include "src/monoid/Sum.hpp"
 #include "src/segment-tree/DisjointSparseTable.hpp"
 
-struct Sum {
-    using S = long long;
-    static S op(S a, S b) { return a + b; }
-    static S e() { return 0; }
-};
-
 int main() {
-    DisjointSparseTable<Sum> table(std::vector<long long>{2, 3, 4});
+    DisjointSparseTable<monoid::Sum<>> table(std::vector<long long>{2, 3, 4});
     assert(table.prod(1, 3) == 7);
 }
 ```

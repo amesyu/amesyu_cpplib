@@ -1,15 +1,13 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
+#include "../../src/monoid/RangeSum.hpp"
+#include "../../src/monoid/Sum.hpp"
 #include "../../src/monoid/Monoid.hpp"
 #include "../../src/monoid/MinCount.hpp"
 #include "../../src/segment-tree/SegmentTree.hpp"
 #include "../../src/segment-tree/LazySegmentTree.hpp"
 #include "../../src/segment-tree/PersistentLazySegmentTree.hpp"
 
-struct Sum {
-    using S = long long;
-    static S op(const S& a, const S& b) { return a + b; }
-    static S e() { return 0; }
-};
+using Sum = monoid::Sum<long long>;
 
 struct WrongOp : Sum {
     static int op(S, S);
@@ -42,15 +40,7 @@ static_assert(!monoid::LazyMonoid<WrongComposition>);
 static_assert(!monoid::LazyMonoid<WrongId>);
 
 // 一次関数の合成は順序で結果が変わる。
-struct AffineSum {
-    struct S { long long sum, len; };
-    struct F { long long a, b; };
-    static S op(S l, S r) { return {l.sum + r.sum, l.len + r.len}; }
-    static S e() { return {0, 0}; }
-    static S mapping(F f, S x) { return {f.a * x.sum + f.b * x.len, x.len}; }
-    static F composition(F f, F g) { return {f.a * g.a, f.a * g.b + f.b}; }
-    static F id() { return {1, 0}; }
-};
+using AffineSum = monoid::RangeAffineSum<long long>;
 
 int main() {
     std::vector<AffineSum::S> a{{1, 1}, {2, 1}, {3, 1}, {4, 1}};

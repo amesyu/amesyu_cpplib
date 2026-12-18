@@ -61,6 +61,9 @@
 - [v]: Run Length Encoding — `RunLengthEncoding.hpp` (ランダムテストのみ)
 
 ## Monoid, group (`src/monoid/`)
+- [x]: Sum, Min, Max, Gcd, Xor — `Sum.hpp`, `Min.hpp`, `Max.hpp`, `Gcd.hpp`, `Xor.hpp`
+- [x]: Range Add / Set / Affine, Range Sum — `RangeSum.hpp`
+- [x]: Range Chmin / Chmax / Clamp / Add / Set, Range Min and Max — `RangeMinMax.hpp`
 - [x]: MinCount (range add, weighted minimum count) — `MinCount.hpp`
 
 ## Convolution & FPS (`src/convolution/`)

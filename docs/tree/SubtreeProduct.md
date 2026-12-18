@@ -8,20 +8,15 @@ documentation_of: //src/tree/SubtreeProduct.hpp
 ## 使用例
 
 ```cpp
+#include "src/monoid/Sum.hpp"
 #include "src/tree/SubtreeProduct.hpp"
-
-struct Sum {
-    using S = long long;
-    static S op(S a, S b) { return a + b; }
-    static S e() { return 0; }
-};
 
 int main() {
     Tree g(4);
     g.add_undirected_edge(0, 1);
     g.add_undirected_edge(1, 2);
     g.add_undirected_edge(1, 3);
-    SubtreeProduct<Sum> sub(g, {1, 2, 3, 4});
+    SubtreeProduct<monoid::Sum<>> sub(g, {1, 2, 3, 4});
     sub.set(3, 8);
     assert(sub.prod(1) == 13);
 }

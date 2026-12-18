@@ -10,16 +10,11 @@ AVL 木に更新済みの座標のみを保持します。異なる更新座標�
 ## 使用例
 
 ```cpp
+#include "src/monoid/Sum.hpp"
 #include "src/segment-tree/DynamicSegmentTree.hpp"
 
-struct Sum {
-    using S = long long;
-    static S op(S a, S b) { return a + b; }
-    static S e() { return 0; }
-};
-
 int main() {
-    dynamic_segtree<Sum> seg(1LL << 60);
+    dynamic_segtree<monoid::Sum<>> seg(1LL << 60);
     seg.set(3, 5);
     seg.set(1LL << 50, 8);
     assert(seg.prod(0, 1LL << 50) == 5);

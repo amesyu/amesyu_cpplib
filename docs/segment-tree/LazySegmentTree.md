@@ -7,6 +7,8 @@ documentation_of: //src/segment-tree/LazySegmentTree.hpp
 
 `apply(l, r, f)` は `[l, r)` に作用させます。更新・区間積・境界探索は O(log n)、`all_prod()` は O(1) です。例では区間加算後の最小値とその個数を取得します。
 
+[区間和とアフィン変換](../monoid/RangeSum.hpp.html) や [区間の最小値・最大値と chmin、chmax](../monoid/RangeMinMax.hpp.html) にも定義済みの型があります。
+
 ## 使用例
 
 ```cpp

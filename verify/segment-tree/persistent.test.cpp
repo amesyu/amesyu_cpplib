@@ -1,5 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
 #include <cassert>
+#include "../../src/monoid/Sum.hpp"
 #include "../../src/segment-tree/PersistentArray.hpp"
 #include "../../src/segment-tree/PersistentSegmentTree.hpp"
 #include "../../src/segment-tree/PersistentLazySegmentTree.hpp"
@@ -8,11 +9,7 @@
 #include "../../src/monoid/MinCount.hpp"
 using namespace std;
 
-struct Sum {
-    using S = int;
-    static S op(S a, S b) { return a + b; }
-    static S e() { return 0; }
-};
+using Sum = monoid::Sum<int>;
 
 struct Concat {
     using S = string;

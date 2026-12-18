@@ -1,13 +1,10 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
+#include "../../src/monoid/Sum.hpp"
 #include "../../src/segment-tree/DynamicSegmentTree.hpp"
 #include "../../src/segment-tree/SegmentTree.hpp"
 using namespace std;
 
-struct Sum {
-    using S = long long;
-    static S op(S a, S b) { return a + b; }
-    static S e() { return 0; }
-};
+using Sum = monoid::Sum<long long>;
 
 struct Concat {
     using S = string;

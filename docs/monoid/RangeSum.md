@@ -1,0 +1,39 @@
+---
+title: "区間加算・代入・アフィン変換と区間和"
+documentation_of: //src/monoid/RangeSum.hpp
+---
+
+`lazy_segtree<M>` と `persistent_lazy_segtree<M>` の両方で使えます。名前空間は `monoid` で、`T` の既定値は `long long` です。`ModInt` も使えます。
+
+| 型 | `apply(l, r, f)` の作用 | `f` の指定例 |
+| --- | --- | --- |
+| `RangeAddSum<T>` | 各要素に加算 | `3` |
+| `RangeSetSum<T>` | 各要素に代入 | `0` |
+| `RangeAffineSum<T>` | 各要素 x を ax + b に更新 | `{2, 3}` |
+
+加算、乗算、代入を混ぜる場合は `M = monoid::RangeAffineSum<T>` を選び、`M::add(b)`、`M::mul(a)`、`M::set(b)` を渡します。代入専用の `RangeSetSum` は `std::nullopt` を恒等作用に使うため、0 も代入できます。
+
+## 初期化と取得
+
+共通の `RangeSum<T>::S` は `{sum, len}` を保持します。`{x}` は長さ 1 の要素で、`prod(l, r).sum` が半開区間の和です。空区間は `{0, 0}` です。
+
+長さ n のゼロ列には `std::vector<M::S>(n, M::S{0})` を渡します。`lazy_segtree<M>(n)` は各葉を長さ 0 の単位元で初期化するため、区間加算や代入で和が変わりません。整数型の場合は途中の積や作用を合成した係数も型に収まるようにしてください。
+
+## 使用例
+
+```cpp
+#include "src/monoid/RangeSum.hpp"
+#include "src/segment-tree/LazySegmentTree.hpp"
+
+int main() {
+    using M = monoid::RangeAffineSum<>;
+    std::vector<M::S> a{ {1}, {2}, {3}};
+    lazy_segtree<M> seg(a);
+    seg.apply(0, 2, M::add(4));  // 5, 6, 3
+    seg.apply(1, 3, M::mul(2));  // 5, 12, 6
+    seg.apply(0, 1, M::set(0));  // 0, 12, 6
+    assert(seg.all_prod().sum == 18);
+    seg.apply(0, 3, {2, 1});    // 1, 25, 13
+    assert(seg.prod(1, 3).sum == 38);
+}
+```

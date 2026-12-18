@@ -1,13 +1,10 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/staticrmq"
 #include <cassert>
 #include <bits/stdc++.h>
+#include "../../src/monoid/Min.hpp"
 #include "../../src/segment-tree/DisjointSparseTable.hpp"
 
-struct Min {
-    using S = int;
-    static S op(S a, S b) { return std::min(a, b); }
-    static S e() { return INT_MAX; }
-};
+using Min = monoid::Min<int>;
 
 int main() {
     std::ios::sync_with_stdio(false);

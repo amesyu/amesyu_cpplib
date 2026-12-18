@@ -7,6 +7,8 @@ documentation_of: //src/segment-tree/SegmentTree.hpp
 
 `max_right(l, g)` は積が条件を満たす最大の右端、`min_left(r, g)` は最小の左端を探します。`g(M::e())` は真で、区間を伸ばすと単調に偽になることが必要です。
 
+区間和なら [monoid::Sum](../monoid/Sum.hpp.html) を使えます。下の例は同じ演算を自分で定義する場合です。
+
 ## 使用例
 
 ```cpp
