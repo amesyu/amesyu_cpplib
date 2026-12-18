@@ -106,7 +106,7 @@
 - [x]: Graph Generator (random, tree, DAG, bipartite, planar) — `GraphGenerator.hpp`
 
 ## Interactive (`src/interactive/`)
-- [x]: interactive judge — `InteractiveJudge.hpp`
+- [v]: Interactive Judge (judge / solve, AC / WA / QLE / IDLE) — `InteractiveJudge.hpp`
 
 ## Flow (`src/flow/`)
 - [x]: Dinic — `Dinic.hpp`
