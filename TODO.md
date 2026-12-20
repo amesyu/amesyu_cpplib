@@ -14,6 +14,7 @@
 - [v]: Graph Template — `GraphTemplate.hpp`
 - [v]: SCC — `SCC.hpp`
 - [v]: Two SAT — `TwoSAT.hpp`
+- [x]: PRandR — `PRandR.hpp`
 
 ## Tree (`src/tree/`)
 - [v]: Lowest Common Ancestor — `LowestCommonAncestor.hpp`
