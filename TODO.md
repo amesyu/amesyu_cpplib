@@ -116,6 +116,10 @@
 
 ## Geometry (`src/geometry/`)
 - [x]: Geometry (2D, 3D) — `Geometry2D.hpp`, `Geometry3D.hpp`
+- [v]: Sort Points by Argument — `ArgSort.hpp`
+- [v]: Count Points in Triangles — `CountPointsInTriangles.hpp`
+- [x]: Minimum Enclosing Circle — `MinimumEnclosingCircle.hpp`
+- [x]: Common Tangents of Two Circles — `CommonTangents.hpp`
 - [x]: Convex Hull (Graham Scan, Monotone Chain) — `ConvexHull.hpp`
 - [x]: Rotating Calipers — `RotatingCalipers.hpp`
 - [x]: Polygon, Circle, Line, Segment, Point — `Polygon.hpp`, `Circle.hpp`, `Line.hpp`, `Segment.hpp`, `Point.hpp`

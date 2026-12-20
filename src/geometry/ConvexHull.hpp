@@ -1,6 +1,7 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
+#include "ArgSort.hpp"
 #include "Polygon.hpp"
 
 /**
@@ -41,13 +42,7 @@ inline Polygon graham_scan(Polygon p) {
     auto first = std::min_element(p.begin(), p.end(), [](Point a, Point b) {
         return std::tie(a.y, a.x) < std::tie(b.y, b.x);
     });
-    std::iter_swap(first, p.begin());
-    Point o = p.front();
-    std::sort(p.begin() + 1, p.end(), [o](Point a, Point b) {
-        Real d = cross(o, a, b);
-        if (d != 0) return d > 0;
-        return norm2(a - o) < norm2(b - o);
-    });
+    arg_sort(p, *first);
     p.erase(std::unique(p.begin(), p.end()), p.end());
     Polygon h;
     for (auto x : p) {

@@ -1,7 +1,11 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
+#include "ArgSort.hpp"
+#include "CommonTangents.hpp"
+#include "CountPointsInTriangles.hpp"
 #include "Intersection.hpp"
+#include "MinimumEnclosingCircle.hpp"
 #include "RotatingCalipers.hpp"
 
 /**
