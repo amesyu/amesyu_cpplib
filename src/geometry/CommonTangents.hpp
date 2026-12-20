@@ -5,6 +5,9 @@
 
 /**
  * @brief 2 円の共通接線の列挙 (O(1))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/CommonTangents.hpp
+ * @date 2026-12-20 19:07 (JST)
+ * @commit f2e7c53
  */
 namespace geometry {
 // 共通外接線、共通内接線の順に返す。円が一致して無数にある場合は空列。

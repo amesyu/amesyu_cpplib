@@ -4,6 +4,9 @@
 
 /**
  * @brief 偏角ソート (O(n log n))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/ArgSort.hpp
+ * @date 2026-12-20 19:07 (JST)
+ * @commit f2e7c53
  */
 namespace geometry {
 // 偏角 (-π, π] の昇順。同じ偏角なら基準点に近い順。零ベクトルの偏角は 0。

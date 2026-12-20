@@ -4,6 +4,9 @@
 
 /**
  * @brief 最小包含円 (乱択逐次構築法, 期待 O(n))
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/MinimumEnclosingCircle.hpp
+ * @date 2026-12-20 19:07 (JST)
+ * @commit f2e7c53
  */
 namespace geometry {
 inline Circle minimum_enclosing_circle(const std::vector<Point>& points) {
