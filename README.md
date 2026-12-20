@@ -2,6 +2,7 @@
 
 [![Actions Status](https://github.com/amesyu/amesyu_cpplib/actions/workflows/update.yml/badge.svg)](https://github.com/amesyu/amesyu_cpplib/actions/workflows/update.yml)
 [![GitHub Pages](https://img.shields.io/static/v1?label=GitHub+Pages&message=+&color=brightgreen&logo=github)](https://amesyu.github.io/amesyu_cpplib/)
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](https://github.com/amesyu/amesyu_cpplib/blob/main/LICENSE)
 [![amesyu](https://img.shields.io/endpoint?url=https%3A%2F%2Fatcoder-badges.now.sh%2Fapi%2Fatcoder%2Fjson%2Famesyu)](https://atcoder.jp/users/amesyu)
 
 競技プログラミング用 C++23 ライブラリです。各ライブラリの使い方と使用例は [GitHub Pages](https://amesyu.github.io/amesyu_cpplib/) から参照できます。
