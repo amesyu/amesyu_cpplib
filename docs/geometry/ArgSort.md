@@ -14,9 +14,9 @@ documentation_of: //src/geometry/ArgSort.hpp
 
 int main() {
     using namespace geometry;
-    std::vector<Point> p{{-1, 0}, {2, 0}, {0, -1}, {0, 0}, {0, 1}};
+    std::vector<Point> p{ {-1, 0}, {2, 0}, {0, -1}, {0, 0}, {0, 1} };
     arg_sort(p);
-    assert((p == std::vector<Point>{{0, -1}, {0, 0}, {2, 0}, {0, 1}, {-1, 0}}));
+    assert((p == std::vector<Point>{ {0, -1}, {0, 0}, {2, 0}, {0, 1}, {-1, 0} }));
 }
 ```
 

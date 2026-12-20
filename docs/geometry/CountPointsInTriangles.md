@@ -20,8 +20,8 @@ documentation_of: //src/geometry/CountPointsInTriangles.hpp
 
 int main() {
     using namespace geometry;
-    std::vector<Point> a{{0, 0}, {4, 0}, {0, 4}};
-    std::vector<Point> b{{1, 1}, {2, 2}, {0, 0}, {3, 3}};
+    std::vector<Point> a{ {0, 0}, {4, 0}, {0, 4} };
+    std::vector<Point> b{ {1, 1}, {2, 2}, {0, 0}, {3, 3} };
     CountPointsInTriangles counter(a, b);
     assert(counter.query(0, 1, 2) == 1);
     assert(counter.query(0, 1, 2, true) == 3);

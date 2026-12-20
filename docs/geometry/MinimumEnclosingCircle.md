@@ -14,7 +14,7 @@ documentation_of: //src/geometry/MinimumEnclosingCircle.hpp
 
 int main() {
     using namespace geometry;
-    Circle c = minimum_enclosing_circle({{0, 0}, {4, 0}, {2, 4}});
+    Circle c = minimum_enclosing_circle({ {0, 0}, {4, 0}, {2, 4} });
     assert(equal(c.center, {2, 1.5L}));
     assert(std::abs(c.radius - 2.5L) < eps);
 }
