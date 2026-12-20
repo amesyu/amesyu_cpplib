@@ -42,16 +42,16 @@
 | Ford-Fulkerson (整数容量, O(F (V+E))) | [src/flow/FordFulkerson.hpp](src/flow/FordFulkerson.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | Min Cost Flow (非負コスト, flow / slope の呼び出しは合計 1 回) | [src/flow/MinCostFlow.hpp](src/flow/MinCostFlow.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 最大流用の残余グラフ | [src/flow/ResidualGraph.hpp](src/flow/ResidualGraph.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| 偏角ソート (O(n log n)) | [src/geometry/ArgSort.hpp](src/geometry/ArgSort.hpp) | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) |
+| 偏角ソート (O(n log n)) | [src/geometry/ArgSort.hpp](src/geometry/ArgSort.hpp) | 2026-12-21 01:34 | [`10b9962`](https://github.com/amesyu/amesyu_cpplib/commit/10b9962e97ee4b7bcb947dafafa757f91df53515) |
 | 円 | [src/geometry/Circle.hpp](src/geometry/Circle.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| 2 円の共通接線の列挙 (O(1)) | [src/geometry/CommonTangents.hpp](src/geometry/CommonTangents.hpp) | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) |
+| 2 円の共通接線の列挙 (O(1)) | [src/geometry/CommonTangents.hpp](src/geometry/CommonTangents.hpp) | 2026-12-21 01:34 | [`10b9962`](https://github.com/amesyu/amesyu_cpplib/commit/10b9962e97ee4b7bcb947dafafa757f91df53515) |
 | 凸包 (反時計回り, O(n log n)) | [src/geometry/ConvexHull.hpp](src/geometry/ConvexHull.hpp) | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) |
 | 三角形内の点の個数 (前計算 O(n(n+m) log(m+2)), クエリ O(1)) | [src/geometry/CountPointsInTriangles.hpp](src/geometry/CountPointsInTriangles.hpp) | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) |
 | 平面幾何一式 | [src/geometry/Geometry2D.hpp](src/geometry/Geometry2D.hpp) | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) |
 | 3 次元の点・ベクトル・平面 | [src/geometry/Geometry3D.hpp](src/geometry/Geometry3D.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 直線・線分・円周の交差判定と交点 | [src/geometry/Intersection.hpp](src/geometry/Intersection.hpp) | 2026-12-18 22:59 | [`ec19782`](https://github.com/amesyu/amesyu_cpplib/commit/ec197821bf4106b07173d1eeb0edc52bdd0d9785) |
 | 直線・射影・反射 | [src/geometry/Line.hpp](src/geometry/Line.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
-| 最小包含円 (乱択逐次構築法, 期待 O(n)) | [src/geometry/MinimumEnclosingCircle.hpp](src/geometry/MinimumEnclosingCircle.hpp) | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) |
+| 最小包含円 (乱択逐次構築法, 期待 O(n)) | [src/geometry/MinimumEnclosingCircle.hpp](src/geometry/MinimumEnclosingCircle.hpp) | 2026-12-21 01:34 | [`10b9962`](https://github.com/amesyu/amesyu_cpplib/commit/10b9962e97ee4b7bcb947dafafa757f91df53515) |
 | 2 次元の点・ベクトル | [src/geometry/Point.hpp](src/geometry/Point.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 多角形 (符号付き面積・内外判定・凸性) | [src/geometry/Polygon.hpp](src/geometry/Polygon.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
 | 回転キャリパー法 (凸多角形の直径, O(n)) | [src/geometry/RotatingCalipers.hpp](src/geometry/RotatingCalipers.hpp) | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) |
@@ -627,10 +627,11 @@
 
 `src/geometry/ArgSort.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 01:34 | [`10b9962`](https://github.com/amesyu/amesyu_cpplib/commit/10b9962e97ee4b7bcb947dafafa757f91df53515) | Preserve cassert in bundled geometry headers and add CC0 badge |
 | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) | Add polar angle sort, triangle point counts, minimum enclosing circle and common tangents |
 
 </details>
@@ -653,10 +654,11 @@
 
 `src/geometry/CommonTangents.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 01:34 | [`10b9962`](https://github.com/amesyu/amesyu_cpplib/commit/10b9962e97ee4b7bcb947dafafa757f91df53515) | Preserve cassert in bundled geometry headers and add CC0 badge |
 | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) | Add polar angle sort, triangle point counts, minimum enclosing circle and common tangents |
 
 </details>
@@ -750,10 +752,11 @@
 
 `src/geometry/MinimumEnclosingCircle.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 01:34 | [`10b9962`](https://github.com/amesyu/amesyu_cpplib/commit/10b9962e97ee4b7bcb947dafafa757f91df53515) | Preserve cassert in bundled geometry headers and add CC0 badge |
 | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) | Add polar angle sort, triangle point counts, minimum enclosing circle and common tangents |
 
 </details>
