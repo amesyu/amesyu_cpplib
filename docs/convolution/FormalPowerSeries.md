@@ -1,5 +1,5 @@
 ---
-title: "形式的冪級数 (NTT 対応の奇素数 mod, 精度 n < mod)"
+title: "FormalPowerSeries"
 documentation_of: //src/convolution/FormalPowerSeries.hpp
 ---
 

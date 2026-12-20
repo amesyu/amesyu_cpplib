@@ -1,5 +1,5 @@
 ---
-title: "永続遅延セグメント木 (set / apply は新しい版を返す)"
+title: "PersistentLazySegmentTree"
 documentation_of: //src/segment-tree/PersistentLazySegmentTree.hpp
 ---
 

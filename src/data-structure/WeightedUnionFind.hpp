@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief 重み付き Union Find (ポテンシャル付き, 償却 O(α(n)))
+ * @brief WeightedUnionFind
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/WeightedUnionFind.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

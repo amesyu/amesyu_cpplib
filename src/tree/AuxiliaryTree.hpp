@@ -4,7 +4,7 @@
 #include "LowestCommonAncestor.hpp"
 
 /**
- * @brief 補助木 (指定頂点と LCA からなる仮想木, 構築 O(k log k))
+ * @brief AuxiliaryTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/AuxiliaryTree.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

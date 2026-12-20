@@ -1,5 +1,5 @@
 ---
-title: "OR Convolution (長さは 2 冪)"
+title: "OrConvolution"
 documentation_of: //src/convolution/OrConvolution.hpp
 ---
 

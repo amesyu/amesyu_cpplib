@@ -1,5 +1,5 @@
 ---
-title: "木の頂点和 (Euler Tour + Fenwick Tree, 更新・パス和 O(log n))"
+title: "PathSum"
 documentation_of: //src/tree/PathSum.hpp
 ---
 

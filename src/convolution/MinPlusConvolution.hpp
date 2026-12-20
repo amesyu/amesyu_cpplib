@@ -4,7 +4,7 @@
 #include "../data-structure/MonotoneMinima.hpp"
 
 /**
- * @brief Min-plus Convolution (片方が下に凸, または両方が上に凸)
+ * @brief MinPlusConvolution
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/convolution/MinPlusConvolution.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

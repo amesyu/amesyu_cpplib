@@ -1,5 +1,5 @@
 ---
-title: "包除原理 (f(mask) は選んだ集合の共通部分の大きさ)"
+title: "InclusionExclusion"
 documentation_of: //src/technique/InclusionExclusion.hpp
 ---
 

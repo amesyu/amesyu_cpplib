@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Math (mod, pow, extended gcd)
+ * @brief Math
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/Math.hpp
  * @date 2026-12-17 16:43 (JST)
  * @commit 9af20d1

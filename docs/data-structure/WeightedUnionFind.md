@@ -1,5 +1,5 @@
 ---
-title: "重み付き Union Find (ポテンシャル付き, 償却 O(α(n)))"
+title: "WeightedUnionFind"
 documentation_of: //src/data-structure/WeightedUnionFind.hpp
 ---
 

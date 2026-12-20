@@ -1,5 +1,5 @@
 ---
-title: "平面幾何一式"
+title: "Geometry2D"
 documentation_of: //src/geometry/Geometry2D.hpp
 ---
 

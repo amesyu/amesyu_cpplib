@@ -1,5 +1,5 @@
 ---
-title: "Euler Tour (部分木を半開区間 [in[v],out[v]) に変換)"
+title: "EulerTour"
 documentation_of: //src/tree/EulerTour.hpp
 ---
 

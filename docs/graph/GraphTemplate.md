@@ -1,5 +1,5 @@
 ---
-title: "Graph Template"
+title: "GraphTemplate"
 documentation_of: //src/graph/GraphTemplate.hpp
 ---
 

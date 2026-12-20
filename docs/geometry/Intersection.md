@@ -1,5 +1,5 @@
 ---
-title: "直線・線分・円周の交差判定と交点"
+title: "Intersection"
 documentation_of: //src/geometry/Intersection.hpp
 ---
 

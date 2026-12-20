@@ -1,5 +1,5 @@
 ---
-title: "Run Length Encoding"
+title: "RunLengthEncoding"
 documentation_of: //src/string/RunLengthEncoding.hpp
 ---
 

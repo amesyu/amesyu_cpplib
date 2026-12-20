@@ -5,7 +5,7 @@
 #include "Polygon.hpp"
 
 /**
- * @brief 凸包 (反時計回り, O(n log n))
+ * @brief ConvexHull
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/ConvexHull.hpp
  * @date 2026-12-20 19:07 (JST)
  * @commit f2e7c53

@@ -1,5 +1,5 @@
 ---
-title: "Coordinate Compression (座標圧縮)"
+title: "CompressHelper"
 documentation_of: //src/data-structure/CompressHelper.hpp
 ---
 

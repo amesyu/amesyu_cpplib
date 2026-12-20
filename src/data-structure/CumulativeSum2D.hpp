@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief 二次元累積和 ([x1,x2) × [y1,y2))
+ * @brief CumulativeSum2D
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/CumulativeSum2D.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

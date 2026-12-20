@@ -1,5 +1,5 @@
 ---
-title: "尺取り法 (各 l で条件を満たす最長の [l,r) の右端)"
+title: "TwoPointers"
 documentation_of: //src/technique/TwoPointers.hpp
 ---
 

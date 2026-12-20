@@ -1,5 +1,5 @@
 ---
-title: "Z Algorithm (各接尾辞と全体の最長共通接頭辞長)"
+title: "ZAlgorithm"
 documentation_of: //src/string/ZAlgorithm.hpp
 ---
 

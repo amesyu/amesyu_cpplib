@@ -1,5 +1,5 @@
 ---
-title: "MinCount (区間加算・最小値とその重みの総和)"
+title: "MinCount"
 documentation_of: //src/monoid/MinCount.hpp
 ---
 

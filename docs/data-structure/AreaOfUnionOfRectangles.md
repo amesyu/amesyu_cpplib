@@ -1,5 +1,5 @@
 ---
-title: "Area of Union of Rectangles (長方形の和集合の面積, O(n log n))"
+title: "AreaOfUnionOfRectangles"
 documentation_of: //src/data-structure/AreaOfUnionOfRectangles.hpp
 ---
 

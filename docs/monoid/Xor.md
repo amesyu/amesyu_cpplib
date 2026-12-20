@@ -1,5 +1,5 @@
 ---
-title: "Xor (区間 XOR)"
+title: "Xor"
 documentation_of: //src/monoid/Xor.hpp
 ---
 

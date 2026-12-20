@@ -1,5 +1,5 @@
 ---
-title: "区間加算・代入・アフィン変換と区間和"
+title: "RangeSum"
 documentation_of: //src/monoid/RangeSum.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "凸包 (反時計回り, O(n log n))"
+title: "ConvexHull"
 documentation_of: //src/geometry/ConvexHull.hpp
 ---
 

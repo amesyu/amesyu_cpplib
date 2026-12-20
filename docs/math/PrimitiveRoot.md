@@ -1,5 +1,5 @@
 ---
-title: "Primitive Root (原始根)"
+title: "PrimitiveRoot"
 documentation_of: //src/math/PrimitiveRoot.hpp
 ---
 

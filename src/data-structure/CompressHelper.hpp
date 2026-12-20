@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Coordinate Compression (座標圧縮)
+ * @brief CompressHelper
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/CompressHelper.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

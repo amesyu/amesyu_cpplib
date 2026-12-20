@@ -1,5 +1,5 @@
 ---
-title: "Floor Sum"
+title: "FloorSum"
 documentation_of: //src/math/FloorSum.hpp
 ---
 

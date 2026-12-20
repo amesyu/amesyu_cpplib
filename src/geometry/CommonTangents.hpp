@@ -5,7 +5,7 @@
 #include "Line.hpp"
 
 /**
- * @brief 2 円の共通接線の列挙 (O(1))
+ * @brief CommonTangents
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/CommonTangents.hpp
  * @date 2026-12-21 01:34 (JST)
  * @commit 10b9962

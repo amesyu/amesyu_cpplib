@@ -1,5 +1,5 @@
 ---
-title: "木の生成 (辺リスト, 頂点ラベルはランダム)"
+title: "TreeGenerator"
 documentation_of: //src/random/TreeGenerator.hpp
 ---
 

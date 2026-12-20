@@ -1,5 +1,5 @@
 ---
-title: "Gcd (区間の最大公約数)"
+title: "Gcd"
 documentation_of: //src/monoid/Gcd.hpp
 ---
 

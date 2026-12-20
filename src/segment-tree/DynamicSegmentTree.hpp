@@ -4,7 +4,7 @@
 #include "../monoid/Monoid.hpp"
 
 /**
- * @brief Dynamic Segment Tree (AVL 木, 一点更新・区間積 O(log N), 空間 O(N))
+ * @brief DynamicSegmentTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/DynamicSegmentTree.hpp
  * @date 2026-12-18 23:15 (JST)
  * @commit f713eb2

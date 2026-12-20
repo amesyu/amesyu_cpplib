@@ -1,5 +1,5 @@
 ---
-title: "永続配列 (set は新しい版を返す, get / set は O(log n))"
+title: "PersistentArray"
 documentation_of: //src/segment-tree/PersistentArray.hpp
 ---
 

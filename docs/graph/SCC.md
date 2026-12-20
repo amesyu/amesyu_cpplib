@@ -1,5 +1,5 @@
 ---
-title: "Strongly Connected Components (Kosaraju)"
+title: "SCC"
 documentation_of: //src/graph/SCC.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "多角形 (符号付き面積・内外判定・凸性)"
+title: "Polygon"
 documentation_of: //src/geometry/Polygon.hpp
 ---
 

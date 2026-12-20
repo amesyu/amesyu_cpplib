@@ -1,5 +1,5 @@
 ---
-title: "スライド最小値 (比較関数を指定可, O(n))"
+title: "SlidingWindow"
 documentation_of: //src/technique/SlidingWindow.hpp
 ---
 

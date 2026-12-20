@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Sum (区間和)
+ * @brief Sum
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/Sum.hpp
  * @date 2026-12-18 22:52 (JST)
  * @commit 36d8419

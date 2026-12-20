@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief 対話問題のローカル実行と判定 (judge / solve)
+ * @brief InteractiveJudge
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/interactive/InteractiveJudge.hpp
  * @date 2026-12-19 01:43 (JST)
  * @commit 8066aa0

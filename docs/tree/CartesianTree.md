@@ -1,5 +1,5 @@
 ---
-title: "Cartesian Tree (最小値が根)"
+title: "CartesianTree"
 documentation_of: //src/tree/CartesianTree.hpp
 ---
 

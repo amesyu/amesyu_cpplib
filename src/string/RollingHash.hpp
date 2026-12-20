@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Rolling Hash (2 基数)
+ * @brief RollingHash
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/RollingHash.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

@@ -1,5 +1,5 @@
 ---
-title: "XOR Convolution (Walsh-Hadamard 変換)"
+title: "XorConvolution"
 documentation_of: //src/convolution/XorConvolution.hpp
 ---
 

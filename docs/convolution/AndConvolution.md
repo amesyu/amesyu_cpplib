@@ -1,5 +1,5 @@
 ---
-title: "AND Convolution (長さは 2 冪)"
+title: "AndConvolution"
 documentation_of: //src/convolution/AndConvolution.hpp
 ---
 

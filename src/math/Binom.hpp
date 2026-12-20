@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Binomial Coefficient (二項係数, 素数 mod)
+ * @brief Binom
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/Binom.hpp
  * @date 2026-12-18 23:45 (JST)
  * @commit 278a296

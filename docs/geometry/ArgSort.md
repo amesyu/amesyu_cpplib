@@ -1,5 +1,5 @@
 ---
-title: "偏角ソート (O(n log n))"
+title: "ArgSort"
 documentation_of: //src/geometry/ArgSort.hpp
 ---
 

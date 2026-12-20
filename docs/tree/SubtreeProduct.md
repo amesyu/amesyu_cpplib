@@ -1,5 +1,5 @@
 ---
-title: "部分木の頂点積 (Euler Tour 順, 一点更新・部分木積 O(log n))"
+title: "SubtreeProduct"
 documentation_of: //src/tree/SubtreeProduct.hpp
 ---
 

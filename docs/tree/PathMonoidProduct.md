@@ -1,5 +1,5 @@
 ---
-title: "パス上のモノイド積 (HLD + セグメント木, 非可換対応, O(log² n))"
+title: "PathMonoidProduct"
 documentation_of: //src/tree/PathMonoidProduct.hpp
 ---
 

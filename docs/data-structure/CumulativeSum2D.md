@@ -1,5 +1,5 @@
 ---
-title: "二次元累積和 ([x1,x2) × [y1,y2))"
+title: "CumulativeSum2D"
 documentation_of: //src/data-structure/CumulativeSum2D.hpp
 ---
 

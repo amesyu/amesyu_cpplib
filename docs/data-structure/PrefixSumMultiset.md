@@ -1,5 +1,5 @@
 ---
-title: "Prefix Sum Multiset (Treap)"
+title: "PrefixSumMultiset"
 documentation_of: //src/data-structure/PrefixSumMultiset.hpp
 ---
 

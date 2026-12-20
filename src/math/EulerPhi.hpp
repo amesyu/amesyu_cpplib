@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief オイラーの φ 関数
+ * @brief EulerPhi
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/EulerPhi.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

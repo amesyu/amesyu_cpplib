@@ -1,5 +1,5 @@
 ---
-title: "Heavy Light Decomposition (重軽分解)"
+title: "HeavyLightDecomposition"
 documentation_of: //src/tree/HeavyLightDecomposition.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Static Top Tree (木 DP の一点変更・全体再計算 O(log n))"
+title: "StaticTopTree"
 documentation_of: //src/tree/StaticTopTree.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Erasable Priority Queue (削除可能優先度付きキュー)"
+title: "ExtPriorityQueue"
 documentation_of: //src/data-structure/ExtPriorityQueue.hpp
 ---
 

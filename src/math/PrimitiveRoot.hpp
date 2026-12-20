@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Primitive Root (原始根)
+ * @brief PrimitiveRoot
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/PrimitiveRoot.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

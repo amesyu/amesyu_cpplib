@@ -1,5 +1,5 @@
 ---
-title: "Ford-Fulkerson (整数容量, O(F (V+E)))"
+title: "FordFulkerson"
 documentation_of: //src/flow/FordFulkerson.hpp
 ---
 

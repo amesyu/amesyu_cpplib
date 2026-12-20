@@ -1,5 +1,5 @@
 ---
-title: "三分探索 (閉区間上の単峰関数の最小点)"
+title: "TernarySearch"
 documentation_of: //src/binary-search/TernarySearch.hpp
 ---
 

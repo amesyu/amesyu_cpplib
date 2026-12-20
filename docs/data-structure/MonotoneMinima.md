@@ -1,5 +1,5 @@
 ---
-title: "Monotone Minima (各行の最左の最小列が広義単調増加)"
+title: "MonotoneMinima"
 documentation_of: //src/data-structure/MonotoneMinima.hpp
 ---
 

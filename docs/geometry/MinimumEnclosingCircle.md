@@ -1,5 +1,5 @@
 ---
-title: "最小包含円 (乱択逐次構築法, 期待 O(n))"
+title: "MinimumEnclosingCircle"
 documentation_of: //src/geometry/MinimumEnclosingCircle.hpp
 ---
 

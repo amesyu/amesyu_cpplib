@@ -1,5 +1,5 @@
 ---
-title: "Disjoint Sparse Table"
+title: "DisjointSparseTable"
 documentation_of: //src/segment-tree/DisjointSparseTable.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "ModInt (コンパイル時 mod)"
+title: "ModInt"
 documentation_of: //src/math/ModInt.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Union Find"
+title: "UnionFind"
 documentation_of: //src/data-structure/UnionFind.hpp
 ---
 

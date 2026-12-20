@@ -1,5 +1,5 @@
 ---
-title: "Bit Vector (rank は O(1), select は O(log n))"
+title: "BitVector"
 documentation_of: //src/data-structure/BitVector.hpp
 ---
 

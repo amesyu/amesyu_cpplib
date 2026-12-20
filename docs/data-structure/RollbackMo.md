@@ -1,5 +1,5 @@
 ---
-title: "Rollback Mo (削除の代わりにスナップショットへ巻き戻すオフライン区間クエリ)"
+title: "RollbackMo"
 documentation_of: //src/data-structure/RollbackMo.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Manacher (中心 i/2 の最長回文の長さ, 2n-1 要素)"
+title: "Manacher"
 documentation_of: //src/string/Manacher.hpp
 ---
 

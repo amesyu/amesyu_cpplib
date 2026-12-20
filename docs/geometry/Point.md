@@ -1,5 +1,5 @@
 ---
-title: "2 次元の点・ベクトル"
+title: "Point"
 documentation_of: //src/geometry/Point.hpp
 ---
 

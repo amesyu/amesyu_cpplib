@@ -1,5 +1,5 @@
 ---
-title: "Min Cost Flow (非負コスト, flow / slope の呼び出しは合計 1 回)"
+title: "MinCostFlow"
 documentation_of: //src/flow/MinCostFlow.hpp
 ---
 

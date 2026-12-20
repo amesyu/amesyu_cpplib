@@ -1,5 +1,5 @@
 ---
-title: "整数の二分探索 (ok から ng に向かって最後に真となる点)"
+title: "BinarySearch"
 documentation_of: //src/binary-search/BinarySearch.hpp
 ---
 

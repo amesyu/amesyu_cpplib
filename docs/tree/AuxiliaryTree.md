@@ -1,5 +1,5 @@
 ---
-title: "補助木 (指定頂点と LCA からなる仮想木, 構築 O(k log k))"
+title: "AuxiliaryTree"
 documentation_of: //src/tree/AuxiliaryTree.hpp
 ---
 

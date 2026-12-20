@@ -1,5 +1,5 @@
 ---
-title: "NTT 畳み込み (mod は素数, 変換長が mod-1 を割り切ること)"
+title: "Convolution"
 documentation_of: //src/convolution/Convolution.hpp
 ---
 

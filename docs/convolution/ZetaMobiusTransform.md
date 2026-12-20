@@ -1,5 +1,5 @@
 ---
-title: "部分集合・上位集合のゼータ変換とメビウス変換"
+title: "ZetaMobiusTransform"
 documentation_of: //src/convolution/ZetaMobiusTransform.hpp
 ---
 

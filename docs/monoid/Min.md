@@ -1,5 +1,5 @@
 ---
-title: "Min (区間最小値)"
+title: "Min"
 documentation_of: //src/monoid/Min.hpp
 ---
 

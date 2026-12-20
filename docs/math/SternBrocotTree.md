@@ -1,5 +1,5 @@
 ---
-title: "Stern-Brocot Tree (正の既約分数, 経路は L / R のランレングス圧縮)"
+title: "SternBrocotTree"
 documentation_of: //src/math/SternBrocotTree.hpp
 ---
 

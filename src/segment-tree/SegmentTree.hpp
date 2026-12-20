@@ -4,7 +4,7 @@
 #include "../monoid/Monoid.hpp"
 
 /**
- * @brief Segment Tree
+ * @brief SegmentTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/SegmentTree.hpp
  * @date 2026-12-18 23:15 (JST)
  * @commit f713eb2

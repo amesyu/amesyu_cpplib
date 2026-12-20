@@ -1,5 +1,5 @@
 ---
-title: "Sqrt Tree (静的区間積, 構築 O(n log log n), クエリ O(1))"
+title: "SqrtTree"
 documentation_of: //src/segment-tree/SqrtTree.hpp
 ---
 

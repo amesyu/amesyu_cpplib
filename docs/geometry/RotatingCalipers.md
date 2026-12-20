@@ -1,5 +1,5 @@
 ---
-title: "回転キャリパー法 (凸多角形の直径, O(n))"
+title: "RotatingCalipers"
 documentation_of: //src/geometry/RotatingCalipers.hpp
 ---
 

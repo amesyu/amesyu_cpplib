@@ -1,5 +1,5 @@
 ---
-title: "Cumulative Sum (1D)"
+title: "CumulativeSum"
 documentation_of: //src/data-structure/CumulativeSum.hpp
 ---
 

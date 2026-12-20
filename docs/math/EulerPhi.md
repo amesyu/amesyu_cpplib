@@ -1,5 +1,5 @@
 ---
-title: "オイラーの φ 関数"
+title: "EulerPhi"
 documentation_of: //src/math/EulerPhi.hpp
 ---
 

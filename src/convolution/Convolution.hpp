@@ -5,7 +5,7 @@
 #include "../math/PrimitiveRoot.hpp"
 
 /**
- * @brief NTT 畳み込み (mod は素数, 変換長が mod-1 を割り切ること)
+ * @brief Convolution
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/convolution/Convolution.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

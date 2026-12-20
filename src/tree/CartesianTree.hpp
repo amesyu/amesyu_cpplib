@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Cartesian Tree (最小値が根)
+ * @brief CartesianTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/CartesianTree.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

@@ -1,5 +1,5 @@
 ---
-title: "Contest Template"
+title: "Template"
 documentation_of: //src/template/Template.hpp
 ---
 

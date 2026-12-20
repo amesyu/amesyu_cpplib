@@ -1,5 +1,5 @@
 ---
-title: "XOR 基底 (非負整数)"
+title: "XorBasis"
 documentation_of: //src/math/XorBasis.hpp
 ---
 

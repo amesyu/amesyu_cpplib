@@ -5,7 +5,7 @@
 #include "../segment-tree/SegmentTree.hpp"
 
 /**
- * @brief Range Mex Query (オフライン, O((n+q) log n))
+ * @brief RangeMexQuery
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/RangeMexQuery.hpp
  * @date 2026-12-18 22:52 (JST)
  * @commit 36d8419

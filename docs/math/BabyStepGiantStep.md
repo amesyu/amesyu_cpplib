@@ -1,5 +1,5 @@
 ---
-title: "Baby-step Giant-step (a^x ≡ b mod m の最小の非負解, なければ -1)"
+title: "BabyStepGiantStep"
 documentation_of: //src/math/BabyStepGiantStep.hpp
 ---
 

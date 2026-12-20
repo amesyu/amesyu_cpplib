@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief 区間加算・代入・アフィン変換と区間和
+ * @brief RangeSum
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/RangeSum.hpp
  * @date 2026-12-18 22:52 (JST)
  * @commit 36d8419

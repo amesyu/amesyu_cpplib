@@ -1,5 +1,5 @@
 ---
-title: "Dynamic Segment Tree (AVL 木, 一点更新・区間積 O(log N), 空間 O(N))"
+title: "DynamicSegmentTree"
 documentation_of: //src/segment-tree/DynamicSegmentTree.hpp
 ---
 

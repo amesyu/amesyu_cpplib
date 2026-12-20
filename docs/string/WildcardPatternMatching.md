@@ -1,5 +1,5 @@
 ---
-title: "ワイルドカード付き文字列照合 (両側の ? に対応, O(n log n))"
+title: "WildcardPatternMatching"
 documentation_of: //src/string/WildcardPatternMatching.hpp
 ---
 

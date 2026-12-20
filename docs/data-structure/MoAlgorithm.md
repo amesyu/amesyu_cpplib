@@ -1,5 +1,5 @@
 ---
-title: "Mo's Algorithm (オフライン区間クエリ)"
+title: "MoAlgorithm"
 documentation_of: //src/data-structure/MoAlgorithm.hpp
 ---
 

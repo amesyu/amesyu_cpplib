@@ -4,7 +4,7 @@
 #include "Point.hpp"
 
 /**
- * @brief 3 次元の点・ベクトル・平面
+ * @brief Geometry3D
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/Geometry3D.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

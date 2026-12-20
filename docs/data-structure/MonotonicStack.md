@@ -1,5 +1,5 @@
 ---
-title: "単調スタック (左右で最も近い, 自分より小さい要素の添字)"
+title: "MonotonicStack"
 documentation_of: //src/data-structure/MonotonicStack.hpp
 ---
 

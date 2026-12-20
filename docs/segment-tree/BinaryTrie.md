@@ -1,5 +1,5 @@
 ---
-title: "Binary Trie (多重集合, 一括 XOR, 順位, XOR 最小値・最大値)"
+title: "BinaryTrie"
 documentation_of: //src/segment-tree/BinaryTrie.hpp
 ---
 

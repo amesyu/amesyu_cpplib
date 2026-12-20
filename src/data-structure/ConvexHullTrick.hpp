@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Convex Hull Trick (傾きは広義単調減少, 最小値)
+ * @brief ConvexHullTrick
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/ConvexHullTrick.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

@@ -1,5 +1,5 @@
 ---
-title: "2 円の共通接線の列挙 (O(1))"
+title: "CommonTangents"
 documentation_of: //src/geometry/CommonTangents.hpp
 ---
 

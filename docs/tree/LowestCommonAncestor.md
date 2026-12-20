@@ -1,5 +1,5 @@
 ---
-title: "Lowest Common Ancestor (Euler Tour + Disjoint Sparse Table)"
+title: "LowestCommonAncestor"
 documentation_of: //src/tree/LowestCommonAncestor.hpp
 ---
 

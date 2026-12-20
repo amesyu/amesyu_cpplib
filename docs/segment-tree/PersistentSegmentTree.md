@@ -1,5 +1,5 @@
 ---
-title: "永続セグメント木 (一点更新・区間積, set は新しい版を返す)"
+title: "PersistentSegmentTree"
 documentation_of: //src/segment-tree/PersistentSegmentTree.hpp
 ---
 

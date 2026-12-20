@@ -1,5 +1,5 @@
 ---
-title: "直線・射影・反射"
+title: "Line"
 documentation_of: //src/geometry/Line.hpp
 ---
 

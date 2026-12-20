@@ -4,7 +4,7 @@
 #include "Trie.hpp"
 
 /**
- * @brief Aho-Corasick (複数パターンの出現回数)
+ * @brief AhoCorasick
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/AhoCorasick.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

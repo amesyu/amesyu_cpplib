@@ -1,5 +1,5 @@
 ---
-title: "木の距離頻度表 (最長パス分解と畳み込み, O(n log n))"
+title: "FrequencyTableOfTreeDistance"
 documentation_of: //src/tree/FrequencyTableOfTreeDistance.hpp
 ---
 

@@ -4,7 +4,7 @@
 #include "../math/ModInt.hpp"
 
 /**
- * @brief 998244353 専用の高速畳み込み (radix-4 NTT)
+ * @brief Convolution998244353
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/convolution/Convolution998244353.hpp
  * @date 2026-12-19 00:49 (JST)
  * @commit 56c82dc

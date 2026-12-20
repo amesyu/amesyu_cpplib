@@ -1,5 +1,5 @@
 ---
-title: "Lazy Segment Tree"
+title: "LazySegmentTree"
 documentation_of: //src/segment-tree/LazySegmentTree.hpp
 ---
 

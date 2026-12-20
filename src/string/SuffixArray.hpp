@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Suffix Array (SA-IS) / LCP Array
+ * @brief SuffixArray
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/SuffixArray.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

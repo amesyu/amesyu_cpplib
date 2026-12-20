@@ -1,5 +1,5 @@
 ---
-title: "Sieve of Eratosthenes (最小素因数テーブル)"
+title: "Eratosthenes"
 documentation_of: //src/math/Eratosthenes.hpp
 ---
 

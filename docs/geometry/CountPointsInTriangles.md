@@ -1,5 +1,5 @@
 ---
-title: "三角形内の点の個数"
+title: "CountPointsInTriangles"
 documentation_of: //src/geometry/CountPointsInTriangles.hpp
 ---
 

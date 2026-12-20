@@ -1,5 +1,5 @@
 ---
-title: "Max (区間最大値)"
+title: "Max"
 documentation_of: //src/monoid/Max.hpp
 ---
 

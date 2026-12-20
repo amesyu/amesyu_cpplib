@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Min Cost Flow (非負コスト, flow / slope の呼び出しは合計 1 回)
+ * @brief MinCostFlow
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/flow/MinCostFlow.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

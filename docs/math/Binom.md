@@ -1,5 +1,5 @@
 ---
-title: "Binomial Coefficient (二項係数, 素数 mod)"
+title: "Binom"
 documentation_of: //src/math/Binom.hpp
 ---
 

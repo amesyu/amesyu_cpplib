@@ -1,5 +1,5 @@
 ---
-title: "最大流用の残余グラフ"
+title: "ResidualGraph"
 documentation_of: //src/flow/ResidualGraph.hpp
 ---
 

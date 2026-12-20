@@ -1,5 +1,5 @@
 ---
-title: "ダブリング (k 回の遷移先と遷移に付随するモノイド積)"
+title: "Doubling"
 documentation_of: //src/technique/Doubling.hpp
 ---
 

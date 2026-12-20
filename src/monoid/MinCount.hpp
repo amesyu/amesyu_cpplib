@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief MinCount (区間加算・最小値とその重みの総和)
+ * @brief MinCount
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/MinCount.hpp
  * @date 2026-12-19 00:11 (JST)
  * @commit e43ff2f

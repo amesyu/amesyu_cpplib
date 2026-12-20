@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief 永続配列 (set は新しい版を返す, get / set は O(log n))
+ * @brief PersistentArray
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/PersistentArray.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

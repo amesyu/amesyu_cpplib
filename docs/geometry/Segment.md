@@ -1,5 +1,5 @@
 ---
-title: "線分・点との距離"
+title: "Segment"
 documentation_of: //src/geometry/Segment.hpp
 ---
 

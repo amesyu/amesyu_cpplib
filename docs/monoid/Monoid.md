@@ -1,5 +1,5 @@
 ---
-title: "モノイドと遅延伝播の作用の型制約"
+title: "Monoid"
 documentation_of: //src/monoid/Monoid.hpp
 ---
 

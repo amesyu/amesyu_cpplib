@@ -6,7 +6,7 @@
 #include "../fenwick-tree/FenwickTree.hpp"
 
 /**
- * @brief 木の距離頻度表 (最長パス分解と畳み込み, O(n log n))
+ * @brief FrequencyTableOfTreeDistance
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/FrequencyTableOfTreeDistance.hpp
  * @date 2026-12-18 23:15 (JST)
  * @commit f713eb2

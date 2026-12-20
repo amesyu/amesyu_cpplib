@@ -9,7 +9,7 @@
 #include "RotatingCalipers.hpp"
 
 /**
- * @brief 平面幾何一式
+ * @brief Geometry2D
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/Geometry2D.hpp
  * @date 2026-12-20 19:07 (JST)
  * @commit f2e7c53

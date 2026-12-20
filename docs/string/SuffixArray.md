@@ -1,5 +1,5 @@
 ---
-title: "Suffix Array (SA-IS) / LCP Array"
+title: "SuffixArray"
 documentation_of: //src/string/SuffixArray.hpp
 ---
 

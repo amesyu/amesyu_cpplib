@@ -1,5 +1,5 @@
 ---
-title: "Dinic (最大流)"
+title: "Dinic"
 documentation_of: //src/flow/Dinic.hpp
 ---
 

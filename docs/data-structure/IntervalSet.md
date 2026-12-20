@@ -1,5 +1,5 @@
 ---
-title: "Interval Set (整数の区間集合・順位・前後の値)"
+title: "IntervalSet"
 documentation_of: //src/data-structure/IntervalSet.hpp
 ---
 

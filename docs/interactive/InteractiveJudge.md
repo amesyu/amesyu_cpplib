@@ -1,5 +1,5 @@
 ---
-title: "対話問題のローカル実行と判定 (judge / solve)"
+title: "InteractiveJudge"
 documentation_of: //src/interactive/InteractiveJudge.hpp
 ---
 

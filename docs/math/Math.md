@@ -1,5 +1,5 @@
 ---
-title: "Math (mod, pow, extended gcd)"
+title: "Math"
 documentation_of: //src/math/Math.hpp
 ---
 

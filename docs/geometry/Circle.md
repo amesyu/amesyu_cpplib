@@ -1,5 +1,5 @@
 ---
-title: "円"
+title: "Circle"
 documentation_of: //src/geometry/Circle.hpp
 ---
 

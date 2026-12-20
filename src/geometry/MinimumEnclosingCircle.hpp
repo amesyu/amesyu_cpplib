@@ -4,7 +4,7 @@
 #include "Circle.hpp"
 
 /**
- * @brief 最小包含円 (乱択逐次構築法, 期待 O(n))
+ * @brief MinimumEnclosingCircle
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/MinimumEnclosingCircle.hpp
  * @date 2026-12-21 01:34 (JST)
  * @commit 10b9962

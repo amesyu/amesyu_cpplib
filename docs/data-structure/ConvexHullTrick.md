@@ -1,5 +1,5 @@
 ---
-title: "Convex Hull Trick (傾きは広義単調減少, 最小値)"
+title: "ConvexHullTrick"
 documentation_of: //src/data-structure/ConvexHullTrick.hpp
 ---
 

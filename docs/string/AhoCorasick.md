@@ -1,5 +1,5 @@
 ---
-title: "Aho-Corasick (複数パターンの出現回数)"
+title: "AhoCorasick"
 documentation_of: //src/string/AhoCorasick.hpp
 ---
 

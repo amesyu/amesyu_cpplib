@@ -1,5 +1,5 @@
 ---
-title: "Li Chao Tree (座標先読み, 直線・線分追加, 最小値)"
+title: "LiChaoTree"
 documentation_of: //src/data-structure/LiChaoTree.hpp
 ---
 

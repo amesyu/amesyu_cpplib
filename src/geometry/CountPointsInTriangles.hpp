@@ -5,7 +5,7 @@
 #include "Point.hpp"
 
 /**
- * @brief 三角形内の点の個数 (前計算 O(n(n+m) log(m+2)), クエリ O(1))
+ * @brief CountPointsInTriangles
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/CountPointsInTriangles.hpp
  * @date 2026-12-20 19:07 (JST)
  * @commit f2e7c53

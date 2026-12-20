@@ -1,5 +1,5 @@
 ---
-title: "Rolling Hash (2 基数)"
+title: "RollingHash"
 documentation_of: //src/string/RollingHash.hpp
 ---
 

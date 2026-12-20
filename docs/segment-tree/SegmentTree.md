@@ -1,5 +1,5 @@
 ---
-title: "Segment Tree"
+title: "SegmentTree"
 documentation_of: //src/segment-tree/SegmentTree.hpp
 ---
 

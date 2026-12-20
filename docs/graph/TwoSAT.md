@@ -1,5 +1,5 @@
 ---
-title: "2-SAT"
+title: "TwoSAT"
 documentation_of: //src/graph/TwoSAT.hpp
 ---
 

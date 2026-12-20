@@ -1,5 +1,5 @@
 ---
-title: "行列 (加算・乗算とそれぞれの単位元を指定できる半環)"
+title: "Matrix"
 documentation_of: //src/math/Matrix.hpp
 ---
 

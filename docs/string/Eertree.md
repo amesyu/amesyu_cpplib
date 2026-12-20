@@ -1,5 +1,5 @@
 ---
-title: "Eertree (回文木, 節点 0 と 1 は長さ -1 と 0 の根)"
+title: "Eertree"
 documentation_of: //src/string/Eertree.hpp
 ---
 

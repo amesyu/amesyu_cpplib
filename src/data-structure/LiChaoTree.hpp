@@ -4,7 +4,7 @@
 #include "CompressHelper.hpp"
 
 /**
- * @brief Li Chao Tree (座標先読み, 直線・線分追加, 最小値)
+ * @brief LiChaoTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/LiChaoTree.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

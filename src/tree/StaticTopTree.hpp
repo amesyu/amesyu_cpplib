@@ -4,7 +4,7 @@
 #include "EulerTour.hpp"
 
 /**
- * @brief Static Top Tree (木 DP の一点変更・全体再計算 O(log n))
+ * @brief StaticTopTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/StaticTopTree.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

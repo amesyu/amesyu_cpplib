@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Rollback Mo (削除の代わりにスナップショットへ巻き戻すオフライン区間クエリ)
+ * @brief RollbackMo
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/RollbackMo.hpp
  * @date 2026-12-19 00:11 (JST)
  * @commit e43ff2f

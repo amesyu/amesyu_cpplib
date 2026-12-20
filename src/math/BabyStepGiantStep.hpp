@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Baby-step Giant-step (a^x ≡ b mod m の最小の非負解, なければ -1)
+ * @brief BabyStepGiantStep
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/BabyStepGiantStep.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

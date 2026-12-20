@@ -1,5 +1,5 @@
 ---
-title: "Dynamic Fenwick Tree (オンラインの一点更新・区間和・境界探索)"
+title: "DynamicFenwickTree"
 documentation_of: //src/fenwick-tree/DynamicFenwickTree.hpp
 ---
 

@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief Prefix Sum Multiset (Treap)
+ * @brief PrefixSumMultiset
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/PrefixSumMultiset.hpp
  * @date 2026-12-18 22:59 (JST)
  * @commit ed29fdd

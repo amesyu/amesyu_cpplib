@@ -1,5 +1,5 @@
 ---
-title: "素数計数関数 π(n) (商ごとの篩, 空間 O(√n))"
+title: "PrimeCount"
 documentation_of: //src/math/PrimeCount.hpp
 ---
 

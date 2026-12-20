@@ -4,7 +4,7 @@
 #include "../monoid/Monoid.hpp"
 
 /**
- * @brief ダブリング (k 回の遷移先と遷移に付随するモノイド積)
+ * @brief Doubling
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/Doubling.hpp
  * @date 2026-12-19 00:11 (JST)
  * @commit e43ff2f

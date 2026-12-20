@@ -5,7 +5,7 @@
 #include "Segment.hpp"
 
 /**
- * @brief 直線・線分・円周の交差判定と交点
+ * @brief Intersection
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/Intersection.hpp
  * @date 2026-12-18 22:59 (JST)
  * @commit ec19782

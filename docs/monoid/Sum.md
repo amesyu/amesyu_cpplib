@@ -1,5 +1,5 @@
 ---
-title: "Sum (区間和)"
+title: "Sum"
 documentation_of: //src/monoid/Sum.hpp
 ---
 

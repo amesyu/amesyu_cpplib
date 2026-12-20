@@ -1,5 +1,5 @@
 ---
-title: "Trie (重複可, 文字列・接頭辞の個数)"
+title: "Trie"
 documentation_of: //src/string/Trie.hpp
 ---
 

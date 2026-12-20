@@ -1,5 +1,5 @@
 ---
-title: "単純グラフ生成 (無向, 木, DAG, 二部, 平面)"
+title: "GraphGenerator"
 documentation_of: //src/random/GraphGenerator.hpp
 ---
 

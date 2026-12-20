@@ -1,5 +1,5 @@
 ---
-title: "998244353 専用の高速畳み込み (radix-4 NTT)"
+title: "Convolution998244353"
 documentation_of: //src/convolution/Convolution998244353.hpp
 ---
 

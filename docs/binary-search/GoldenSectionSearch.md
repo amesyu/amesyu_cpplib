@@ -1,5 +1,5 @@
 ---
-title: "黄金分割探索 (閉区間上の単峰関数の最小点)"
+title: "GoldenSectionSearch"
 documentation_of: //src/binary-search/GoldenSectionSearch.hpp
 ---
 

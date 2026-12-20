@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 
 /**
- * @brief 最大流用の残余グラフ
+ * @brief ResidualGraph
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/flow/ResidualGraph.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

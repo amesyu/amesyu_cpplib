@@ -4,7 +4,7 @@
 #include "RandomGenerator.hpp"
 
 /**
- * @brief 木の生成 (辺リスト, 頂点ラベルはランダム)
+ * @brief TreeGenerator
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/random/TreeGenerator.hpp
  * @date 2026-12-18 22:56 (JST)
  * @commit 7dfb513

@@ -1,5 +1,5 @@
 ---
-title: "Min-plus Convolution (片方が下に凸, または両方が上に凸)"
+title: "MinPlusConvolution"
 documentation_of: //src/convolution/MinPlusConvolution.hpp
 ---
 

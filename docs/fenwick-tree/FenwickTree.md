@@ -1,5 +1,5 @@
 ---
-title: "Fenwick Tree (Binary Indexed Tree)"
+title: "FenwickTree"
 documentation_of: //src/fenwick-tree/FenwickTree.hpp
 ---
 

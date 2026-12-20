@@ -1,5 +1,5 @@
 ---
-title: "Chinese Remainder Theorem (中国剰余定理)"
+title: "ChineseRemainderTheorem"
 documentation_of: //src/math/ChineseRemainderTheorem.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Xorshift64 (シード指定可, 乱数区間は [l,r))"
+title: "RandomGenerator"
 documentation_of: //src/random/RandomGenerator.hpp
 ---
 

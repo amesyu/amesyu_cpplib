@@ -1,5 +1,5 @@
 ---
-title: "3 次元の点・ベクトル・平面"
+title: "Geometry3D"
 documentation_of: //src/geometry/Geometry3D.hpp
 ---
 

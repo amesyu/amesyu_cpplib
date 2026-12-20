@@ -2,7 +2,7 @@
 #include <concepts>
 
 /**
- * @brief モノイドと遅延伝播の作用の型制約
+ * @brief Monoid
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/Monoid.hpp
  * @date 2026-12-18 22:43 (JST)
  * @commit 3fdcf2c

@@ -1,5 +1,5 @@
 ---
-title: "区間 chmin・chmax・加算・代入と区間最小値・最大値"
+title: "RangeMinMax"
 documentation_of: //src/monoid/RangeMinMax.hpp
 ---
 

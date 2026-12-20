@@ -4,7 +4,7 @@
 #include "Point.hpp"
 
 /**
- * @brief 偏角ソート (O(n log n))
+ * @brief ArgSort
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/ArgSort.hpp
  * @date 2026-12-21 01:34 (JST)
  * @commit 10b9962

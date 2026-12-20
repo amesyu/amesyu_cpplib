@@ -5,7 +5,7 @@
 #include "../segment-tree/SegmentTree.hpp"
 
 /**
- * @brief 部分木の頂点積 (Euler Tour 順, 一点更新・部分木積 O(log n))
+ * @brief SubtreeProduct
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/SubtreeProduct.hpp
  * @date 2026-12-18 22:43 (JST)
  * @commit 3fdcf2c

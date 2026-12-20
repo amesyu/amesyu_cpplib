@@ -1,5 +1,5 @@
 ---
-title: "Wavelet Matrix (座標圧縮付き, クエリ O(log σ))"
+title: "WaveletMatrix"
 documentation_of: //src/data-structure/WaveletMatrix.hpp
 ---
 

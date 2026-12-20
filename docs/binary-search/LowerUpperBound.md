@@ -1,5 +1,5 @@
 ---
-title: "ソート済み列に対する lower_bound / upper_bound の添字"
+title: "LowerUpperBound"
 documentation_of: //src/binary-search/LowerUpperBound.hpp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Range Mex Query (オフライン, O((n+q) log n))"
+title: "RangeMexQuery"
 documentation_of: //src/data-structure/RangeMexQuery.hpp
 ---
 
