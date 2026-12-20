@@ -7,8 +7,8 @@
 /**
  * @brief LowestCommonAncestor
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/LowestCommonAncestor.hpp
- * @date 2026-12-18 22:43 (JST)
- * @commit 3fdcf2c
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  * @note 構築 O(N log N), クエリ O(1)
  */
 namespace lca_internal {

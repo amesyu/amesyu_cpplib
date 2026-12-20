@@ -5,8 +5,8 @@
 /**
  * @brief ZAlgorithm
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/ZAlgorithm.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 template <class Sequence> std::vector<int> z_algorithm(const Sequence& s) {
     int n = s.size();

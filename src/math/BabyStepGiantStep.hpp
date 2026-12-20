@@ -5,8 +5,8 @@
 /**
  * @brief BabyStepGiantStep
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/BabyStepGiantStep.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 // 32 bit 正整数 m. gcd(a,m) != 1 の間は共通因子を除く.
 inline int baby_step_giant_step(int a, int b, int m) {

@@ -8,8 +8,8 @@ _Pragma("GCC optimize(\"O3,unroll-loops\")")
 /**
  * @brief Template
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/template/Template.hpp
- * @date 2026-12-19 00:49 (JST)
- * @commit 56c82dc
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 using namespace std;
 using i32 = int; using i64 = long long; using f32 = float; using f64 = double; using f80 = long double;

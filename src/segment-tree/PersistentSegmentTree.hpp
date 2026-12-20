@@ -6,8 +6,8 @@
 /**
  * @brief PersistentSegmentTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/PersistentSegmentTree.hpp
- * @date 2026-12-18 22:43 (JST)
- * @commit 3fdcf2c
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 template <monoid::Monoid M>
 struct persistent_segtree {

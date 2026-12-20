@@ -6,8 +6,8 @@
 /**
  * @brief ArgSort
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/ArgSort.hpp
- * @date 2026-12-21 01:34 (JST)
- * @commit 10b9962
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 namespace geometry {
 // 偏角 (-π, π] の昇順。同じ偏角なら基準点に近い順。零ベクトルの偏角は 0。

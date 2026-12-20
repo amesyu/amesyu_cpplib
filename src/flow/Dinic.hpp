@@ -6,8 +6,8 @@
 /**
  * @brief Dinic
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/flow/Dinic.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  * @note Based on AtCoder Library (CC0 1.0)
  */
 template <class Cap> struct mf_graph : flow_internal::residual_graph<Cap> {

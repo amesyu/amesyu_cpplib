@@ -7,8 +7,8 @@
 /**
  * @brief Intersection
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/Intersection.hpp
- * @date 2026-12-18 22:59 (JST)
- * @commit ec19782
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 namespace geometry {
 // 重なる線分は共通部分の両端を返す. 一致する直線・正半径の円は

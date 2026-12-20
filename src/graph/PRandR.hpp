@@ -5,6 +5,9 @@
 
 /**
  * @brief PRandR
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/graph/PRandR.hpp
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 70c5621
  * @note 到達不能なら inf, 負閉路を経由できるなら -inf
  */
 template <class T>

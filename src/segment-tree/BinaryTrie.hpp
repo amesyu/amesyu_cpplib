@@ -5,8 +5,8 @@
 /**
  * @brief BinaryTrie
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/BinaryTrie.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 // 0 <= x < 2^Bits. 順位・大小のクエリは各値を bias と XOR してから評価する.
 template <class T = unsigned int, int Bits = std::numeric_limits<T>::digits> struct BinaryTrie {

@@ -5,8 +5,8 @@
 /**
  * @brief MonotoneMinima
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/MonotoneMinima.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 // better(i,j,k) は行 i の列 j が列 k より良ければ true.
 template <class Better> std::vector<int> monotone_minima(int h, int w, Better better) {

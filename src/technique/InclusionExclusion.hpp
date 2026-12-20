@@ -5,8 +5,8 @@
 /**
  * @brief InclusionExclusion
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/InclusionExclusion.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 template <class F> auto inclusion_exclusion(int n, F f) {
     assert(0 <= n && n < 64);

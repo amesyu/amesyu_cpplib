@@ -6,8 +6,8 @@
 /**
  * @brief SCC
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/graph/SCC.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  * @note comp[v] は強連結成分の番号で, トポロジカル順に 0, 1, ... と振られる. 戻り値は成分数
  */
 inline int StronglyConnectedComponents(const Graph& G, std::vector<int>& comp, std::vector<int>& order) {

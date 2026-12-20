@@ -5,8 +5,8 @@
 /**
  * @brief FenwickTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/fenwick-tree/FenwickTree.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  * @note FenwickTree : 一点加算・区間和, ExFenwickTree : 区間加算・区間和
  */
 template<class T>

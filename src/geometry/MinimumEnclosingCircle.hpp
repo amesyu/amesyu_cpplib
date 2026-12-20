@@ -6,8 +6,8 @@
 /**
  * @brief MinimumEnclosingCircle
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/MinimumEnclosingCircle.hpp
- * @date 2026-12-21 01:34 (JST)
- * @commit 10b9962
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 namespace geometry {
 inline Circle minimum_enclosing_circle(const std::vector<Point>& points) {

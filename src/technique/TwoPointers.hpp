@@ -5,8 +5,8 @@
 /**
  * @brief TwoPointers
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/TwoPointers.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 // can_add(r) は要素 r を追加できるかを判定. 区間を縮めても条件を満たすこと.
 template <class Add, class Remove, class Check>

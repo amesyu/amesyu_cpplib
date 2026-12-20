@@ -5,8 +5,8 @@
 /**
  * @brief GoldenSectionSearch
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/binary-search/GoldenSectionSearch.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 template <std::floating_point T, class F, class Compare = std::less<>>
 T golden_section_search(T l, T r, F f, Compare better = {}, int iterations = 100) {

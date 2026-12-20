@@ -6,8 +6,8 @@
 /**
  * @brief Convolution998244353
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/convolution/Convolution998244353.hpp
- * @date 2026-12-19 00:49 (JST)
- * @commit 56c82dc
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 namespace convolution998244353_internal {
 using u32 = std::uint32_t;

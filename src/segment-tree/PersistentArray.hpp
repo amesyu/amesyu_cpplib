@@ -5,8 +5,8 @@
 /**
  * @brief PersistentArray
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/PersistentArray.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 template <class T> struct PersistentArray {
     explicit PersistentArray(int n = 0, T x = T{}) : PersistentArray(std::vector<T>(n, x)) {}

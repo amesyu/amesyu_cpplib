@@ -4,8 +4,8 @@
 /**
  * @brief Monoid
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/monoid/Monoid.hpp
- * @date 2026-12-18 22:43 (JST)
- * @commit 3fdcf2c
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 namespace monoid {
 // 結合則と単位元の性質は利用側で保証する。

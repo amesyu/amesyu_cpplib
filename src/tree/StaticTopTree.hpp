@@ -6,8 +6,8 @@
 /**
  * @brief StaticTopTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/StaticTopTree.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 // DP::Path, DP::Point と以下の演算を用意する.
 // vertex(v), add_vertex(v, Point) は頂点に対応する Path を作る.

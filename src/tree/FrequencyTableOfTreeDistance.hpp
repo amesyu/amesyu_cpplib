@@ -8,8 +8,8 @@
 /**
  * @brief FrequencyTableOfTreeDistance
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/FrequencyTableOfTreeDistance.hpp
- * @date 2026-12-18 23:15 (JST)
- * @commit f713eb2
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  * @note https://codeforces.com/blog/entry/157677
  */
 namespace tree_distance_internal {

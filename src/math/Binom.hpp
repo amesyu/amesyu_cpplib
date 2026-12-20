@@ -5,8 +5,8 @@
 /**
  * @brief Binom
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/Binom.hpp
- * @date 2026-12-18 23:45 (JST)
- * @commit 278a296
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  * @note Binom(n, mod) で [0, n] の階乗を前計算 O(n). mod は素数かつ 0 <= n < mod <= 2^31 - 1
  */
 struct Binom {

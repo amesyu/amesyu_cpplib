@@ -6,8 +6,8 @@
 /**
  * @brief WildcardPatternMatching
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/WildcardPatternMatching.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  */
 // 各開始位置で Σ x y (x-y)^2 が 0 かを判定. ワイルドカードは 0 とする.
 inline std::vector<bool> wildcard_pattern_matching(std::string_view text, std::string_view pattern,

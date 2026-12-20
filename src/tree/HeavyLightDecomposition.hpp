@@ -6,8 +6,8 @@
 /**
  * @brief HeavyLightDecomposition
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/HeavyLightDecomposition.hpp
- * @date 2026-12-18 22:56 (JST)
- * @commit 7dfb513
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  * @note 参考: https://nyaannyaan.github.io/library/tree/heavy-light-decomposition.hpp
  * @note G は Graph / std::vector<std::vector<int>> など g[v] で隣接リストが取れる型
  */

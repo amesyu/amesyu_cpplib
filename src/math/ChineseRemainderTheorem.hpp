@@ -6,8 +6,8 @@
 /**
  * @brief ChineseRemainderTheorem
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/ChineseRemainderTheorem.hpp
- * @date 2026-12-17 16:43 (JST)
- * @commit 9af20d1
+ * @date 2026-12-21 01:57 (JST)
+ * @commit 2171c7a
  * @note drken1215/algorithm (CC0-1.0) を改変
  * https://github.com/drken1215/algorithm/blob/master/tests/OtherAlgorithmExamples/NumberTheory/chinese_reminder_theorem.cpp
  * @note 戻り値を (r, m) とすると解は x ≡ r (mod m). 解なしの場合は (0, -1)
