@@ -15,8 +15,7 @@ std::vector<T> min_plus_convolution(const std::vector<T>& a, const std::vector<T
 
 **制約**
 
-- $0 \le N,M \le 2^{31}-1$
-- 両方とも空でないとき $N+M-1 \le 2^{31}-1$
+- $0 \le N,M$
 - `min_plus_convolution` では $b$ の隣接差が広義単調増加
 - 各和 $a_i+b_j$ が `T` に収まる
 

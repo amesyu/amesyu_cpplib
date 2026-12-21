@@ -17,10 +17,9 @@ std::vector<Mint> convolution(std::vector<Mint> a, std::vector<Mint> b)
 
 **制約**
 
-- $0 \le N,M \le 2^{31}-1$
-- $N+M-1 \le 2^{31}-1$（両方とも空でない場合）
+- $0 \le N,M$
 - `Mint` は法 $P$ の剰余型
-- $1 \le P \le 2^{31}-1$
+- $1 \le P$
 - $P$ は素数（$33 \le \min(N,M)$ の場合）
 - $2^s \mid (P-1)$ かつ $N+M-1 \le 2^s$ を満たす非負整数 $s$ が存在する（$33 \le \min(N,M)$ の場合）
 

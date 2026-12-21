@@ -15,7 +15,7 @@ Path SternBrocotTree::encode(long long a, long long b)
 
 **制約**
 
-- 分子 $a$ と分母 $b$ はともに $1$ 以上 $2^{63}-1$ 以下
+- $1 \le a,b$
 
 **計算量**
 
@@ -51,9 +51,8 @@ std::optional<Fraction> SternBrocotTree::ancestor(Fraction x, long long depth)
 
 **制約**
 
-- `lca` の引数 $x,y$ の分子・分母はすべて $1$ 以上 $2^{63}-1$ 以下
-- `ancestor` の引数 $x$ の分子・分母はともに $1$ 以上 $2^{63}-1$ 以下
-- `ancestor` では $0 \le \mathrm{depth} \le 2^{63}-1$
+- $x,y$ の分子・分母はすべて正
+- `ancestor` では $0 \le \mathrm{depth}$
 - 復元中の分子・分母とその計算に使う積や和が `long long` に収まる
 
 **計算量**

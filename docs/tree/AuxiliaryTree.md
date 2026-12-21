@@ -15,7 +15,7 @@ AuxiliaryTree t(const Tree& g, int root = 0)
 
 **制約**
 
-- $1 \le N \le 2^{29}-1$
+- $1 \le N$
 - $0 \le \mathrm{root} < N$
 - 入力は頂点番号が $0$ から $N-1$ までの木
 
@@ -33,7 +33,7 @@ Result t.build(std::vector<int> vertices)
 
 **制約**
 
-- 指定する頂点数は $0 \le K \le 2^{31}-1$
+- 指定する頂点数は $0 \le K$
 - 各頂点番号は $0 \le v < N$
 
 **計算量**

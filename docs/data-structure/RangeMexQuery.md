@@ -32,7 +32,6 @@ int rmq.add(int l, int r)
 **制約**
 
 - $0 \le l \le r \le N$
-- 登録後のクエリ数は $1 \le Q \le 2^{31}-1$
 
 **計算量**
 

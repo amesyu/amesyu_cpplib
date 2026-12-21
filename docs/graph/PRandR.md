@@ -22,7 +22,7 @@ std::vector<std::vector<T>> pruned_report_and_run(const WeightedGraph<T>& g, T i
 
 **制約**
 
-- 頂点数は $0 \le N \le 2^{30}-1$
+- 頂点数は $0 \le N$
 - 辺の両端は $0 \le u,v < N$
 - `T` は符号付き整数型または浮動小数点型
 - 辺の重みは有限

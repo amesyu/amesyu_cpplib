@@ -15,10 +15,9 @@ StaticTopTree<DP> t(const G& g, DP dp, int root = 0)
 
 **制約**
 
-- $1 \le N \le 2^{31}-1$
+- $1 \le N$
 - $0 \le \mathrm{root} < N$
 - 入力は頂点番号が $0$ から $N-1$ までの木
-- クラスタの総数は $2^{31}-1$ 以下
 - `rake` は結合則と交換則を満たす
 - `compress` は結合則を満たす
 

@@ -16,7 +16,7 @@ persistent_segtree<M> seg(const std::vector<S>& a)
 
 **制約**
 
-- 長さ指定では $0 \le N \le 2^{31}-1$
+- 長さ指定では $0 \le N$
 - 配列指定では $0 \le N \le 10^8$
 - `op` は結合則を満たす
 - `e()` はその単位元

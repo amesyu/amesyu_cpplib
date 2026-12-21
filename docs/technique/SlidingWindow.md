@@ -14,7 +14,7 @@ std::vector<T> sliding_window(const std::vector<T>& a, int K, Compare better = {
 **制約**
 
 - 列の長さは $0 \le N \le 10^8$
-- 窓幅は $1 \le K \le 2^{31}-1$
+- 窓幅は $1 \le K$
 - `better` は狭義弱順序を定める
 
 **計算量**

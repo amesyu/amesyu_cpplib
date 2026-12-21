@@ -17,7 +17,7 @@ GraphGenerator gen(std::uint64_t seed = 88172645463325252ULL)
 
 **制約**
 
-- $1 \le \mathrm{seed} \le 2^{64}-1$
+- $1 \le \mathrm{seed}$
 
 ## random, dag
 
@@ -30,9 +30,9 @@ Edges gen.dag(int N, int M)
 
 **制約**
 
-- `random` では $0 \le N \le 2^{31}-1$
+- `random` では $0 \le N$
 - `dag` では $0 \le N \le 10^8$
-- $0 \le M \le \min\left(2^{31}-1,\frac{N(N-1)}{2}\right)$
+- $0 \le M \le \frac{N(N-1)}{2}$
 
 **計算量**
 
@@ -49,8 +49,7 @@ Edges gen.bipartite(int L, int R, int M)
 
 **制約**
 
-- $0 \le L \le 2^{31}-1$
-- $0 \le R \le 2^{31}-1$
+- $0 \le L,R$
 - $L+R \le 2^{31}$
 - $0 \le M \le \min(10^8,LR)$
 
@@ -86,7 +85,7 @@ Edges gen.tree(int N)
 
 **制約**
 
-- $1 \le N \le 2^{31}-1$
+- $1 \le N$
 
 **計算量**
 

@@ -15,7 +15,7 @@ WaveletMatrix<T> wm(const std::vector<T>& a)
 
 **制約**
 
-- $0 \le N \le 2^{31}-1$
+- $0 \le N$
 - 要素の大小と等値を比較できる
 
 **計算量**

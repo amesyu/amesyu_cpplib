@@ -15,7 +15,7 @@ RandomGenerator gen(std::uint64_t seed = 88172645463325252ULL)
 
 **制約**
 
-- $1 \le \mathrm{seed} \le 2^{64}-1$
+- $1 \le \mathrm{seed}$
 
 ## operator(), uniform
 

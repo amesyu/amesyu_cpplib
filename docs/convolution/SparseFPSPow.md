@@ -15,7 +15,7 @@ std::vector<Mint> sparse_fps_pow(const std::vector<Mint>& f, long long k, int N)
 
 - 入力長 $M$ は $0 \le M \le 10^8$
 - 出力長 $N$ は $0 \le N \le \min(P,10^8)$
-- 指数 $k$ は $0 \le k \le 2^{63}-1$
+- 指数 $k$ は $0 \le k$
 - 法 $P$ は素数
 
 **計算量**

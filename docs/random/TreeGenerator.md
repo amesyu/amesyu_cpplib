@@ -17,7 +17,7 @@ TreeGenerator gen(std::uint64_t seed = 88172645463325252ULL)
 
 **制約**
 
-- $1 \le \mathrm{seed} \le 2^{64}-1$
+- $1 \le \mathrm{seed}$
 
 ## random
 
@@ -29,7 +29,7 @@ Edges gen.random(int N)
 
 **制約**
 
-- $1 \le N \le 2^{31}-1$
+- $1 \le N$
 
 **計算量**
 

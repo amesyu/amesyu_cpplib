@@ -14,7 +14,7 @@ std::vector<int> monotone_minima(int H, int W, Better better)
 **制約**
 
 - $0 \le H \le 10^8$
-- $1 \le W \le 2^{31}-1$（$1 \le H$）
+- $1 \le W$（$1 \le H$）
 - 各行の最小値を取る最も左の列番号は行番号に対して広義単調増加
 - `better(i, j, k) = true` と $A_{i,j} < A_{i,k}$ が同値（$0 \le i < H$ かつ $0 \le j,k < W$）
 

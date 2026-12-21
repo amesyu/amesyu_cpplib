@@ -32,7 +32,7 @@ T cht.query_monotone(T x)
 
 **制約**
 
-- 保持する直線の本数は $1 \le N \le 2^{30}+1$
+- 保持する直線の本数は $1 \le N$
 - 最小値が `T` に収まる
 - `query_monotone` に渡す $x$ は広義単調増加
 - 以降の `query` でも直前の `query_monotone` より小さい $x$ は使わない

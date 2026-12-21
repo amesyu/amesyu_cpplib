@@ -17,7 +17,7 @@ SqrtTree<M> t(const std::vector<S>& a)
 
 **制約**
 
-- 配列の長さは $0 \le N \le 2^{31}-1$
+- 配列の長さは $0 \le N \le 10^8$
 - `op` は結合則を満たす
 - `e()` はその単位元
 

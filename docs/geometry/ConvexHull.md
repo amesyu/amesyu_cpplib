@@ -14,7 +14,7 @@ Polygon graham_scan(Polygon p)
 
 **制約**
 
-- 点数は $0 \le N \le 2^{31}-1$
+- 点数は $0 \le N$
 - 空の点列や重複点を許す
 
 **計算量**

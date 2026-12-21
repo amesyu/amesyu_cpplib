@@ -16,7 +16,7 @@ Doubling<M> d(const std::vector<int>& next, const std::vector<S>& value, U max_s
 **制約**
 
 - $0 \le N \le 10^8$
-- $0 \le K \le 2^{64}-1$
+- $0 \le K$
 - `next` と `value` の長さはともに $N$
 - $0 \le i < N$ に対して $0 \le \mathrm{next}[i] < N$
 - `op` は結合則を満たす

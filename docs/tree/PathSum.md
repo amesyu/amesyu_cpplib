@@ -15,7 +15,7 @@ PathSum<T> ps(const Tree& g, const std::vector<T>& a, int root = 0)
 
 **制約**
 
-- $1 \le N \le 2^{29}-1$
+- $1 \le N$
 - $0 \le \mathrm{root} < N$
 - 入力は頂点番号が $0$ から $N-1$ までの木
 - 初期値 `a` は頂点番号順で長さ $N$

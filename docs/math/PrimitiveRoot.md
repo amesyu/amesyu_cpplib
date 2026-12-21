@@ -13,7 +13,6 @@ long long primitive_root(long long P)
 
 **制約**
 
-- $2 \le P \le 2^{63}-1$
 - $P$ は素数
 
 **計算量**

@@ -15,7 +15,7 @@ CountPointsInTriangles counter(const std::vector<Point>& a, std::vector<Point> b
 
 **制約**
 
-- `a` と `b` の長さはそれぞれ $0 \le N,M \le 2^{31}-1$
+- `a` と `b` の長さはそれぞれ $0 \le N,M$
 - 座標と外積を正確に表現できる
 
 **計算量**

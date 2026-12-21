@@ -14,7 +14,7 @@ std::vector<bool> wildcard_pattern_matching(std::string_view text, std::string_v
 **制約**
 
 - テキスト長は $0 \le N \le 10^8$
-- パターン長は $0 \le M \le 2^{31}-1$
+- パターン長は $0 \le M$
 - $33 \le M \le N$ のとき $N+M-1 \le 2^{25}$
 - ワイルドカード自身を通常の文字として照合することはできない
 

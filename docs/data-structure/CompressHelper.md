@@ -15,7 +15,7 @@ CompressHelper<T> c(std::vector<T> v)
 
 **制約**
 
-- 入力長は $0 \le N \le 2^{31}-1$
+- 入力長は $0 \le N$
 - 要素の大小と等値を比較できる
 
 **計算量**

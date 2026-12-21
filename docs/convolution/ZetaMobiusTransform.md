@@ -16,7 +16,7 @@ void superset_zeta_transform(std::vector<T>& a)
 
 **制約**
 
-- $N=0$ または $N=2^k$（整数 $0 \le k \le 30$）
+- $N=0$ または $N=2^k$（整数 $0 \le k$）
 
 **計算量**
 
@@ -33,7 +33,7 @@ void superset_mobius_transform(std::vector<T>& a)
 
 **制約**
 
-- $N=0$ または $N=2^k$（整数 $0 \le k \le 30$）
+- $N=0$ または $N=2^k$（整数 $0 \le k$）
 - `T` で減算ができる
 
 **計算量**

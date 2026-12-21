@@ -16,7 +16,7 @@ int upper_bound_index(const Range& a, const T& x, Compare comp = {})
 
 - `a` はランダムアクセス可能
 - `comp` に従ってソート済み
-- 列の長さは $0 \le N \le 2^{31}-1$
+- 列の長さは $0 \le N$
 
 **計算量**
 

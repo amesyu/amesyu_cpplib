@@ -18,7 +18,7 @@ DisjointSparseTable<M> t(int N)
 
 **制約**
 
-- $0 \le N \le 2^{30}-2$
+- $0 \le N$
 - `op` は結合則を満たす
 - `e()` はその単位元
 
