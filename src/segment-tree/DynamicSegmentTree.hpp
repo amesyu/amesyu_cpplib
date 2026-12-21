@@ -6,8 +6,8 @@
 /**
  * @brief DynamicSegmentTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/DynamicSegmentTree.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-21 19:02 (JST)
+ * @commit 21abdb4
  */
 // N は set された異なる座標数. 未設定の座標の値は e().
 template <monoid::Monoid M, std::integral Key = long long>

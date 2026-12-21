@@ -6,8 +6,8 @@
 /**
  * @brief StaticRectangleAddRectangleSum
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/StaticRectangleAddRectangleSum.hpp
- * @date 2026-12-21 18:07 (JST)
- * @commit 5a5c418
+ * @date 2026-12-21 19:02 (JST)
+ * @commit 21abdb4
  */
 template <class C, class T> struct StaticRectangleAddRectangleSum {
     void add(C l, C r, C d, C u, T w) {

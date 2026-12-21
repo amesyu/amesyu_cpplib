@@ -32,13 +32,13 @@
 | MonotonicStack | [src/data-structure/MonotonicStack.hpp](src/data-structure/MonotonicStack.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | PrefixSumMultiset | [src/data-structure/PrefixSumMultiset.hpp](src/data-structure/PrefixSumMultiset.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | RangeMexQuery | [src/data-structure/RangeMexQuery.hpp](src/data-structure/RangeMexQuery.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| RectangleSum | [src/data-structure/RectangleSum.hpp](src/data-structure/RectangleSum.hpp) | 2026-12-21 18:07 | [`5a5c418`](https://github.com/amesyu/amesyu_cpplib/commit/5a5c4181374a33d6ccb4f2472eef540e053687e4) |
+| RectangleSum | [src/data-structure/RectangleSum.hpp](src/data-structure/RectangleSum.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
 | RollbackMo | [src/data-structure/RollbackMo.hpp](src/data-structure/RollbackMo.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| StaticRectangleAddRectangleSum | [src/data-structure/StaticRectangleAddRectangleSum.hpp](src/data-structure/StaticRectangleAddRectangleSum.hpp) | 2026-12-21 18:07 | [`5a5c418`](https://github.com/amesyu/amesyu_cpplib/commit/5a5c4181374a33d6ccb4f2472eef540e053687e4) |
+| StaticRectangleAddRectangleSum | [src/data-structure/StaticRectangleAddRectangleSum.hpp](src/data-structure/StaticRectangleAddRectangleSum.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
 | UnionFind | [src/data-structure/UnionFind.hpp](src/data-structure/UnionFind.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | WaveletMatrix | [src/data-structure/WaveletMatrix.hpp](src/data-structure/WaveletMatrix.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | WeightedUnionFind | [src/data-structure/WeightedUnionFind.hpp](src/data-structure/WeightedUnionFind.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| DynamicFenwickTree | [src/fenwick-tree/DynamicFenwickTree.hpp](src/fenwick-tree/DynamicFenwickTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| DynamicFenwickTree | [src/fenwick-tree/DynamicFenwickTree.hpp](src/fenwick-tree/DynamicFenwickTree.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
 | FenwickTree | [src/fenwick-tree/FenwickTree.hpp](src/fenwick-tree/FenwickTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Dinic | [src/flow/Dinic.hpp](src/flow/Dinic.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | FordFulkerson | [src/flow/FordFulkerson.hpp](src/flow/FordFulkerson.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -90,7 +90,7 @@
 | TreeGenerator | [src/random/TreeGenerator.hpp](src/random/TreeGenerator.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | BinaryTrie | [src/segment-tree/BinaryTrie.hpp](src/segment-tree/BinaryTrie.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | DisjointSparseTable | [src/segment-tree/DisjointSparseTable.hpp](src/segment-tree/DisjointSparseTable.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| DynamicSegmentTree | [src/segment-tree/DynamicSegmentTree.hpp](src/segment-tree/DynamicSegmentTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| DynamicSegmentTree | [src/segment-tree/DynamicSegmentTree.hpp](src/segment-tree/DynamicSegmentTree.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
 | LazySegmentTree | [src/segment-tree/LazySegmentTree.hpp](src/segment-tree/LazySegmentTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | PersistentArray | [src/segment-tree/PersistentArray.hpp](src/segment-tree/PersistentArray.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | PersistentLazySegmentTree | [src/segment-tree/PersistentLazySegmentTree.hpp](src/segment-tree/PersistentLazySegmentTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -99,13 +99,13 @@
 | SqrtTree | [src/segment-tree/SqrtTree.hpp](src/segment-tree/SqrtTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | AhoCorasick | [src/string/AhoCorasick.hpp](src/string/AhoCorasick.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Eertree | [src/string/Eertree.hpp](src/string/Eertree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| Manacher | [src/string/Manacher.hpp](src/string/Manacher.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| Manacher | [src/string/Manacher.hpp](src/string/Manacher.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
 | RollingHash | [src/string/RollingHash.hpp](src/string/RollingHash.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | RunLengthEncoding | [src/string/RunLengthEncoding.hpp](src/string/RunLengthEncoding.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | SuffixArray | [src/string/SuffixArray.hpp](src/string/SuffixArray.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Trie | [src/string/Trie.hpp](src/string/Trie.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | WildcardPatternMatching | [src/string/WildcardPatternMatching.hpp](src/string/WildcardPatternMatching.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| ZAlgorithm | [src/string/ZAlgorithm.hpp](src/string/ZAlgorithm.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| ZAlgorithm | [src/string/ZAlgorithm.hpp](src/string/ZAlgorithm.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
 | Doubling | [src/technique/Doubling.hpp](src/technique/Doubling.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | InclusionExclusion | [src/technique/InclusionExclusion.hpp](src/technique/InclusionExclusion.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | SlidingWindow | [src/technique/SlidingWindow.hpp](src/technique/SlidingWindow.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -526,10 +526,11 @@
 
 `src/data-structure/RectangleSum.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) | Use C, Key and S for coordinate, sparse key and sequence template parameters |
 | 2026-12-21 18:07 | [`5a5c418`](https://github.com/amesyu/amesyu_cpplib/commit/5a5c4181374a33d6ccb4f2472eef540e053687e4) | Add RectangleSum and StaticRectangleAddRectangleSum with docs and verification |
 
 </details>
@@ -551,10 +552,11 @@
 
 `src/data-structure/StaticRectangleAddRectangleSum.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) | Use C, Key and S for coordinate, sparse key and sequence template parameters |
 | 2026-12-21 18:07 | [`5a5c418`](https://github.com/amesyu/amesyu_cpplib/commit/5a5c4181374a33d6ccb4f2472eef540e053687e4) | Add RectangleSum and StaticRectangleAddRectangleSum with docs and verification |
 
 </details>
@@ -606,10 +608,11 @@
 
 `src/fenwick-tree/DynamicFenwickTree.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) | Use C, Key and S for coordinate, sparse key and sequence template parameters |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
 
@@ -1360,10 +1363,11 @@
 
 `src/segment-tree/DynamicSegmentTree.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) | Use C, Key and S for coordinate, sparse key and sequence template parameters |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
 | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
@@ -1496,10 +1500,11 @@
 
 `src/string/Manacher.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) | Use C, Key and S for coordinate, sparse key and sequence template parameters |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -1584,10 +1589,11 @@
 
 `src/string/ZAlgorithm.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) | Use C, Key and S for coordinate, sparse key and sequence template parameters |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |

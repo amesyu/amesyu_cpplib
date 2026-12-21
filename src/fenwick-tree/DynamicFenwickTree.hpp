@@ -5,8 +5,8 @@
 /**
  * @brief DynamicFenwickTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/fenwick-tree/DynamicFenwickTree.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-21 19:02 (JST)
+ * @commit 21abdb4
  */
 // 幅固定の多分岐木。各ブロックの子の和を小さな Fenwick 木に格納する。
 template <class T = long long, std::integral Key = long long>
