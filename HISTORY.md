@@ -5,7 +5,7 @@
 
 | 機能 | ファイル | 最終更新 | commit |
 | --- | --- | --- | --- |
-| BinarySearch | [src/binary-search/BinarySearch.hpp](src/binary-search/BinarySearch.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| BinarySearch | [src/binary-search/BinarySearch.hpp](src/binary-search/BinarySearch.hpp) | 2026-12-21 15:21 | [`744150c`](https://github.com/amesyu/amesyu_cpplib/commit/744150cb38e86bc033c554a226ef0c2e39dd991b) |
 | GoldenSectionSearch | [src/binary-search/GoldenSectionSearch.hpp](src/binary-search/GoldenSectionSearch.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | LowerUpperBound | [src/binary-search/LowerUpperBound.hpp](src/binary-search/LowerUpperBound.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | TernarySearch | [src/binary-search/TernarySearch.hpp](src/binary-search/TernarySearch.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -124,10 +124,11 @@
 
 `src/binary-search/BinarySearch.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-21 15:21 | [`744150c`](https://github.com/amesyu/amesyu_cpplib/commit/744150cb38e86bc033c554a226ef0c2e39dd991b) | Document library APIs, constraints and complexity, and rename BinarySearch predicates to f |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |

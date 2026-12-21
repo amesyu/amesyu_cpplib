@@ -5,8 +5,8 @@
 /**
  * @brief BinarySearch
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/binary-search/BinarySearch.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-21 15:21 (JST)
+ * @commit 744150c
  */
 template <std::integral T, class F> T binary_search(T ok, T ng, const F& f) {
     while (true) {
