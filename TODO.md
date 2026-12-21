@@ -79,6 +79,8 @@
 
 ## Other Data Structures / Algorithms (`src/data-structure/`)
 - [x]: AreaOfUnionOfRectangles — `AreaOfUnionOfRectangles.hpp`
+- [v]: RectangleSum — `RectangleSum.hpp`
+- [v]: StaticRectangleAddRectangleSum — `StaticRectangleAddRectangleSum.hpp`
 - [x]: ConvexHullTrick — `ConvexHullTrick.hpp`
 - [x]: IntervalSet — `IntervalSet.hpp`
 - [v]: PrefixSumMultiset — `PrefixSumMultiset.hpp` (ランダムテストのみ. モノイド一般化は TODO)
