@@ -58,7 +58,7 @@ Cap g.flow(int s, int t, Cap limit)
 
 **計算量**
 
-- 追加流量 $F$ に対し $O((F+1)(V+E))$ 時間
+- 追加流量 $F$ に対し $O(F(V+E))$ 時間
 
 ## get_edge, edges
 

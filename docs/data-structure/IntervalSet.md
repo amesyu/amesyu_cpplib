@@ -36,7 +36,7 @@ Count s.erase(T l, T r)
 
 **計算量**
 
-- 更新で $K$ 区間を取り除く場合は $O((K+1)\log M)$ 時間
+- 更新で $K$ 区間を取り除く場合は $O(K\log M)$ 時間
 - 空集合から $Q$ 回の操作は合計 $O(Q\log Q)$ 時間
 
 ## contains, get, index

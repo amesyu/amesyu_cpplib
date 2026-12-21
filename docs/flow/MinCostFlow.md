@@ -62,7 +62,7 @@ std::vector<std::pair<Cap, Cost>> g.slope(int s, int t, Cap limit)
 
 **計算量**
 
-- 流量を増やした回数を $K$ として $O((K+1)(V+E\log E))$ 時間（整数容量の場合、$K$ は流量以下）
+- 流量を増やした回数を $K$ として $O(K(V+E\log E))$ 時間（整数容量の場合、$K$ は流量以下）
 
 ## get_edge, edges
 
