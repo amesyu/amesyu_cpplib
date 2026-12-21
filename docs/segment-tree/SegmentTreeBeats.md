@@ -65,7 +65,7 @@ struct ChminSum {
 };
 
 int main() {
-    std::vector<ChminSum::S> a{{8}, {1}, {6}, {2}};
+    std::vector<ChminSum::S> a{ {8}, {1}, {6}, {2}};
     segtree_beats<ChminSum> seg(a);
     seg.apply(0, 4, 7);  // 最大値だけを更新
     seg.apply(0, 4, 5);  // 根で失敗し、子から再計算
