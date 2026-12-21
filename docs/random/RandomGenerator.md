@@ -3,7 +3,53 @@ title: "RandomGenerator"
 documentation_of: //src/random/RandomGenerator.hpp
 ---
 
-0 以外のシードから再現可能な乱数列を生成します。`uniform(l, r)` は半開区間内の整数 (`char` や `bool` を含む任意の整数型)、`permutation(n)` は 0 から n − 1 のランダムな順列を返します。
+同じシードから再現可能な乱数列を生成します。
+
+## コンストラクタ
+
+```cpp
+RandomGenerator gen(std::uint64_t seed = 88172645463325252ULL)
+```
+
+指定したシードで初期化します。
+
+**制約**
+
+- $1 \le \mathrm{seed} \le 2^{64}-1$
+
+## operator(), uniform
+
+```cpp
+std::uint64_t gen()
+T gen.uniform(T l, T r)
+```
+
+`gen()` は 0 以外の 64 ビット符号なし整数、`uniform` は半開区間 $[l,r)$ 内の整数を返します。
+
+**制約**
+
+- `uniform` では $l < r$
+- `T` は `char` や `bool` を含む整数型
+
+**計算量**
+
+- `gen()` は $\Theta(1)$ 時間、`uniform` は expected $\Theta(1)$ 時間
+
+## permutation
+
+```cpp
+std::vector<int> gen.permutation(int N)
+```
+
+0 から $N-1$ までのランダムな順列を返します。
+
+**制約**
+
+- $0 \le N \le 10^8$
+
+**計算量**
+
+- expected $\Theta(N)$ 時間、出力を含めて $\Theta(N)$ 空間
 
 ## 使用例
 

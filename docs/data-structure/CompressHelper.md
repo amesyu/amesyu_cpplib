@@ -3,7 +3,42 @@ title: "CompressHelper"
 documentation_of: //src/data-structure/CompressHelper.hpp
 ---
 
-構築時に値を昇順に並べて重複を除きます。`get(x)` は x 以上の最初の値の添字を O(log n) で返します。該当する値がないときは `size()` です。`teg(k)` で元の値を復元できます。
+座標圧縮を行います。入力長を $N$、異なる値の数を $M$、比較と等値判定の時間の上限を $C$ とします。
+
+## コンストラクタ
+
+```cpp
+CompressHelper<T> c(std::vector<T> v)
+```
+
+`v` を昇順に並べて重複を除きます。
+
+**制約**
+
+- 入力長は $0 \le N \le 2^{31}-1$
+- 要素の大小と等値を比較できる
+
+**計算量**
+
+- $O(CN\log N)$ 時間。比較と等値判定が定数時間の場合は $\Theta(N\log N)$ 時間
+
+## get, teg
+
+```cpp
+int c.get(const T& x)
+T c.teg(int k)
+```
+
+`get` は $x$ 以上の最初の値の添字を、存在しなければ $M$ を返します。`teg` は添字 $k$ に対応する元の値を返します。
+
+**制約**
+
+- `teg` では $0 \le k < M$
+
+**計算量**
+
+- `get` は $O(C\log M)$ 時間。比較が定数時間の場合は $\Theta(\log M)$ 時間
+- `teg` は $\Theta(1)$ 時間
 
 ## 使用例
 

@@ -12,6 +12,11 @@ documentation_of: //src/interactive/InteractiveJudge.hpp
 
 `secret` はジャッジだけが読む `std::istream&` です。既定は `std::cin` です。`run_interactive(judge, solve, secret)` の第 3 引数には `std::ifstream` や `std::istringstream` も渡せます。
 
+**制約**
+
+- 質問と応答を渡す前に `std::endl` または `std::flush` で出力を確定する
+- `judge` と `solve` は受け取った入出力ストリームを使う
+
 ## 使用例
 
 ジャッジは配列の長さ n を送り、`query i` に対して i 番目の値を返します。質問は n 回までで、解答側は `answer s` で配列の合計を答えます。

@@ -3,7 +3,42 @@ title: "LowestCommonAncestor"
 documentation_of: //src/tree/LowestCommonAncestor.hpp
 ---
 
-根付き木で `get(u, v)` は最小共通祖先、`dist(u, v)` はパスの辺数を返します。根は第 2 引数で指定でき、既定は 0 です。構築は O(n log n)、取得は O(1) です。
+根付き木の最小共通祖先を求めます。
+
+## コンストラクタ
+
+```cpp
+LowestCommonAncestor lca(const Tree& tree, int root = 0)
+```
+
+`root` を根とする木で最小共通祖先を前計算します。
+
+**制約**
+
+- $1 \le N \le 2^{29}-1$
+- $0 \le \mathrm{root} < N$
+- 入力は頂点番号が $0$ から $N-1$ までの木
+
+**計算量**
+
+- 時間・空間ともに $\Theta(N\log N)$
+
+## get, dist
+
+```cpp
+int lca.get(int u, int v)
+int lca.dist(int u, int v)
+```
+
+最小共通祖先とパスの辺数をそれぞれ返します。
+
+**制約**
+
+- $0 \le u,v < N$
+
+**計算量**
+
+- $\Theta(1)$ 時間
 
 ## 使用例
 

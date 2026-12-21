@@ -3,7 +3,22 @@ title: "BabyStepGiantStep"
 documentation_of: //src/math/BabyStepGiantStep.hpp
 ---
 
-`baby_step_giant_step(a, b, m)` は a^x ≡ b (mod m) の最小の非負整数解を返します。解がなければ -1 です。m は正の int で、a と互いに素でない場合も扱えます。時間は期待 O(√m)、空間 O(√m) です。
+## baby_step_giant_step
+
+```cpp
+int baby_step_giant_step(int a, int b, int M)
+```
+
+$a^x \equiv b \pmod M$ の最小の非負整数解を返します。解がなければ -1 を返します。$a$ と $M$ が互いに素でない場合も扱えます。
+
+**制約**
+
+- $1 \le M \le 2^{31}-1$
+
+**計算量**
+
+- expected $O(\sqrt M)$ 時間
+- $O(\sqrt M)$ 空間
 
 ## 使用例
 

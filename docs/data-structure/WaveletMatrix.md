@@ -3,7 +3,76 @@ title: "WaveletMatrix"
 documentation_of: //src/data-structure/WaveletMatrix.hpp
 ---
 
-静的配列の `[l, r)` で、`kth_smallest(l, r, k)` は小さい方から 0 始まりで k 番目の値を返します。`range_freq(l, r, a, b)` は値が `[a, b)` に入る要素数です。異なる値の数を σ として各クエリは O(log(σ + 1)) です。
+静的な配列の区間内で順位や頻度を求めます。入力長を $N$、異なる値の数を $\sigma$ とします。
+
+## コンストラクタ
+
+```cpp
+WaveletMatrix<T> wm(const std::vector<T>& a)
+```
+
+配列 `a` で初期化します。
+
+**制約**
+
+- $0 \le N \le 2^{31}-1$
+- 要素の大小と等値を比較できる
+
+**計算量**
+
+- $\Theta(N\log N)$ 時間
+
+## get
+
+```cpp
+T wm.get(int p)
+```
+
+位置 $p$ の値を返します。
+
+**制約**
+
+- $0 \le p < N$
+
+**計算量**
+
+- $\Theta(\log \sigma)$ 時間。$\sigma \le 1$ の場合は $\Theta(1)$ 時間
+
+## kth_smallest, kth_largest
+
+```cpp
+T wm.kth_smallest(int l, int r, int k)
+T wm.kth_largest(int l, int r, int k)
+```
+
+区間 $[l,r)$ の要素のうち、小さい方または大きい方から 0 始まりで $k$ 番目の値を返します。
+
+**制約**
+
+- $0 \le l \le r \le N$
+- 順位指定では $0 \le k < r-l$
+
+**計算量**
+
+- $\Theta(\log \sigma)$ 時間。$\sigma \le 1$ の場合は $\Theta(1)$ 時間
+
+## range_freq
+
+```cpp
+int wm.range_freq(int l, int r, const T& b)
+int wm.range_freq(int l, int r, const T& a, const T& b)
+```
+
+区間 $[l,r)$ の要素のうち、3 引数では値が $b$ 未満のものの個数を、4 引数では値が $[a,b)$ に入るものの個数を返します。
+
+**制約**
+
+- $0 \le l \le r \le N$
+- `range_freq(l, r, a, b)` では $a \le b$
+
+**計算量**
+
+- $\Theta(\log \sigma)$ 時間。$\sigma \le 1$ の場合は $\Theta(1)$ 時間
 
 ## 使用例
 

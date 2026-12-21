@@ -3,7 +3,30 @@ title: "TwoPointers"
 documentation_of: //src/technique/TwoPointers.hpp
 ---
 
-各左端 l に対して、条件を満たす最長区間 `[l, r)` の r を返します。区間を縮めても条件が成立することが必要です。`can_add(i)` は要素 i を追加できるかを状態を変えずに判定します。追加・削除の合計回数は O(n) です。
+## two_pointers
+
+```cpp
+std::vector<int> two_pointers(int N, Add add, Remove remove, Check can_add)
+```
+
+各左端 $l$ に対し、条件を満たす最長の半開区間 $[l,r)$ の右端 $r$ を返します。
+
+**制約**
+
+- $0 \le N \le 10^8$
+- 空区間は条件を満たす
+- 条件を満たす区間を縮めても条件が成立する
+- 初期状態は空区間
+- 右端に要素 $i$ を追加しても条件を満たすときに限り `can_add(i) = true`
+- `can_add` は状態を変更しない
+- `add(i)` は右端への追加を行う
+- `remove(i)` は左端からの削除を行う
+
+**計算量**
+
+- `can_add` は高々 $2N$ 回、`add` と `remove` はそれぞれ高々 $N$ 回
+- 各呼び出しの時間の上限をそれぞれ $C,A,R$ として $O(N(C+A+R))$ 時間
+- すべて定数時間の場合は $\Theta(N)$ 時間
 
 ## 使用例
 

@@ -10,12 +10,27 @@
 ## 構成
 
 - `src/<category>/*.hpp` : ライブラリ本体 (各ファイルは `#include <bits/stdc++.h>` 込みで単体で include 可能)
-- `docs/<category>/*.md` は各ヘッダのドキュメントです。
+- `docs/<category>/*.md` : 各ヘッダのドキュメント
 - `verify/<category>/*.test.cpp` : [online-judge-verify-helper](https://github.com/online-judge-tools/verification-helper) による verify
 - [TODO.md](TODO.md) : 実装予定と進捗
 - [HISTORY.md](HISTORY.md) : 各機能の最終更新日時と commit 履歴 (CI が自動生成)
 
 CI が各ヘッダの `@brief` の直下に、GitHub 上のファイルへの `@link`、最終更新日時の `@date`、更新時の `@commit` を順に書き込みます。
+
+## 制約と計算量の読み方
+
+線形時間で構築・処理するライブラリでは、入力サイズの上限を原則として $10^8$ とします。例えば、1 次元配列では長さ $N$、2 次元配列では要素数 $HW$、グラフの構築では頂点数 $V$ を入力サイズとします。実装上の制約がこれより厳しい場合は、各ライブラリに記載した上限を使います。
+
+`int` が 32 ビット、`long long` が 64 ビットの環境を想定しています。必要なメモリは別途確保できるものとします。
+
+特記がない計算量は、入力サイズを固定したときの最悪の場合を表します。固定長の値の演算・コピー・比較は定数時間とします。
+
+- $O$ は上界を表します。
+- $\Theta$ は上界と下界が定数倍の範囲で一致することを表します。
+- `expected` は乱択に関する平均時間を表します。
+- `amortized` は一連の操作の総時間を操作回数で割った値を表します。
+
+例えば [BinarySearch](docs/binary-search/BinarySearch.md) では、探索幅 $N$ に対する判定回数は $\Theta(\log N)$ です。判定 1 回が $O(f(x))$ 時間なら、探索全体は $O(f(x)\log N)$ 時間です。
 
 ## ローカルで verify する
 

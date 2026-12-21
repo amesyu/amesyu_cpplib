@@ -3,7 +3,25 @@ title: "XorConvolution"
 documentation_of: //src/convolution/XorConvolution.hpp
 ---
 
-同じ長さ n の配列を渡し、`i ^ j == k` を満たす組の `a[i] * b[j]` の総和を k ごとに返します。n は 2 冪で、計算量は O(n log n) です。逆変換では n で割るため、整数なら途中の積と和が収まる型、剰余なら n が可逆な法を選びます。
+## xor_convolution
+
+```cpp
+std::vector<T> xor_convolution(std::vector<T> a, std::vector<T> b)
+```
+
+`(i ^ j) == k` を満たす組の `a[i] * b[j]` の総和を $k$ ごとに返します。
+
+**制約**
+
+- `a` と `b` の長さはともに $N$
+- $N=0$ または $N=2^k$（整数 $0 \le k \le 30$）
+- `T` で加減算と乗算ができる
+- $1 \le N$ の場合は `T` で $N$ による除算ができる
+- 剰余環では $N$ が可逆
+
+**計算量**
+
+- $\Theta(N\log N)$ 時間、出力を含めて $\Theta(N)$ 空間
 
 ## 使用例
 

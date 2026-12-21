@@ -3,7 +3,43 @@ title: "Polygon"
 documentation_of: //src/geometry/Polygon.hpp
 ---
 
-頂点を辺に沿った順で並べます。始点の重複は不要です。`signed_area` は反時計回りで正、`area` はその絶対値です。`contains(p, q)` は内部 1、境界 0、外部 -1 を返します。各操作は頂点数に比例します。
+`Polygon` は多角形の頂点を境界に沿って並べた列です。末尾に始点を重ねる必要はありません。頂点数を $N$ とします。
+
+## signed_area, area
+
+```cpp
+Real signed_area(const Polygon& p)
+Real area(const Polygon& p)
+```
+
+`signed_area` は反時計回りで正となる符号付き面積を、`area` はその絶対値を返します。
+
+**制約**
+
+- $0 \le N \le 10^8$
+- 頂点を境界に沿った順に並べる
+
+**計算量**
+
+- $\Theta(N)$ 時間
+
+## contains, is_convex
+
+```cpp
+int contains(const Polygon& p, Point q)
+bool is_convex(const Polygon& p)
+```
+
+`contains` は点 $q$ が内部なら 1、境界なら 0、外部なら -1 を返します。`is_convex` は多角形が凸かを返します。
+
+**制約**
+
+- $0 \le N \le 10^8$
+- `is_convex` の入力は自己交差しない多角形
+
+**計算量**
+
+- $\Theta(N)$ 時間
 
 ## 使用例
 

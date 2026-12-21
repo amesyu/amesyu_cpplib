@@ -3,9 +3,86 @@ title: "PrefixSumMultiset"
 documentation_of: //src/data-structure/PrefixSumMultiset.hpp
 ---
 
-重複を許す Treap です。`get(k)` は 0 始まりの k 番目、`prefix_sum(k)` は先頭 k 個の和を返します。全要素が非負なら `lower_bound_prefix_sum(x)` で和が x 以上になる最小の個数を探せます。届かなければ `size() + 1` です。挿入・削除と各クエリは期待 O(log n) です。
+要素を順序付きで管理し、重複を許します。要素数を $N$、比較 1 回の時間の上限を $C$ とします。
 
-コピーすると各ノードを複製するため、片方への挿入・削除はもう片方に影響しません。コピー構築には O(n) の時間と追加空間が必要です。ムーブ後の元の木は空になります。
+## コンストラクタ
+
+```cpp
+PrefixSumMultiset<T, Compare> s(Compare comp = Compare())
+PrefixSumMultiset<T, Compare> s(const PrefixSumMultiset<T, Compare>& other)
+```
+
+比較関数を指定して空の多重集合を作るか、既存の集合をコピーします。コピー後の変更は互いに影響しません。ムーブ後の元の集合は空になります。
+
+**制約**
+
+- コピー元の要素数は $0 \le N \le 10^8$
+- `Compare` は狭義弱順序を定める
+- 部分和が和の型に収まる
+
+**計算量**
+
+- コピーは時間・追加空間ともに $\Theta(N)$
+
+## insert, erase
+
+```cpp
+void s.insert(T x)
+bool s.erase(T x)
+```
+
+`insert` は $x$ を 1 個追加します。`erase` は $x$ を 1 個削除し、削除できたかを返します。
+
+**計算量**
+
+- expected $O(C\log N)$ 時間
+
+## lower_bound, upper_bound
+
+```cpp
+int s.lower_bound(T x)
+int s.upper_bound(T x)
+```
+
+既定の昇順では $x$ 未満、$x$ 以下の要素数をそれぞれ返します。
+
+**計算量**
+
+- expected $O(C\log N)$ 時間
+
+## get, prefix_sum
+
+```cpp
+T s.get(int k)
+T s.prefix_sum(int k)
+```
+
+`get` は 0 始まりで $k$ 番目の値を、`prefix_sum` は先頭 $k$ 個の和を返します。
+
+**制約**
+
+- `get` では $0 \le k < N$
+- `prefix_sum` では $0 \le k \le N$
+
+**計算量**
+
+- expected $O(\log N)$ 時間
+
+## lower_bound_prefix_sum
+
+```cpp
+int s.lower_bound_prefix_sum(T target)
+```
+
+先頭からの和が `target` 以上になる最小の個数を返します。届かなければ $N+1$ を返します。
+
+**制約**
+
+- `lower_bound_prefix_sum` を使う場合は全要素が非負
+
+**計算量**
+
+- expected $O(\log N)$ 時間
 
 ## 使用例
 

@@ -3,7 +3,24 @@ title: "ZAlgorithm"
 documentation_of: //src/string/ZAlgorithm.hpp
 ---
 
-`z_algorithm(s)` は各 i について、列全体と i から始まる接尾辞の最長共通接頭辞長を O(n) で求めます。空列なら空列、それ以外では `z[0]` が列の長さです。
+## z_algorithm
+
+```cpp
+std::vector<int> z_algorithm(const Sequence& s)
+```
+
+`z_algorithm(s)` は各 $i$ について、列全体と $i$ から始まる接尾辞の最長共通接頭辞長を求めます。空列の場合は空列を返します。それ以外では `z[0]` は列の長さです。
+
+**制約**
+
+- 列の長さは $0 \le N \le 10^8$
+- 要素の等値を比較できる
+
+**計算量**
+
+- 要素の比較 1 回の時間の上限を $C$ として $O(CN)$ 時間
+- 比較が定数時間の場合は $\Theta(N)$ 時間
+- 出力を含めて $\Theta(N)$ 空間
 
 ## 使用例
 

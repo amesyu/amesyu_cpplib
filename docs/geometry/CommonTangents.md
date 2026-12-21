@@ -3,6 +3,12 @@ title: "CommonTangents"
 documentation_of: //src/geometry/CommonTangents.hpp
 ---
 
+## common_tangents
+
+```cpp
+std::vector<Line> common_tangents(Circle a, Circle b)
+```
+
 `common_tangents(a, b)` は 2 円の共通接線を重複なく `std::vector<Line>` で返します。両中心が直線の同じ側にある共通外接線を先に、反対側にある共通内接線を後に列挙します。
 
 正の半径を持つ 2 円の場合、位置関係によって次のように本数が変わります。
@@ -18,6 +24,14 @@ documentation_of: //src/geometry/CommonTangents.hpp
 2 円が一致すると共通接線は無数にあるため、空列を返します。中心間距離や接するかどうかの判定には `eps` を使います。
 
 半径 0 の円は点として扱います。点がもう一方の円の外部、円周上、内部にあるときは順に 2 本、1 本、0 本です。異なる 2 点ならそれらを通る直線を返します。
+
+**制約**
+
+- 2 円の半径は $0 \le r_1,r_2$
+
+**計算量**
+
+- 時間・空間ともに $\Theta(1)$
 
 ## 使用例
 

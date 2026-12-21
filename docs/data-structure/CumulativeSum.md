@@ -3,7 +3,59 @@ title: "CumulativeSum"
 documentation_of: //src/data-structure/CumulativeSum.hpp
 ---
 
-配列を O(n) で前計算し、`prod(l, r)` で半開区間の和、`prefixsum(r)` で先頭 r 個の和を O(1) で求めます。`ring_prod(l, r)` は l > r のとき末尾から先頭に折り返します。
+1 次元の累積和を扱います。
+
+## コンストラクタ
+
+```cpp
+CumulativeSum<T> s(int N)
+CumulativeSum<T> s(const std::vector<U>& a)
+```
+
+長さ $N$ のゼロ列または配列 `a` の累積和を前計算します。
+
+**制約**
+
+- $0 \le N \le 10^8$
+- 累積和と区間和が `T` に収まる
+
+**計算量**
+
+- 時間・空間ともに $\Theta(N)$
+
+## prefixsum, prod
+
+```cpp
+T s.prefixsum(int r)
+T s.prod(int l, int r)
+```
+
+`prefixsum` は $[0,r)$、`prod` は $[l,r)$ の和を返します。
+
+**制約**
+
+- `prefixsum(r)` では $0 \le r \le N$
+- `prod` では $0 \le l \le r \le N$
+
+**計算量**
+
+- $\Theta(1)$ 時間
+
+## ring_prod
+
+```cpp
+T s.ring_prod(int l, int r)
+```
+
+配列を環状とみなした区間和を返します。$l>r$ の場合は $[l,N)$ と $[0,r)$ の和を返します。$l=r$ の場合は 0 を返します。
+
+**制約**
+
+- $0 \le l,r \le N$
+
+**計算量**
+
+- $\Theta(1)$ 時間
 
 ## 使用例
 

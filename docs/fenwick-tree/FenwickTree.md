@@ -3,7 +3,65 @@ title: "FenwickTree"
 documentation_of: //src/fenwick-tree/FenwickTree.hpp
 ---
 
-`FenwickTree<T>` の `add(p, x)` は一点加算、`set(p, x)` は代入、`get(r)` は先頭 r 個の和です。`ExFenwickTree<T>` の `add(l, r, x)` は区間加算です。どちらも `sum(l, r)` で半開区間の和を取得します。各操作は O(log n) です。
+長さ $N$ の数列に対する加算と区間和を扱います。`FenwickTree` は一点加算、`ExFenwickTree` は区間加算に対応します。
+
+## コンストラクタ
+
+```cpp
+FenwickTree<T> bit(int N)
+FenwickTree<T> bit(const std::vector<U>& a)
+ExFenwickTree<T> bit(int N)
+```
+
+長さを指定すると全要素を 0 にします。配列を指定するとその内容で初期化します。
+
+**制約**
+
+- $0 \le N \le 10^8$
+- 和と差が `T` に収まる
+- `ExFenwickTree` では加算値と添字の積も `T` に収まる
+
+**計算量**
+
+- 長さ指定は $\Theta(N)$、配列指定は $\Theta(N\log N)$ 時間
+- $\Theta(N)$ 空間
+
+## add, set
+
+```cpp
+void bit.add(int p, T x)        // FenwickTree
+void bit.set(int p, T x)        // FenwickTree
+void bit.add(int l, int r, T x) // ExFenwickTree
+```
+
+`add` は位置 $p$ または半開区間 $[l,r)$ の各要素に $x$ を加算します。`set` は位置 $p$ に $x$ を代入します。
+
+**制約**
+
+- 一点更新では $0 \le p < N$
+- 区間加算では $0 \le l \le r \le N$
+
+**計算量**
+
+- $\Theta(\log N)$ 時間
+
+## get, sum
+
+```cpp
+T bit.get(int r)
+T bit.sum(int l, int r)
+```
+
+それぞれ $[0,r)$、$[l,r)$ の総和を返します。空区間の和は 0 です。
+
+**制約**
+
+- `get` では $0 \le r \le N$
+- `sum` では $0 \le l \le r \le N$
+
+**計算量**
+
+- $\Theta(\log N)$ 時間
 
 ## 使用例
 

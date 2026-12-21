@@ -9,7 +9,7 @@ documentation_of: //src/monoid/Monoid.hpp
 
 以下はすべて `monoid` 名前空間にあり、値の型 `T` の既定値は `long long` です。
 
-| 取得する値 | 更新 | 型 | ヘッダー |
+| 取得する値 | 更新 | 型 | ヘッダ |
 | --- | --- | --- | --- |
 | 和 | 一点代入 | `Sum<T>` | [Sum.hpp](./Sum.hpp.html) |
 | 最小値 | 一点代入 | `Min<T>` | [Min.hpp](./Min.hpp.html) |

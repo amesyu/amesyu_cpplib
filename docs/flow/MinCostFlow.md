@@ -3,7 +3,83 @@ title: "MinCostFlow"
 documentation_of: //src/flow/MinCostFlow.hpp
 ---
 
-`mcf_graph<Cap, Cost>` に `add_edge(u, v, cap, cost)` で非負容量・非負単価の有向辺を追加します。`flow(s, t, limit)` は上限までの流量と最小費用を返します。`slope` は流量と費用の折れ線の頂点列を返します。1 つのグラフで `flow` と `slope` の呼び出しは合計 1 回です。
+最小費用流を求めます。`MinCostFlow<Cap, Cost>` は `mcf_graph<Cap, Cost>` の別名です。頂点数を $V$、辺数を $E$ とすると、グラフの空間は $\Theta(V+E)$ です。
+
+## コンストラクタ
+
+```cpp
+mcf_graph<Cap, Cost> g(int V)
+```
+
+頂点数 $V$、辺数 0 の有向グラフを作ります。
+
+**制約**
+
+- $0 \le V \le 10^8$
+
+**計算量**
+
+- $\Theta(V)$ 時間
+
+## add_edge
+
+```cpp
+int g.add_edge(int u, int v, Cap cap, Cost cost)
+```
+
+頂点 $u$ から $v$ に容量 `cap`、単価 `cost` の辺を追加し、0 始まりの辺番号を返します。
+
+**制約**
+
+- $0 \le u,v < V$
+- 追加後の辺数は $1 \le E \le 10^8$
+- $0 \le \mathrm{cap}$
+- $0 \le \mathrm{cost}$
+
+**計算量**
+
+- amortized $\Theta(1)$ 時間
+
+## flow, slope
+
+```cpp
+std::pair<Cap, Cost> g.flow(int s, int t)
+std::pair<Cap, Cost> g.flow(int s, int t, Cap limit)
+std::vector<std::pair<Cap, Cost>> g.slope(int s, int t)
+std::vector<std::pair<Cap, Cost>> g.slope(int s, int t, Cap limit)
+```
+
+`flow` は `limit` を上限に $s$ から $t$ へ流せる最大流量とその最小費用の組を返します。`slope` は流量と最小費用の折れ線の頂点列を $(0,0)$ から順に返します。上限は省略できます。
+
+**制約**
+
+- $0 \le s,t < V$
+- $s \ne t$
+- 上限を指定する場合は $0 \le \mathrm{limit}$
+- 追加流量が `Cap` に収まる
+- 経路費用・ポテンシャル・総費用が `Cost` に収まる
+- 同一インスタンスで `flow` と `slope` を呼べるのは合わせて 1 回まで
+
+**計算量**
+
+- 流量を増やした回数を $K$ として $O((K+1)(V+E\log E))$ 時間（整数容量の場合、$K$ は流量以下）
+
+## get_edge, edges
+
+```cpp
+edge g.get_edge(int i)
+std::vector<edge> g.edges()
+```
+
+`get_edge` は辺番号 $i$ の情報を、`edges` は全辺の情報を追加順に返します。容量と現在の流量を参照できます。
+
+**制約**
+
+- `get_edge` では $0 \le i < E$
+
+**計算量**
+
+- `get_edge` は $\Theta(1)$ 時間、`edges` は $\Theta(E)$ 時間
 
 ## 使用例
 
@@ -18,3 +94,7 @@ int main() {
     assert(flow == 3 && cost == 11);
 }
 ```
+
+## 参考
+
+- [AtCoder Library の mincostflow.hpp](https://github.com/atcoder/ac-library/blob/master/atcoder/mincostflow.hpp)（CC0 1.0）を一部改変して使用しています。

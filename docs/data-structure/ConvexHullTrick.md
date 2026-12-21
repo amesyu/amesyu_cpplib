@@ -3,7 +3,44 @@ title: "ConvexHullTrick"
 documentation_of: //src/data-structure/ConvexHullTrick.hpp
 ---
 
-傾きが広義単調減少になる順に `add_line(a, b)` で直線 y = ax + b を追加します。`query(x)` は最小値を O(log n) で返します。x が広義単調増加なら、不要な直線を捨てる `query_monotone(x)` で償却 O(1) になります。
+`ConvexHullTrick<T> cht` は直線の集合に対する最小値を管理します。
+
+## add_line
+
+```cpp
+void cht.add_line(T a, T b)
+```
+
+直線 $y=ax+b$ を追加します。
+
+**制約**
+
+- 追加する直線の傾き $a$ は広義単調減少
+
+**計算量**
+
+- amortized $\Theta(1)$ 時間
+
+## query, query_monotone
+
+```cpp
+T cht.query(T x)
+T cht.query_monotone(T x)
+```
+
+座標 $x$ での最小値を返します。
+
+**制約**
+
+- 保持する直線の本数は $1 \le N \le 2^{30}+1$
+- 最小値が `T` に収まる
+- `query_monotone` に渡す $x$ は広義単調増加
+- 以降の `query` でも直前の `query_monotone` より小さい $x$ は使わない
+
+**計算量**
+
+- 保持する直線が $N$ 本のとき `query` は $\Theta(\log N)$ 時間
+- `query_monotone` は amortized $\Theta(1)$ 時間
 
 ## 使用例
 

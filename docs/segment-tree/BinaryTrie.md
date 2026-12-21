@@ -3,9 +3,120 @@ title: "BinaryTrie"
 documentation_of: //src/segment-tree/BinaryTrie.hpp
 ---
 
-`BinaryTrie<T, Bits>` は 0 以上 2^Bits 未満の整数の多重集合です。`insert(x, n)` と `erase(x, n)` は n 個ずつ操作します。既定値は 1 です。削除時は `count(x) >= n` が必要です。
+非負整数の多重集合を管理します。`Bits` を $B$、`std::numeric_limits<T>::digits` を $D$ とします。
 
-`xor_all(x)` は全要素を O(1) で更新します。`kth_smallest(k, bias)` と `kth_largest(k, bias)` は各要素と bias の XOR を、昇順または降順で 0 始まりの k 番目まで数えた値です。`lower_bound(x, bias)` と `upper_bound(x, bias)` は XOR 後の値が x 未満、x 以下の個数を返します。これらの操作は O(Bits) です。
+## コンストラクタ
+
+```cpp
+BinaryTrie<T, Bits> t
+```
+
+空の多重集合を作ります。
+
+**制約**
+
+- $1 \le B \le D$
+
+## insert, erase
+
+```cpp
+void t.insert(T x, int N = 1)
+void t.erase(T x, int N = 1)
+```
+
+$x$ を $N$ 個追加または削除します。
+
+**制約**
+
+- $0 \le x < 2^B$
+- `insert` では $1 \le N \le (2^{31}-1)-\mathrm{size}()$
+- `erase` では $1 \le N \le \mathrm{count}(x)$
+
+**計算量**
+
+- amortized $\Theta(B)$ 時間
+
+## count, contains
+
+```cpp
+int t.count(T x)
+bool t.contains(T x)
+```
+
+$x$ の個数と、$x$ が含まれるかをそれぞれ返します。
+
+**計算量**
+
+- $\Theta(B)$ 時間
+
+## xor_all
+
+```cpp
+void t.xor_all(T x)
+```
+
+すべての要素を $x$ との XOR に置き換えます。
+
+**制約**
+
+- $0 \le x < 2^B$
+
+**計算量**
+
+- $\Theta(1)$ 時間
+
+## kth_smallest, kth_largest
+
+```cpp
+T t.kth_smallest(int k, T bias = 0)
+T t.kth_largest(int k, T bias = 0)
+```
+
+各要素と `bias` の XOR を、小さい方または大きい方から 0 始まりで数えた $k$ 番目の値を返します。
+
+**制約**
+
+- $0 \le \mathrm{bias} < 2^B$
+- $0 \le k < \mathrm{size}()$
+
+**計算量**
+
+- $\Theta(B)$ 時間
+
+## min_xor, max_xor
+
+```cpp
+T t.min_xor(T x = 0)
+T t.max_xor(T x = 0)
+```
+
+各要素と $x$ の XOR の最小値、最大値をそれぞれ返します。
+
+**制約**
+
+- $0 \le x < 2^B$
+- 多重集合が空でない
+
+**計算量**
+
+- $\Theta(B)$ 時間
+
+## lower_bound, upper_bound
+
+```cpp
+int t.lower_bound(T x, T bias = 0)
+int t.upper_bound(T x, T bias = 0)
+```
+
+各要素と `bias` の XOR が $x$ 未満、$x$ 以下の個数をそれぞれ返します。
+
+**制約**
+
+- $0 \le \mathrm{bias} < 2^B$
+
+**計算量**
+
+- $\Theta(B)$ 時間
 
 ## 使用例
 

@@ -3,7 +3,23 @@ title: "SCC"
 documentation_of: //src/graph/SCC.hpp
 ---
 
-有向グラフを O(V + E) で強連結成分分解します。戻り値は成分数、`comp[v]` は頂点 v が属する成分番号です。成分番号は 0 始まりのトポロジカル順です。`order` は最初の DFS の帰りがけ順を逆に並べた列です。
+## StronglyConnectedComponents
+
+```cpp
+int StronglyConnectedComponents(const Graph& g, std::vector<int>& comp, std::vector<int>& order)
+```
+
+頂点数 $V$、辺数 $E$ の有向グラフを強連結成分分解します。戻り値は成分数、`comp[v]` は頂点 $v$ が属する成分番号です。成分番号は 0 始まりのトポロジカル順です。`order` は最初の DFS の帰りがけ順を逆に並べた列です。
+
+**制約**
+
+- 頂点数は $0 \le V \le 10^8$
+- 各辺の両端は $0 \le u,v < V$
+- `comp` と `order` には異なる配列を渡す
+
+**計算量**
+
+- 時間・追加空間ともに $\Theta(V+E)$
 
 ## 使用例
 

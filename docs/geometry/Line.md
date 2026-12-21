@@ -3,7 +3,55 @@ title: "Line"
 documentation_of: //src/geometry/Line.hpp
 ---
 
-異なる 2 点から無限直線を作ります。`projection(l, p)` は点 p の直線 l への射影、`reflection(l, p)` は線対称の位置にある点です。`parallel` と `orthogonal` で平行・直交を判定できます。
+`geometry::Line` は無限直線を表します。
+
+## コンストラクタ
+
+```cpp
+Line l(Point a, Point b)
+```
+
+2 点 $a,b$ を通る直線を作ります。
+
+**制約**
+
+- 2 点 `a`, `b` が `!equal(a, b)` を満たす
+
+## dir, contains
+
+```cpp
+Point l.dir()
+bool l.contains(Point p)
+```
+
+`dir` は方向ベクトル $b-a$、`contains` は $p$ が直線上にあるかを返します。
+
+## parallel, orthogonal
+
+```cpp
+bool parallel(Line a, Line b)
+bool orthogonal(Line a, Line b)
+```
+
+2 直線が平行か、直交するかをそれぞれ返します。
+
+## projection, reflection
+
+```cpp
+Point projection(Line l, Point p)
+Point reflection(Line l, Point p)
+```
+
+点 $p$ の直線 $l$ への射影、直線 $l$ に関して $p$ と線対称の位置にある点をそれぞれ返します。
+
+## distance
+
+```cpp
+Real distance(Line l, Point p)
+Real distance(Line a, Line b)
+```
+
+直線と点、または 2 直線の最短距離を返します。
 
 ## 使用例
 

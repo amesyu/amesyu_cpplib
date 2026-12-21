@@ -3,7 +3,24 @@ title: "SlidingWindow"
 documentation_of: //src/technique/SlidingWindow.hpp
 ---
 
-各長さ k の連続部分列について、既定では最小値を左から順に返します。`std::greater<>` を渡すと最大値になります。k は正とし、配列長を超えると空列を返します。全体 O(n) です。
+## sliding_window
+
+```cpp
+std::vector<T> sliding_window(const std::vector<T>& a, int K, Compare better = {})
+```
+
+長さ $K$ の各連続部分列の最小値を左から順に返します。`std::greater<>` で最大値を求めます。$K$ が配列長を超える場合は空列を返します。
+
+**制約**
+
+- 列の長さは $0 \le N \le 10^8$
+- 窓幅は $1 \le K \le 2^{31}-1$
+- `better` は狭義弱順序を定める
+
+**計算量**
+
+- `better` 1 回の時間の上限を $C$ として $O(CN)$ 時間
+- 比較が定数時間の場合は $\Theta(N)$ 時間
 
 ## 使用例
 

@@ -3,7 +3,55 @@ title: "Geometry3D"
 documentation_of: //src/geometry/Geometry3D.hpp
 ---
 
-`Point3D` で 3 次元の点とベクトルを表します。`Plane(a, b, c)` には同一直線上にない 3 点を渡します。法線は `cross(b - a, c - a)` の向きです。`signed_distance` は平面からの符号付き距離、`projection` は平面上の垂線の足を返します。
+`geometry::Point3D` で 3 次元の点とベクトルを表します。
+
+## dot, cross
+
+```cpp
+Real dot(Point3D a, Point3D b)
+Point3D cross(Point3D a, Point3D b)
+```
+
+内積と外積をそれぞれ返します。
+
+## norm2, length, distance
+
+```cpp
+Real norm2(Point3D a)
+Real length(Point3D a)
+Real distance(Point3D a, Point3D b)
+```
+
+ベクトルの長さの二乗、長さ、2 点間の距離をそれぞれ返します。
+
+## signed_volume
+
+```cpp
+Real signed_volume(Point3D a, Point3D b, Point3D c, Point3D d)
+```
+
+4 点からなる四面体の符号付き体積を返します。
+
+## Plane
+
+```cpp
+Plane plane(Point3D a, Point3D b, Point3D c)
+```
+
+3 点を通る平面を作ります。法線は `cross(b - a, c - a)` の向きです。
+
+**制約**
+
+- `Plane(a, b, c)` は `length(cross(b - a, c - a)) > eps` を満たす 3 点で構築する
+
+## signed_distance, projection
+
+```cpp
+Real plane.signed_distance(Point3D p)
+Point3D plane.projection(Point3D p)
+```
+
+平面からの符号付き距離と平面上の垂線の足をそれぞれ返します。
 
 ## 使用例
 

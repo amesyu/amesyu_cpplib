@@ -3,9 +3,29 @@ title: "Intersection"
 documentation_of: //src/geometry/Intersection.hpp
 ---
 
-`intersects(a, b)` で交差を判定し、`intersection(a, b)` で交点列を取得します。異なる種類を組み合わせるときは円、直線、線分の順に渡します。円は円周を指します。
+円は円周を指します。
 
-重なる線分は共通部分の両端を返し、接点は 1 点だけ返します。同一直線や一致する正半径の円は交点が無数にあるため、交差判定が真で交点列は空になります。
+## intersects, intersection
+
+```cpp
+bool intersects(A a, B b)
+std::vector<Point> intersection(A a, B b)
+```
+
+`intersects` は交差するかを、`intersection` は交点列を返します。重なる線分は共通部分の両端を返し、接点は 1 点だけ返します。同一直線や一致する正半径の円は交点が無数にあるため、`intersects(a, b) = true` となり、交点列は空になります。
+
+**制約**
+
+- `A` と `B` は `Circle` / `Line` / `Segment` のいずれか
+- 異なる型を組み合わせる場合はこの順に渡す
+
+## distance
+
+```cpp
+Real distance(Segment s, Segment t)
+```
+
+2 線分の最短距離を返します。
 
 ## 使用例
 

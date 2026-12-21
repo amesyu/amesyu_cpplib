@@ -3,7 +3,42 @@ title: "EulerTour"
 documentation_of: //src/tree/EulerTour.hpp
 ---
 
-根を指定して DFS の訪問順 `order` を O(n) で作ります。既定の根は頂点 0 です。`idx(v)` は部分木の半開区間 `[in[v], out[v])` を返します。`is_ancestor(u, v)` は u と v が同じ場合も真です。
+DFS の訪問順を使って部分木を区間に対応させます。
+
+## コンストラクタ
+
+```cpp
+EulerTour t(const G& g, int root = 0)
+```
+
+根からの訪問順を `order` に格納します。
+
+**制約**
+
+- $1 \le N \le 10^8$
+- $0 \le \mathrm{root} < N$
+- 入力は頂点番号が $0$ から $N-1$ までの木
+
+**計算量**
+
+- 時間・空間ともに $\Theta(N)$
+
+## idx, is_ancestor
+
+```cpp
+std::pair<int, int> t.idx(int v)
+bool t.is_ancestor(int u, int v)
+```
+
+`idx` は部分木の半開区間 `[in[v], out[v])` を返します。$u$ が $v$ の祖先のとき `is_ancestor(u, v) = true` です。$u=v$ も含みます。
+
+**制約**
+
+- $0 \le u,v < N$
+
+**計算量**
+
+- $\Theta(1)$ 時間
 
 ## 使用例
 

@@ -3,11 +3,60 @@ title: "StaticTopTree"
 documentation_of: //src/tree/StaticTopTree.hpp
 ---
 
-木の構造を固定し、頂点の値を変更した後に `update(v)` で木 DP の結果を更新します。`all_prod()` は根の Path を返します。各演算が定数時間なら 1 点の変更は O(log n) です。
+木の構造を固定し、頂点の値を変更しながら木 DP を計算します。DP の各演算 1 回の時間の上限を $C$ とします。
 
-`vertex` と `add_vertex` で頂点を Path にし、`add_edge` で枝の情報 Point に変換します。`rake` は兄弟を可換かつ結合的に併合し、`compress` はパスを上から下の順に結合します。例では全頂点の和を管理します。
+## コンストラクタ
+
+```cpp
+StaticTopTree<DP> t(const G& g, DP dp, int root = 0)
+```
+
+`vertex` と `add_vertex` で頂点を Path にし、`add_edge` で枝の情報 Point に変換します。`rake` は兄弟を可換かつ結合的に併合し、`compress` はパスを上から下の順に結合します。
+
+**制約**
+
+- $1 \le N \le 2^{31}-1$
+- $0 \le \mathrm{root} < N$
+- 入力は頂点番号が $0$ から $N-1$ までの木
+- クラスタの総数は $2^{31}-1$ 以下
+- `rake` は結合則と交換則を満たす
+- `compress` は結合則を満たす
+
+**計算量**
+
+- $O(N\log N+CN)$ 時間、$\Theta(N)$ 空間
+
+## update
+
+```cpp
+void t.update(int v)
+```
+
+頂点 $v$ の値を変更した後に、その変更を木 DP に反映します。
+
+**制約**
+
+- $0 \le v < N$
+
+**計算量**
+
+- $O(C\log N)$ 時間
+
+## all_prod
+
+```cpp
+const Path& t.all_prod()
+```
+
+根の `Path` を参照で返します。
+
+**計算量**
+
+- $\Theta(1)$ 時間
 
 ## 使用例
+
+例では全頂点の和を管理します。
 
 ```cpp
 #include "src/tree/StaticTopTree.hpp"

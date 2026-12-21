@@ -3,9 +3,59 @@ title: "Binom"
 documentation_of: //src/math/Binom.hpp
 ---
 
-`Binom(n, p)` で階乗と逆階乗を前計算します。p は素数で `0 <= n < p <= 2^31 - 1` を満たす必要があります。既定値の `998244353` と `1000000007` はどちらも使えます。
+法 $P$ での組合せと順列を求めます。
 
-`get(i, k)` は組合せ、`perm(i, k)` は順列の個数を p で割った余りを返します。i は n 以下とし、各取得は O(1) です。
+## コンストラクタ
+
+```cpp
+Binom b(int N = 2000000, long long P = 998244353)
+```
+
+$N$ までの階乗と逆階乗を前計算します。
+
+**制約**
+
+- $P$ は素数
+- $0 \le N \le 10^8$
+- $N < P \le 2^{31}-1$
+
+**計算量**
+
+- $\Theta(N+\log P)$ 時間、$\Theta(N)$ 空間
+
+## factorial, inv_factorial
+
+```cpp
+long long b.factorial(int i)
+long long b.inv_factorial(int i)
+```
+
+$i!$ とその乗法逆元をそれぞれ返します。$i < 0$ の場合はどちらも 0 を返します。
+
+**制約**
+
+- $i \le N$
+
+**計算量**
+
+- $\Theta(1)$ 時間
+
+## get, perm
+
+```cpp
+long long b.get(int i, int k)
+long long b.perm(int i, int k)
+```
+
+`get` は組合せの個数 $\binom{i}{k}$、`perm` は順列の個数 $i!/(i-k)!$ を返します。$i < 0$、$k < 0$、$i < k$ のいずれかを満たす場合はどちらも 0 を返します。
+
+**制約**
+
+- $i \le N$
+
+**計算量**
+
+- $\Theta(1)$ 時間
 
 ## 使用例
 

@@ -3,7 +3,42 @@ title: "ZetaMobiusTransform"
 documentation_of: //src/convolution/ZetaMobiusTransform.hpp
 ---
 
-添字を集合のビットマスクとみなし、長さ n が 2 冪の配列を直接書き換えます。`subset_zeta_transform` は各部分集合の値を合計し、`superset_zeta_transform` は各上位集合の値を合計します。対応するメビウス変換で復元できます。各 O(n log n) です。
+添字を集合のビットマスクとみなし、長さ $N$ の配列をその場で更新します。
+
+## subset_zeta_transform, superset_zeta_transform
+
+```cpp
+void subset_zeta_transform(std::vector<T>& a)
+void superset_zeta_transform(std::vector<T>& a)
+```
+
+各集合 $S$ について、`subset_zeta_transform` は $S$ の部分集合の値の総和を、`superset_zeta_transform` は $S$ の上位集合の値の総和を求めます。
+
+**制約**
+
+- $N=0$ または $N=2^k$（整数 $0 \le k \le 30$）
+
+**計算量**
+
+- $\Theta(N\log N)$ 時間、$\Theta(1)$ 追加空間
+
+## subset_mobius_transform, superset_mobius_transform
+
+```cpp
+void subset_mobius_transform(std::vector<T>& a)
+void superset_mobius_transform(std::vector<T>& a)
+```
+
+それぞれ部分集合、上位集合についてのゼータ変換を元に戻します。
+
+**制約**
+
+- $N=0$ または $N=2^k$（整数 $0 \le k \le 30$）
+- `T` で減算ができる
+
+**計算量**
+
+- $\Theta(N\log N)$ 時間、$\Theta(1)$ 追加空間
 
 ## 使用例
 

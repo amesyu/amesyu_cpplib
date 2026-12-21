@@ -3,7 +3,42 @@ title: "PersistentArray"
 documentation_of: //src/segment-tree/PersistentArray.hpp
 ---
 
-`set(p, x)` は変更後の版を返します。以前の版も `get(p)` で参照できます。構築は O(n)、参照・更新は O(log n) で、更新ごとに O(log n) 個のノードを追加します。
+更新前の配列を残したまま新しい版を作れます。
+
+## コンストラクタ
+
+```cpp
+PersistentArray<T> a(int N = 0, T x = T{})
+PersistentArray<T> a(const std::vector<T>& v)
+```
+
+長さ $N$ で全要素が $x$ の配列、または `v` のコピーを作ります。
+
+**制約**
+
+- $0 \le N \le 10^8$
+
+**計算量**
+
+- 時間・空間ともに $\Theta(N)$
+
+## set, get
+
+```cpp
+PersistentArray<T> a.set(int p, T x)
+T a.get(int p)
+```
+
+`set` は位置 $p$ だけを $x$ に変更した版を返します。`get` はこの版の位置 $p$ の値を返します。
+
+**制約**
+
+- $0 \le p < N$
+
+**計算量**
+
+- どちらも $\Theta(\log N)$ 時間
+- `set` の追加空間は $\Theta(\log N)$
 
 ## 使用例
 

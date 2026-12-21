@@ -3,17 +3,67 @@ title: "RollbackMo"
 documentation_of: //src/data-structure/RollbackMo.hpp
 ---
 
-要素の追加はできるが削除が難しい区間クエリを、オフラインで O(n√q) 回の追加で処理します。`add(l, r)` で半開区間を登録し、`run(add, reset, snapshot, rollback, answer)` で一括処理します。左右で処理が異なるときは `run(add_left, add_right, reset, snapshot, rollback, answer)` を使います。
+要素の追加はできても削除が難しい区間クエリをオフラインで処理します。
 
-| 関数 | 呼ばれる時 |
+## コンストラクタ
+
+```cpp
+RollbackMo mo(int N)
+```
+
+長さ $N$ の列を対象にします。
+
+**制約**
+
+- $0 \le N \le 2^{30}-1$
+
+## add
+
+```cpp
+int mo.add(int l, int r)
+```
+
+区間 $[l,r)$ を登録し、0 始まりの登録番号を返します。
+
+**制約**
+
+- $0 \le l \le r \le N$
+- 登録後のクエリ数は $1 \le Q \le 2^{31}-1$
+
+**計算量**
+
+- amortized $\Theta(1)$ 時間
+
+## run
+
+```cpp
+void mo.run(Add add, Reset reset, Snapshot snapshot, Rollback rollback, Answer answer)
+void mo.run(AL add_left, AR add_right, Reset reset, Snapshot snapshot, Rollback rollback, Answer answer)
+```
+
+登録したクエリを一括処理します。左右で追加処理が異なる場合は第 2 形式を使います。
+
+| 関数 | 呼ばれるとき |
 | --- | --- |
-| `add_left(i)` / `add_right(i)` | 区間の左端 / 右端に要素 i を加える |
-| `reset()` | 状態を空区間に戻す |
-| `snapshot()` | 今の状態を保存する (保存は同時に 1 つだけ) |
-| `rollback()` | 保存した状態に戻す |
-| `answer(id)` | 今の区間が登録順で id 番目のクエリ |
+| `add_left(i)` / `add_right(i)` | 区間の左端 / 右端に要素 $i$ を加えるとき |
+| `reset()` | 状態を空区間に戻すとき |
+| `snapshot()` | 現在の状態を保存するとき（保存は同時に 1 つだけ） |
+| `rollback()` | 保存した状態に戻すとき |
+| `answer(id)` | 現在の区間が登録順で `id` 番目のクエリの区間に一致したとき |
 
-`rollback` は直前の `snapshot` 以降の変更を取り消すだけなので、変更履歴をスタックに積めば O(変更数) で実装できます。
+**制約**
+
+- `rollback` で最後の `snapshot` の状態に戻せる
+- 同じ状態への繰り返しの巻き戻しにも対応する
+
+**計算量**
+
+- クエリ数を $Q$、要素追加と `reset` 1 回の時間の上限をそれぞれ $C,R$ とする
+- `snapshot`、`rollback`、`answer` の実行時間の総和を $S$ とすると $O(Q\log Q+C(N\sqrt Q+Q)+R\sqrt Q+S)$ 時間
+- 要素の追加は $O(N\sqrt Q+Q)$ 回
+- `reset` は $O(\sqrt Q)$ 回
+- `snapshot` は高々 $Q+1$ 回
+- `rollback` と `answer` はそれぞれ $Q$ 回
 
 ## 使用例
 

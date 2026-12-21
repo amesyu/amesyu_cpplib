@@ -3,7 +3,23 @@ title: "ConvexHull"
 documentation_of: //src/geometry/ConvexHull.hpp
 ---
 
-`convex_hull(p)` は重複と辺上の中間点を除いた凸包の頂点を反時計回りに返します。第 2 引数を真にすると辺上の点も残します。`graham_scan(p)` でも凸包を求められます。どちらも O(n log n) です。
+## convex_hull, graham_scan
+
+```cpp
+Polygon convex_hull(Polygon p, bool keep_collinear = false)
+Polygon graham_scan(Polygon p)
+```
+
+`convex_hull(p)` は重複と辺上の中間点を除いた凸包の頂点を反時計回りに返します。`keep_collinear = true` を指定すると辺上の点も残します。`graham_scan(p)` でも凸包を求められます。
+
+**制約**
+
+- 点数は $0 \le N \le 2^{31}-1$
+- 空の点列や重複点を許す
+
+**計算量**
+
+- 点数を $N$ として、`convex_hull` と `graham_scan` はともに $\Theta(N \log N)$ 時間、$\Theta(N)$ 空間
 
 ## 使用例
 

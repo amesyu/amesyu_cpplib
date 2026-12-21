@@ -3,24 +3,91 @@ title: "DynamicFenwickTree"
 documentation_of: //src/fenwick-tree/DynamicFenwickTree.hpp
 ---
 
-`DynamicFenwickTree<T, Index> bit(lo, hi)` は整数座標 `[lo, hi)` 上の疎な配列を管理します。初期値はすべて 0 で、座標の事前登録は不要です。`bit(n)` なら `[0, n)`、引数を省略すると `[0, numeric_limits<Index>::max())` です。両方の型の既定値は `long long` です。
+整数座標上の疎な配列の和を管理します。`T` と `Index` の既定値はともに `long long` です。以下では、保持する座標数を $K$ とします。使用する空間は $\Theta(K)$ です。
 
-| 操作 | 意味 |
-| --- | --- |
-| `add(p, x)` / `set(p, x)` | 座標 p に x を加算 / 代入 |
-| `get(r)` | 通常の `FenwickTree` と同じく `[lo, r)` の和 |
-| `sum(l, r)` | `[l, r)` の和 |
-| `max_right(l, g)` | `g(sum(l, r))` が真となる最大の r |
-| `min_left(r, g)` | `g(sum(l, r))` が真となる最小の l |
-| `key_count()` | 一度でも更新した座標数。値が 0 に戻っても残ります |
+## コンストラクタ
 
-境界探索では `g(0)` が真で、区間を伸ばすと判定が単調に真から偽へ変わることが必要です。条件を満たし続ける場合はそれぞれ hi、lo を返します。和や差分が `T` で表せるようにしてください。
+```cpp
+DynamicFenwickTree<T, Index> bit
+DynamicFenwickTree<T, Index> bit(Index N)
+DynamicFenwickTree<T, Index> bit(Index lo, Index hi)
+```
 
-## 計算量
+対象を $[0,N)$ または $[\mathrm{lo},\mathrm{hi})$ とし、初期値をすべて `0` とします。引数を省略したときの範囲は $[0,\mathrm{max}(\mathrm{Index}))$ です。$\mathrm{max}(\mathrm{Index})$ は `std::numeric_limits<Index>::max()` を表します。
 
-更新した異なる座標数を K とすると、空間は O(K + 1)、`key_count()` は O(1)、それ以外の操作は O(log(K + 2)) です。最大座標の大きさによらず、Q 回の操作は合計 O(Q log(Q + 1)) です。
+**制約**
 
-最大 32 分岐の木で座標順を保ちます。葉は座標ごとの値、内部ノードは子ごとの和を小さな Fenwick 木に格納します。満杯のブロックを半分に分割するので、挿入時の配列の移動はブロック内で済みます。境界探索は各ブロックで Fenwick 木の二分探索を行い、該当する子に降ります。
+- 長さ指定では $0 \le N \le \mathrm{max}(\mathrm{Index})$
+- 範囲指定では $\mathrm{lo} \le \mathrm{hi}$
+- 和と差が `T` に収まる
+
+**計算量**
+
+- $\Theta(1)$ 時間
+
+## add, set
+
+```cpp
+void bit.add(Index p, T x)
+void bit.set(Index p, T x)
+```
+
+`add` は位置 $p$ に $x$ を加算し、`set` は $x$ を代入します。
+
+**制約**
+
+- $\mathrm{lo} \le p < \mathrm{hi}$
+
+**計算量**
+
+- $\Theta(\log K)$ 時間
+
+## get, sum
+
+```cpp
+T bit.get(Index r)
+T bit.sum(Index l, Index r)
+```
+
+`get` は $[\mathrm{lo},r)$、`sum` は $[l,r)$ の和を返します。
+
+**制約**
+
+- `get` では $\mathrm{lo} \le r \le \mathrm{hi}$
+- `sum` では $\mathrm{lo} \le l \le r \le \mathrm{hi}$
+
+**計算量**
+
+- $\Theta(\log K)$ 時間
+
+## max_right, min_left
+
+```cpp
+Index bit.max_right(Index l, G g)
+Index bit.min_left(Index r, G g)
+```
+
+`max_right` は `g(bit.sum(l, r)) = true` となる最大の $r$ を、`min_left` は同じ条件を満たす最小の $l$ を返します。
+
+**制約**
+
+- `max_right` では $\mathrm{lo} \le l \le \mathrm{hi}$
+- `min_left` では $\mathrm{lo} \le r \le \mathrm{hi}$
+- `g` は同じ引数に対して同じ値を返す
+- `g(0) = true`
+- `g(bit.sum(l, r)) = false` となる区間を広げても判定結果は `false`
+
+**計算量**
+
+- 判定 1 回の時間の上限を $G$ とすると $O(G\log K)$ 時間。判定が定数時間の場合は $\Theta(\log K)$ 時間
+
+## key_count
+
+```cpp
+int bit.key_count()
+```
+
+保持している座標数を返します。値を `0` に戻した座標も数えます。
 
 ## 使用例
 

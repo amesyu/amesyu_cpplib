@@ -3,11 +3,64 @@ title: "AreaOfUnionOfRectangles"
 documentation_of: //src/data-structure/AreaOfUnionOfRectangles.hpp
 ---
 
-`add(l, d, r, u)` で左下が `(l, d)`、右上が `(r, u)` の長方形を登録します。幅または高さが 0 のものは無視します。`run()` は重複部分を一度だけ数えた面積を返します。座標差と面積の両方が収まる型を選んでください。
+`AreaOfUnionOfRectangles<T> a` で長方形の和集合の面積を求めます。
 
-x 方向に走査し、圧縮した y 座標の各区間に元の長さを持たせます。`MinCount` と遅延セグメント木で被覆数を管理し、最小値が 0 のときだけその長さを全長から引きます。長方形 n 個で時間 O(n log n)、空間 O(n) です。
+## add
 
-`IntervalUnion<T>` 単体では、あらかじめ全端点を渡して構築し、`add_interval(l, r)` と `rem_interval(l, r)` で半開区間を更新します。`count_cover()` は被覆長を O(1) で返します。
+```cpp
+void a.add(T l, T d, T r, T u)
+```
+
+左下が $(l,d)$、右上が $(r,u)$ の長方形を登録します。幅または高さが 0 なら無視します。
+
+**制約**
+
+- $l \le r$ かつ $d \le u$
+
+**計算量**
+
+- amortized $\Theta(1)$ 時間
+
+## run
+
+```cpp
+T a.run()
+```
+
+重なる部分を一度だけ数えた面積を返します。
+
+**制約**
+
+- 異なる上下端の座標は $2^{29}+1$ 種類以下
+- 長さ・面積とその計算途中の値が `T` に収まる
+
+**計算量**
+
+- 長方形数 $N$ に対して $\Theta(N\log N)$ 時間、$\Theta(N)$ 空間
+
+## IntervalUnion
+
+```cpp
+IntervalUnion<T> s(std::vector<T> x)
+void s.add_interval(T l, T r)
+void s.rem_interval(T l, T r)
+T s.count_cover()
+```
+
+`IntervalUnion<T>` は、あらかじめ全端点を渡して構築し、`add_interval(l, r)` と `rem_interval(l, r)` で半開区間を更新します。`count_cover()` は被覆長を返します。
+
+**制約**
+
+- 異なる端点は $2^{29}+1$ 種類以下
+- $l \le r$
+- 両端点が登録済み
+- 削除後も各地点の被覆数が非負
+
+**計算量**
+
+- 端点数を $M$ として、構築は $\Theta(M \log M)$ 時間
+- 区間の追加・削除は $\Theta(\log M)$ 時間
+- `count_cover` は $\Theta(1)$ 時間
 
 ## 使用例
 

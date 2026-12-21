@@ -3,7 +3,40 @@ title: "EulerPhi"
 documentation_of: //src/math/EulerPhi.hpp
 ---
 
-`euler_phi(n)` は 1 以上 n 以下で n と互いに素な整数の個数を O(√n) で求めます。複数の値が必要なら `euler_phi_table(n)` で n までを O(n log log n) で一括計算できます。
+オイラーの $\varphi$ 関数を計算します。
+
+## euler_phi
+
+```cpp
+long long euler_phi(long long N)
+```
+
+$1$ 以上 $N$ 以下で $N$ と互いに素な整数の個数を返します。
+
+**制約**
+
+- $1 \le N \le 2^{63}-1$
+
+**計算量**
+
+- $\Theta(\sqrt N)$ 時間、$\Theta(1)$ 追加空間
+
+## euler_phi_table
+
+```cpp
+std::vector<int> euler_phi_table(int N)
+```
+
+$N$ までの $\varphi$ 関数の値を一括で返します。
+
+**制約**
+
+- $0 \le N \le 2^{31}-2$
+- $N$ 以下の各素数 $p$ に対して $N$ を超える最小の $p$ の倍数が `int` に収まる
+
+**計算量**
+
+- $\Theta(N\log\log N)$ 時間、$\Theta(N)$ 空間
 
 ## 使用例
 

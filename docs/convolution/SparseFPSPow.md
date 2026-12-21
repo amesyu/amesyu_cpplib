@@ -3,7 +3,26 @@ title: "SparseFPSPow"
 documentation_of: //src/convolution/SparseFPSPow.hpp
 ---
 
-`sparse_fps_pow(f, k, n)` は f の非負整数 k 乗を n 項まで求めます。定数項から順に係数を並べて渡します。法は n 以上の素数が必要です。非零項数 s が少ないときに有効で、係数の計算は O(n(s + 1)) です。
+## sparse_fps_pow
+
+```cpp
+std::vector<Mint> sparse_fps_pow(const std::vector<Mint>& f, long long k, int N)
+```
+
+定数項から順に並べた係数列 `f` の $k$ 乗を先頭 $N$ 項まで求めます。非零項が少ない場合に有効です。
+
+**制約**
+
+- 入力長 $M$ は $0 \le M \le 10^8$
+- 出力長 $N$ は $0 \le N \le \min(P,10^8)$
+- 指数 $k$ は $0 \le k \le 2^{63}-1$
+- 法 $P$ は素数
+
+**計算量**
+
+- 法 $P$ を固定し、非零項の数を $S$ とすると、$1 \le k$ で $O(M+N+NS+\log k)$ 時間
+- $k=0$ の場合は $\Theta(N)$ 時間
+- 出力を含めて $\Theta(N)$ 空間
 
 ## 使用例
 

@@ -3,7 +3,92 @@ title: "ResidualGraph"
 documentation_of: //src/flow/ResidualGraph.hpp
 ---
 
-Dinic と Ford–Fulkerson が共有する残余グラフです。通常は派生クラスから使います。`add_edge` の戻り値を `get_edge(i)` に渡すと、元の容量と現在の流量を取得できます。`change_edge(i, cap, flow)` では容量制約とグラフ全体の流量保存を呼び出し側で保ってください。
+Dinic と Ford–Fulkerson が共有する残余グラフです。通常は派生クラスから使います。頂点数を $V$、辺数を $E$ とすると、グラフの空間は $\Theta(V+E)$ です。
+
+## コンストラクタ
+
+```cpp
+flow_internal::residual_graph<Cap> g(int V)
+```
+
+頂点数 $V$、辺数 0 の有向グラフを作ります。
+
+**制約**
+
+- $0 \le V \le 10^8$
+
+**計算量**
+
+- $\Theta(V)$ 時間
+
+## add_edge
+
+```cpp
+int g.add_edge(int u, int v, Cap cap)
+```
+
+頂点 $u$ から $v$ に容量 `cap` の辺を追加し、0 始まりの辺番号を返します。
+
+**制約**
+
+- $0 \le u,v < V$
+- 追加後の辺数は $1 \le E \le 10^8$
+- $0 \le \mathrm{cap}$
+
+**計算量**
+
+- amortized $\Theta(1)$ 時間
+
+## get_edge, edges
+
+```cpp
+edge g.get_edge(int i)
+std::vector<edge> g.edges()
+```
+
+`get_edge` は辺番号 $i$ の情報を、`edges` は全辺の情報を追加順に返します。容量と現在の流量を参照できます。
+
+**制約**
+
+- `get_edge` では $0 \le i < E$
+
+**計算量**
+
+- `get_edge` は $\Theta(1)$ 時間、`edges` は $\Theta(E)$ 時間
+
+## change_edge
+
+```cpp
+void g.change_edge(int i, Cap cap, Cap flow)
+```
+
+辺番号 $i$ の容量と流量を変更します。
+
+**制約**
+
+- $0 \le i < E$
+- `change_edge` では $0 \le \mathrm{flow} \le \mathrm{cap}$
+- 最大流計算を続ける場合は流量保存則を満たす
+
+**計算量**
+
+- $\Theta(1)$ 時間
+
+## min_cut
+
+```cpp
+std::vector<bool> g.min_cut(int s)
+```
+
+残余グラフで $s$ から各頂点へ到達可能かを返します。最大流を流した後なら最小カットの片側を表します。
+
+**制約**
+
+- $0 \le s < V$
+
+**計算量**
+
+- $\Theta(V+E)$ 時間
 
 ## 使用例
 
@@ -17,3 +102,7 @@ int main() {
     assert(g.get_edge(id).cap == 6 && g.get_edge(id).flow == 2);
 }
 ```
+
+## 参考
+
+- [AtCoder Library の maxflow.hpp](https://github.com/atcoder/ac-library/blob/master/atcoder/maxflow.hpp)（CC0 1.0）を一部改変して使用しています。
