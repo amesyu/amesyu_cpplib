@@ -79,6 +79,7 @@
 - [x]: OrConvolution — `OrConvolution.hpp`
 
 ## Other Data Structures / Algorithms (`src/data-structure/`)
+- [v]: HashMap (`HashMapInt`, `HashMapll`) — `HashMap.hpp`
 - [x]: AreaOfUnionOfRectangles — `AreaOfUnionOfRectangles.hpp`
 - [v]: RectangleSum — `RectangleSum.hpp`
 - [v]: StaticRectangleAddRectangleSum — `StaticRectangleAddRectangleSum.hpp`
