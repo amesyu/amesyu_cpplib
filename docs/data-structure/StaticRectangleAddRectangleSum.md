@@ -3,12 +3,12 @@ title: "StaticRectangleAddRectangleSum"
 documentation_of: //src/data-structure/StaticRectangleAddRectangleSum.hpp
 ---
 
-`StaticRectangleAddRectangleSum<Coord, T> rs` は、初期値がすべて 0 の二次元配列に長方形加算を行い、加算後の長方形和をオフラインで求めます。`Coord` は座標の型、`T` は加算する値と総和の型です。
+`StaticRectangleAddRectangleSum<C, T> rs` は、初期値がすべて 0 の二次元配列に長方形加算を行い、加算後の長方形和をオフラインで求めます。`C` は座標の型、`T` は加算する値と総和の型です。
 
 ## add
 
 ```cpp
-void rs.add(Coord l, Coord r, Coord d, Coord u, T w)
+void rs.add(C l, C r, C d, C u, T w)
 ```
 
 $l \le x < r$ かつ $d \le y < u$ を満たす各要素 $A_{x,y}$ に $w$ を加えます。幅または高さが 0 なら無視します。
@@ -24,7 +24,7 @@ $l \le x < r$ かつ $d \le y < u$ を満たす各要素 $A_{x,y}$ に $w$ を�
 ## query
 
 ```cpp
-int rs.query(Coord l, Coord r, Coord d, Coord u)
+int rs.query(C l, C r, C d, C u)
 ```
 
 半開区間 $[l,r) \times [d,u)$ の総和を求めるクエリを登録し、0 始まりのクエリ番号を返します。幅または高さが 0 のとき、答えは 0 です。

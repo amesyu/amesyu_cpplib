@@ -3,12 +3,12 @@ title: "RectangleSum"
 documentation_of: //src/data-structure/RectangleSum.hpp
 ---
 
-`RectangleSum<Coord, T> rs` は、長方形に含まれる点の重みの総和をオフラインで求めます。`Coord` は座標の型、`T` は重みと総和の型です。
+`RectangleSum<C, T> rs` は、長方形に含まれる点の重みの総和をオフラインで求めます。`C` は座標の型、`T` は重みと総和の型です。
 
 ## add
 
 ```cpp
-void rs.add(Coord x, Coord y, T w)
+void rs.add(C x, C y, T w)
 ```
 
 座標 $(x,y)$ に重み $w$ の点を登録します。同じ座標に複数の点を登録すると、すべての重みを足します。
@@ -20,7 +20,7 @@ void rs.add(Coord x, Coord y, T w)
 ## query
 
 ```cpp
-int rs.query(Coord l, Coord r, Coord d, Coord u)
+int rs.query(C l, C r, C d, C u)
 ```
 
 半開区間 $[l,r) \times [d,u)$ のクエリを登録し、0 始まりのクエリ番号を返します。幅または高さが 0 のとき、答えは 0 です。

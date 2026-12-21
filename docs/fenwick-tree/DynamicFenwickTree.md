@@ -3,21 +3,21 @@ title: "DynamicFenwickTree"
 documentation_of: //src/fenwick-tree/DynamicFenwickTree.hpp
 ---
 
-整数座標上の疎な配列の和を管理します。`T` と `Index` の既定値はともに `long long` です。以下では、保持する座標数を $K$ とします。使用する空間は $\Theta(K)$ です。
+整数座標上の疎な配列の和を管理します。値型 `T` と整数キーの型 `Key` の既定値はともに `long long` です。以下では、保持する座標数を $K$ とします。使用する空間は $\Theta(K)$ です。
 
 ## コンストラクタ
 
 ```cpp
-DynamicFenwickTree<T, Index> bit
-DynamicFenwickTree<T, Index> bit(Index N)
-DynamicFenwickTree<T, Index> bit(Index lo, Index hi)
+DynamicFenwickTree<T, Key> bit
+DynamicFenwickTree<T, Key> bit(Key N)
+DynamicFenwickTree<T, Key> bit(Key lo, Key hi)
 ```
 
-対象を $[0,N)$ または $[\mathrm{lo},\mathrm{hi})$ とし、初期値をすべて `0` とします。引数を省略したときの範囲は $[0,\mathrm{max}(\mathrm{Index}))$ です。$\mathrm{max}(\mathrm{Index})$ は `std::numeric_limits<Index>::max()` を表します。
+対象を $[0,N)$ または $[\mathrm{lo},\mathrm{hi})$ とし、初期値をすべて `0` とします。引数を省略したときの範囲は $[0,\mathrm{max}(\mathrm{Key}))$ です。$\mathrm{max}(\mathrm{Key})$ は `std::numeric_limits<Key>::max()` を表します。
 
 **制約**
 
-- 長さ指定では $0 \le N \le \mathrm{max}(\mathrm{Index})$
+- 長さ指定では $0 \le N \le \mathrm{max}(\mathrm{Key})$
 - 範囲指定では $\mathrm{lo} \le \mathrm{hi}$
 - 和と差が `T` に収まる
 
@@ -28,8 +28,8 @@ DynamicFenwickTree<T, Index> bit(Index lo, Index hi)
 ## add, set
 
 ```cpp
-void bit.add(Index p, T x)
-void bit.set(Index p, T x)
+void bit.add(Key p, T x)
+void bit.set(Key p, T x)
 ```
 
 `add` は位置 $p$ に $x$ を加算し、`set` は $x$ を代入します。
@@ -45,8 +45,8 @@ void bit.set(Index p, T x)
 ## get, sum
 
 ```cpp
-T bit.get(Index r)
-T bit.sum(Index l, Index r)
+T bit.get(Key r)
+T bit.sum(Key l, Key r)
 ```
 
 `get` は $[\mathrm{lo},r)$、`sum` は $[l,r)$ の和を返します。
@@ -63,8 +63,8 @@ T bit.sum(Index l, Index r)
 ## max_right, min_left
 
 ```cpp
-Index bit.max_right(Index l, G g)
-Index bit.min_left(Index r, G g)
+Key bit.max_right(Key l, G g)
+Key bit.min_left(Key r, G g)
 ```
 
 `max_right` は `g(bit.sum(l, r)) = true` となる最大の $r$ を、`min_left` は同じ条件を満たす最小の $l$ を返します。

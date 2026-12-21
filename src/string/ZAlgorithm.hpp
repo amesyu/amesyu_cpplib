@@ -8,7 +8,7 @@
  * @date 2026-12-21 01:57 (JST)
  * @commit 2171c7a
  */
-template <class Sequence> std::vector<int> z_algorithm(const Sequence& s) {
+template <class S> std::vector<int> z_algorithm(const S& s) {
     int n = s.size();
     std::vector<int> z(n);
     for (int i = 1, l = 0, r = 0; i < n; ++i) {

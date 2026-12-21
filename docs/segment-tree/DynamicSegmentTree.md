@@ -3,24 +3,24 @@ title: "DynamicSegmentTree"
 documentation_of: //src/segment-tree/DynamicSegmentTree.hpp
 ---
 
-疎な配列の区間積を管理します。`Index` の既定値は `long long` です。モノイド演算 1 回の時間の上限を $C$ とします。以下では、保持する座標数を $K$ とします。使用する空間は $\Theta(K)$ です。
+疎な配列の区間積を管理します。整数キーの型 `Key` の既定値は `long long` です。モノイド演算 1 回の時間の上限を $C$ とします。以下では、保持する座標数を $K$ とします。使用する空間は $\Theta(K)$ です。
 
 ## コンストラクタ
 
 ```cpp
-dynamic_segtree<M, Index> seg
-dynamic_segtree<M, Index> seg(Index N)
-dynamic_segtree<M, Index> seg(Index lo, Index hi)
-dynamic_segtree<M, Index> seg(const std::vector<S>& a)
+dynamic_segtree<M, Key> seg
+dynamic_segtree<M, Key> seg(Key N)
+dynamic_segtree<M, Key> seg(Key lo, Key hi)
+dynamic_segtree<M, Key> seg(const std::vector<S>& a)
 ```
 
-対象を $[0,N)$ または $[\mathrm{lo},\mathrm{hi})$ とし、初期値をすべて `M::e()` とします。引数を省略したときの範囲は $[0,\mathrm{max}(\mathrm{Index}))$ です。$\mathrm{max}(\mathrm{Index})$ は `std::numeric_limits<Index>::max()` を表します。配列を指定すると各添字の値を `a` で初期化します。
+対象を $[0,N)$ または $[\mathrm{lo},\mathrm{hi})$ とし、初期値をすべて `M::e()` とします。引数を省略したときの範囲は $[0,\mathrm{max}(\mathrm{Key}))$ です。$\mathrm{max}(\mathrm{Key})$ は `std::numeric_limits<Key>::max()` を表します。配列を指定すると各添字の値を `a` で初期化します。
 
 **制約**
 
-- 長さ指定では $0 \le N \le \mathrm{max}(\mathrm{Index})$
+- 長さ指定では $0 \le N \le \mathrm{max}(\mathrm{Key})$
 - 範囲指定では $\mathrm{lo} \le \mathrm{hi}$
-- 配列指定では $0 \le N \le \min(10^8,\mathrm{max}(\mathrm{Index}))$
+- 配列指定では $0 \le N \le \min(10^8,\mathrm{max}(\mathrm{Key}))$
 - `op` は結合則を満たす
 - `e()` はその単位元
 
@@ -32,8 +32,8 @@ dynamic_segtree<M, Index> seg(const std::vector<S>& a)
 ## set, get
 
 ```cpp
-void seg.set(Index p, S x)
-S seg.get(Index p)
+void seg.set(Key p, S x)
+S seg.get(Key p)
 ```
 
 `set` は位置 $p$ に $x$ を代入し、`get` はその位置の値を返します。未設定の場合は `M::e()` を返します。
@@ -50,7 +50,7 @@ S seg.get(Index p)
 ## prod, all_prod
 
 ```cpp
-S seg.prod(Index l, Index r)
+S seg.prod(Key l, Key r)
 S seg.all_prod()
 ```
 
@@ -68,8 +68,8 @@ S seg.all_prod()
 ## max_right, min_left
 
 ```cpp
-Index seg.max_right(Index l, G g)
-Index seg.min_left(Index r, G g)
+Key seg.max_right(Key l, G g)
+Key seg.min_left(Key r, G g)
 ```
 
 `max_right` は `g(seg.prod(l, r)) = true` となる最大の $r$ を、`min_left` は同じ条件を満たす最小の $l$ を返します。

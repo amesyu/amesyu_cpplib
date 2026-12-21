@@ -11,18 +11,18 @@
  * @commit 5a5c418
  */
 namespace rectangle_sum_detail {
-template <class Coord, class T> struct Sweep {
+template <class C, class T> struct Sweep {
     struct Point {
-        Coord x, y;
+        C x, y;
         T w;
     };
     struct Query {
-        Coord l, r, d, u;
+        C l, r, d, u;
     };
     std::vector<Point> points;
     std::vector<Query> queries;
 
-    int query(Coord l, Coord r, Coord d, Coord u) {
+    int query(C l, C r, C d, C u) {
         assert(l <= r && d <= u);
         queries.push_back({l, r, d, u});
         return int(queries.size()) - 1;
@@ -35,14 +35,14 @@ template <class Coord, class T> struct Sweep {
 
         auto ps = points;
         std::ranges::sort(ps, {}, &Point::x);
-        std::vector<Coord> ys;
+        std::vector<C> ys;
         ys.reserve(ps.size());
         for (const auto& p : ps) ys.push_back(p.y);
-        CompressHelper<Coord> cy(std::move(ys));
+        CompressHelper<C> cy(std::move(ys));
         FenwickTree<S> bit(cy.size());
 
         struct Event {
-            Coord x;
+            C x;
             int id;
             bool right;
         };
@@ -72,16 +72,16 @@ template <class Coord, class T> struct Sweep {
 };
 }  // namespace rectangle_sum_detail
 
-template <class Coord, class T> struct RectangleSum {
-    void add(Coord x, Coord y, T w) { sweep.points.push_back({x, y, w}); }
+template <class C, class T> struct RectangleSum {
+    void add(C x, C y, T w) { sweep.points.push_back({x, y, w}); }
 
-    int query(Coord l, Coord r, Coord d, Coord u) { return sweep.query(l, r, d, u); }
+    int query(C l, C r, C d, C u) { return sweep.query(l, r, d, u); }
 
     std::vector<T> run() const {
-        auto identity = [](Coord, Coord, T w) { return w; };
+        auto identity = [](C, C, T w) { return w; };
         return sweep.template run<T>(identity, identity);
     }
 
   private:
-    rectangle_sum_detail::Sweep<Coord, T> sweep;
+    rectangle_sum_detail::Sweep<C, T> sweep;
 };

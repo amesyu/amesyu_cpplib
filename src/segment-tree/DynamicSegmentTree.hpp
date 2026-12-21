@@ -10,24 +10,24 @@
  * @commit 2171c7a
  */
 // N は set された異なる座標数. 未設定の座標の値は e().
-template <monoid::Monoid M, std::integral Index = long long>
+template <monoid::Monoid M, std::integral Key = long long>
 struct dynamic_segtree {
     using S = typename M::S;
 
-    explicit dynamic_segtree(Index n = std::numeric_limits<Index>::max()) : dynamic_segtree(0, n) {}
+    explicit dynamic_segtree(Key n = std::numeric_limits<Key>::max()) : dynamic_segtree(0, n) {}
 
-    dynamic_segtree(Index l, Index r) : lo(l), hi(r) { assert(l <= r); }
+    dynamic_segtree(Key l, Key r) : lo(l), hi(r) { assert(l <= r); }
 
-    explicit dynamic_segtree(const std::vector<S>& a) : dynamic_segtree(Index(a.size())) {
+    explicit dynamic_segtree(const std::vector<S>& a) : dynamic_segtree(Key(a.size())) {
         root = build(a, 0, int(a.size()));
     }
 
-    void set(Index p, S x) {
+    void set(Key p, S x) {
         assert(lo <= p && p < hi);
         root = insert(root, p, x);
     }
 
-    S get(Index p) const {
+    S get(Key p) const {
         assert(lo <= p && p < hi);
         int v = root;
         while (v != -1) {
@@ -38,7 +38,7 @@ struct dynamic_segtree {
         return M::e();
     }
 
-    S prod(Index l, Index r) const {
+    S prod(Key l, Key r) const {
         assert(lo <= l && l <= r && r <= hi);
         if (l == r) return M::e();
         return query(root, lo, hi, l, r);
@@ -48,31 +48,31 @@ struct dynamic_segtree {
 
     int node_count() const { return int(nodes.size()); }
 
-    template <class G> Index max_right(Index l, G g) const {
+    template <class G> Key max_right(Key l, G g) const {
         assert(lo <= l && l <= hi && g(M::e()));
         S acc = M::e();
         return search<false>(root, lo, hi, l, hi, acc, g).value_or(hi);
     }
 
-    template <bool (*g)(S)> Index max_right(Index l) const { return max_right(l, g); }
+    template <bool (*g)(S)> Key max_right(Key l) const { return max_right(l, g); }
 
-    template <class G> Index min_left(Index r, G g) const {
+    template <class G> Key min_left(Key r, G g) const {
         assert(lo <= r && r <= hi && g(M::e()));
         S acc = M::e();
         return search<true>(root, lo, hi, lo, r, acc, g).value_or(lo);
     }
 
-    template <bool (*g)(S)> Index min_left(Index r) const { return min_left(r, g); }
+    template <bool (*g)(S)> Key min_left(Key r) const { return min_left(r, g); }
 
   private:
     struct Node {
-        Index key;
+        Key key;
         S value, prod;
         int child[2] = {-1, -1};
         int height = 1;
     };
 
-    Index lo, hi;
+    Key lo, hi;
     int root = -1;
     std::deque<Node> nodes;
 
@@ -92,7 +92,7 @@ struct dynamic_segtree {
         if (l == r) return -1;
         int m = std::midpoint(l, r);
         int v = int(nodes.size());
-        nodes.push_back({Index(m), a[m], a[m]});
+        nodes.push_back({Key(m), a[m], a[m]});
         nodes[v].child[0] = build(a, l, m);
         nodes[v].child[1] = build(a, m + 1, r);
         pull(v);
@@ -109,7 +109,7 @@ struct dynamic_segtree {
         return u;
     }
 
-    int insert(int v, Index key, const S& value) {
+    int insert(int v, Key key, const S& value) {
         if (v == -1) {
             nodes.push_back({key, value, value});
             return int(nodes.size()) - 1;
@@ -131,7 +131,7 @@ struct dynamic_segtree {
     }
 
     // 部分木の全キーが [a,b) に入る. 両端にかかる部分木だけを降りる.
-    S query(int v, Index a, Index b, Index l, Index r) const {
+    S query(int v, Key a, Key b, Key l, Key r) const {
         if (v == -1 || r <= a || b <= l) return M::e();
         const Node& t = nodes[v];
         if (l <= a && b <= r) return t.prod;
@@ -144,7 +144,7 @@ struct dynamic_segtree {
 
     // 走査方向に合わせて積を伸ばし, 初めて条件を満たさなくなる境界を返す.
     template <bool Reverse, class G>
-    std::optional<Index> search(int v, Index a, Index b, Index l, Index r, S& acc, G& g) const {
+    std::optional<Key> search(int v, Key a, Key b, Key l, Key r, S& acc, G& g) const {
         if (v == -1 || r <= a || b <= l) return std::nullopt;
         const Node& t = nodes[v];
         auto accept = [&](const S& x) {
@@ -159,10 +159,10 @@ struct dynamic_segtree {
                                    g);
         };
         if (auto boundary = visit(Reverse)) return boundary;
-        if (l <= t.key && t.key < r && !accept(t.value)) return t.key + Index(Reverse);
+        if (l <= t.key && t.key < r && !accept(t.value)) return t.key + Key(Reverse);
         return visit(!Reverse);
     }
 };
 
-template <monoid::Monoid M, std::integral Index = long long>
-using DynamicSegmentTree = dynamic_segtree<M, Index>;
+template <monoid::Monoid M, std::integral Key = long long>
+using DynamicSegmentTree = dynamic_segtree<M, Key>;

@@ -9,8 +9,8 @@
  * @date 2026-12-21 18:07 (JST)
  * @commit 5a5c418
  */
-template <class Coord, class T> struct StaticRectangleAddRectangleSum {
-    void add(Coord l, Coord r, Coord d, Coord u, T w) {
+template <class C, class T> struct StaticRectangleAddRectangleSum {
+    void add(C l, C r, C d, C u, T w) {
         assert(l <= r && d <= u);
         if (l == r || d == u) return;
         sweep.points.push_back({l, d, w});
@@ -19,12 +19,12 @@ template <class Coord, class T> struct StaticRectangleAddRectangleSum {
         sweep.points.push_back({r, u, w});
     }
 
-    int query(Coord l, Coord r, Coord d, Coord u) { return sweep.query(l, r, d, u); }
+    int query(C l, C r, C d, C u) { return sweep.query(l, r, d, u); }
 
     std::vector<T> run() const {
         // 差分点 (a, b, w) の累積和への寄与 w(x - a)(y - b) を展開する.
-        auto make = [](Coord a, Coord b, T w) { return Coeff(T(a), T(b), w); };
-        auto eval = [](Coord x, Coord y, const Coeff& c) {
+        auto make = [](C a, C b, T w) { return Coeff(T(a), T(b), w); };
+        auto eval = [](C x, C y, const Coeff& c) {
             return (c.w * T(x) - c.wa) * T(y) - c.wb * T(x) + c.wab;
         };
         return sweep.template run<Coeff>(make, eval);
@@ -44,5 +44,5 @@ template <class Coord, class T> struct StaticRectangleAddRectangleSum {
             return *this;
         }
     };
-    rectangle_sum_detail::Sweep<Coord, T> sweep;
+    rectangle_sum_detail::Sweep<C, T> sweep;
 };

@@ -8,7 +8,7 @@
  * @date 2026-12-21 01:57 (JST)
  * @commit 2171c7a
  */
-template <class Sequence> std::vector<int> manacher(const Sequence& s) {
+template <class S> std::vector<int> manacher(const S& s) {
     int n = s.size();
     if (!n) return {};
     std::vector<int> len(2 * n - 1);

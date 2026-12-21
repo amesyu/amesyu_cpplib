@@ -9,20 +9,20 @@
  * @commit 2171c7a
  */
 // 幅固定の多分岐木。各ブロックの子の和を小さな Fenwick 木に格納する。
-template <class T = long long, std::integral Index = long long>
+template <class T = long long, std::integral Key = long long>
 struct DynamicFenwickTree {
-    explicit DynamicFenwickTree(Index n = std::numeric_limits<Index>::max())
+    explicit DynamicFenwickTree(Key n = std::numeric_limits<Key>::max())
         : DynamicFenwickTree(0, n) {}
 
-    DynamicFenwickTree(Index l, Index r) : lo(l), hi(r), blocks(1) { assert(l <= r); }
+    DynamicFenwickTree(Key l, Key r) : lo(l), hi(r), blocks(1) { assert(l <= r); }
 
     int key_count() const { return keys; }
 
-    void add(Index p, T x) { update(p, x, false); }
-    void set(Index p, T x) { update(p, x, true); }
+    void add(Key p, T x) { update(p, x, false); }
+    void set(Key p, T x) { update(p, x, true); }
 
     // FenwickTree と同様に [lo, r) の和を返す。
-    T get(Index r) const {
+    T get(Key r) const {
         assert(lo <= r && r <= hi);
         if (r == lo) return T(0);
         T acc = 0;
@@ -36,41 +36,41 @@ struct DynamicFenwickTree {
         }
     }
 
-    T sum(Index l, Index r) const {
+    T sum(Key l, Key r) const {
         assert(lo <= l && l <= r && r <= hi);
         return get(r) - get(l);
     }
 
-    template <class G> Index max_right(Index l, G g) const {
+    template <class G> Key max_right(Key l, G g) const {
         assert(lo <= l && l <= hi && g(T(0)));
         T base = get(l);
-        return first([&](Index p, T s) { return p >= l && !g(s - base); });
+        return first([&](Key p, T s) { return p >= l && !g(s - base); });
     }
 
-    template <bool (*g)(T)> Index max_right(Index l) const { return max_right(l, g); }
+    template <bool (*g)(T)> Key max_right(Key l) const { return max_right(l, g); }
 
-    template <class G> Index min_left(Index r, G g) const {
+    template <class G> Key min_left(Key r, G g) const {
         assert(lo <= r && r <= hi && g(T(0)));
         T end = get(r);
         if (g(end)) return lo;
-        Index p = first([&](Index k, T s) { return k >= r || g(end - s); });
+        Key p = first([&](Key k, T s) { return k >= r || g(end - s); });
         assert(p < r);
         return p + 1;
     }
 
-    template <bool (*g)(T)> Index min_left(Index r) const { return min_left(r, g); }
+    template <bool (*g)(T)> Key min_left(Key r) const { return min_left(r, g); }
 
   private:
     static constexpr int width = 32;
     struct Block {
         int n = 0;
-        std::array<Index, width> key{}; // 葉では更新座標、内部では各子の最大座標
+        std::array<Key, width> key{}; // 葉では更新座標、内部では各子の最大座標
         std::array<T, width> bit{};
         std::array<int, width> child{};
 
-        Index last() const { return key[n - 1]; }
+        Key last() const { return key[n - 1]; }
 
-        int rank(Index p) const {
+        int rank(Key p) const {
             return std::lower_bound(key.begin(), key.begin() + n, p) - key.begin();
         }
 
@@ -85,7 +85,7 @@ struct DynamicFenwickTree {
         }
 
         // 挿入時だけブロック内の BIT を元の配列に戻してから再構築する。
-        void insert(int i, Index p, T x, int link) {
+        void insert(int i, Key p, T x, int link) {
             assert(n < width);
             for (int j = n - 1; j >= 0; --j) {
                 int k = j | (j + 1);
@@ -107,11 +107,11 @@ struct DynamicFenwickTree {
         }
     };
 
-    Index lo, hi;
+    Key lo, hi;
     int root = 0, height = 0, keys = 0;
     std::deque<Block> blocks;
 
-    void update(Index p, T x, bool assign) {
+    void update(Key p, T x, bool assign) {
         assert(lo <= p && p < hi);
         if (blocks[root].n == width) {
             int old = root;
@@ -124,7 +124,7 @@ struct DynamicFenwickTree {
     }
 
     // 葉で差分を求め、戻りながら各ブロックの和に反映する。
-    T update(int v, int h, Index p, T x, bool assign) {
+    T update(int v, int h, Key p, T x, bool assign) {
         auto& b = blocks[v];
         int i = b.rank(p);
         if (!h) {
@@ -170,7 +170,7 @@ struct DynamicFenwickTree {
     }
 
     // 座標 p と p までの累積和で判定し、初めて真となる更新座標を返す。
-    template <class Test> Index first(Test test) const {
+    template <class Test> Key first(Test test) const {
         int v = root;
         T acc = 0;
         for (int h = height;; --h) {

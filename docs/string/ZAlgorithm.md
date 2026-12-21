@@ -6,13 +6,14 @@ documentation_of: //src/string/ZAlgorithm.hpp
 ## z_algorithm
 
 ```cpp
-std::vector<int> z_algorithm(const Sequence& s)
+std::vector<int> z_algorithm(const S& s)
 ```
 
 `z_algorithm(s)` は各 $i$ について、列全体と $i$ から始まる接尾辞の最長共通接頭辞長を求めます。空列の場合は空列を返します。それ以外では `z[0]` は列の長さです。
 
 **制約**
 
+- 列の型 `S` は `size()` と添字アクセスに対応する
 - 列の長さは $0 \le N \le 10^8$
 - 要素の等値を比較できる
 
