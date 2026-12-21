@@ -32,6 +32,7 @@ struct WrongId : MinCount<> {
 
 static_assert(monoid::Monoid<Sum> && !monoid::LazyMonoid<Sum>);
 static_assert(monoid::LazyMonoid<MinCount<>>);
+static_assert(!monoid::BeatsMonoid<MinCount<>>);
 static_assert(!monoid::Monoid<int>);
 static_assert(!monoid::Monoid<WrongOp>);
 static_assert(!monoid::Monoid<MissingIdentity>);

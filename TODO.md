@@ -4,6 +4,7 @@
 
 ## Segment Tree (`src/segment-tree/`)
 - [v]: SegmentTree, LazySegmentTree — `SegmentTree.hpp`, `LazySegmentTree.hpp`
+- [v]: SegmentTreeBeats — `SegmentTreeBeats.hpp`
 - [x]: DynamicSegmentTree — `DynamicSegmentTree.hpp`
 - [x]: PersistentArray, PersistentSegmentTree, PersistentLazySegmentTree — `PersistentArray.hpp`, `PersistentSegmentTree.hpp`, `PersistentLazySegmentTree.hpp`
 - [v]: DisjointSparseTable — `DisjointSparseTable.hpp`

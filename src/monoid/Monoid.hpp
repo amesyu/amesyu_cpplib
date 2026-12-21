@@ -24,4 +24,10 @@ concept LazyMonoid = Monoid<M> && std::copyable<typename M::F> &&
         { M::composition(f, g) } -> std::same_as<typename M::F>;
         { M::id() } -> std::same_as<typename M::F>;
     };
+
+// 区間ごとに mapping の失敗を表す非 static メンバを持つ。
+template <class M>
+concept BeatsMonoid = LazyMonoid<M> && requires {
+    { &M::S::fail } -> std::convertible_to<bool M::S::*>;
+};
 } // namespace monoid

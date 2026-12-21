@@ -45,6 +45,10 @@ documentation_of: //src/monoid/Monoid.hpp
 
 各演算は静的に呼び出せるように定義します。引数は値渡しと const 参照の両方を使えます。戻り値の型は完全一致が必要です。作用が区間積を保つこと、合成順、恒等写像の性質はコンパイル時の検査対象外です。
 
+## monoid::BeatsMonoid
+
+[`segtree_beats<M>`](../segment-tree/SegmentTreeBeats.hpp.html) では、`LazyMonoid` の型・式に加えて、`M::S` が公開された非 static メンバ `bool fail` を持つことを検査します。`mapping` が区間積だけでは更新結果を求められないときに限り、`fail = true` を返します。葉で必ず成功することは利用側で保証してください。
+
 ## 使用例
 
 ```cpp
