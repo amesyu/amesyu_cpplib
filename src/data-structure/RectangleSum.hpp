@@ -6,6 +6,9 @@
 
 /**
  * @brief RectangleSum
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/RectangleSum.hpp
+ * @date 2026-12-21 18:07 (JST)
+ * @commit 5a5c418
  */
 namespace rectangle_sum_detail {
 template <class Coord, class T> struct Sweep {

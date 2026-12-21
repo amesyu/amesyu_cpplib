@@ -32,7 +32,9 @@
 | MonotonicStack | [src/data-structure/MonotonicStack.hpp](src/data-structure/MonotonicStack.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | PrefixSumMultiset | [src/data-structure/PrefixSumMultiset.hpp](src/data-structure/PrefixSumMultiset.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | RangeMexQuery | [src/data-structure/RangeMexQuery.hpp](src/data-structure/RangeMexQuery.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| RectangleSum | [src/data-structure/RectangleSum.hpp](src/data-structure/RectangleSum.hpp) | 2026-12-21 18:07 | [`5a5c418`](https://github.com/amesyu/amesyu_cpplib/commit/5a5c4181374a33d6ccb4f2472eef540e053687e4) |
 | RollbackMo | [src/data-structure/RollbackMo.hpp](src/data-structure/RollbackMo.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| StaticRectangleAddRectangleSum | [src/data-structure/StaticRectangleAddRectangleSum.hpp](src/data-structure/StaticRectangleAddRectangleSum.hpp) | 2026-12-21 18:07 | [`5a5c418`](https://github.com/amesyu/amesyu_cpplib/commit/5a5c4181374a33d6ccb4f2472eef540e053687e4) |
 | UnionFind | [src/data-structure/UnionFind.hpp](src/data-structure/UnionFind.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | WaveletMatrix | [src/data-structure/WaveletMatrix.hpp](src/data-structure/WaveletMatrix.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | WeightedUnionFind | [src/data-structure/WeightedUnionFind.hpp](src/data-structure/WeightedUnionFind.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -520,6 +522,18 @@
 
 </details>
 
+## RectangleSum
+
+`src/data-structure/RectangleSum.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-21 18:07 | [`5a5c418`](https://github.com/amesyu/amesyu_cpplib/commit/5a5c4181374a33d6ccb4f2472eef540e053687e4) | Add RectangleSum and StaticRectangleAddRectangleSum with docs and verification |
+
+</details>
+
 ## RollbackMo
 
 `src/data-structure/RollbackMo.hpp`
@@ -530,6 +544,18 @@
 | --- | --- | --- |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-19 00:11 | [`e43ff2f`](https://github.com/amesyu/amesyu_cpplib/commit/e43ff2fd6282e91b1f8c1cd720a13c3c749b8212) | Connect interactive judge and solver through streams, add Rollback Mo, port Doubling to monoid types |
+
+</details>
+
+## StaticRectangleAddRectangleSum
+
+`src/data-structure/StaticRectangleAddRectangleSum.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-21 18:07 | [`5a5c418`](https://github.com/amesyu/amesyu_cpplib/commit/5a5c4181374a33d6ccb4f2472eef540e053687e4) | Add RectangleSum and StaticRectangleAddRectangleSum with docs and verification |
 
 </details>
 

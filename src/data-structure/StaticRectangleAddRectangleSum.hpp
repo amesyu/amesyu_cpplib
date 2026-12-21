@@ -5,6 +5,9 @@
 
 /**
  * @brief StaticRectangleAddRectangleSum
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/StaticRectangleAddRectangleSum.hpp
+ * @date 2026-12-21 18:07 (JST)
+ * @commit 5a5c418
  */
 template <class Coord, class T> struct StaticRectangleAddRectangleSum {
     void add(Coord l, Coord r, Coord d, Coord u, T w) {
