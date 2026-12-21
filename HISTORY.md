@@ -80,7 +80,7 @@
 | Max | [src/monoid/Max.hpp](src/monoid/Max.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Min | [src/monoid/Min.hpp](src/monoid/Min.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | MinCount | [src/monoid/MinCount.hpp](src/monoid/MinCount.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| Monoid | [src/monoid/Monoid.hpp](src/monoid/Monoid.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| Monoid | [src/monoid/Monoid.hpp](src/monoid/Monoid.hpp) | 2026-12-22 02:19 | [`165d89b`](https://github.com/amesyu/amesyu_cpplib/commit/165d89bd40c586dcd5ffc7663012005a7297fdae) |
 | RangeMinMax | [src/monoid/RangeMinMax.hpp](src/monoid/RangeMinMax.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | RangeSum | [src/monoid/RangeSum.hpp](src/monoid/RangeSum.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Sum | [src/monoid/Sum.hpp](src/monoid/Sum.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -96,6 +96,7 @@
 | PersistentLazySegmentTree | [src/segment-tree/PersistentLazySegmentTree.hpp](src/segment-tree/PersistentLazySegmentTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | PersistentSegmentTree | [src/segment-tree/PersistentSegmentTree.hpp](src/segment-tree/PersistentSegmentTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | SegmentTree | [src/segment-tree/SegmentTree.hpp](src/segment-tree/SegmentTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| SegmentTreeBeats | [src/segment-tree/SegmentTreeBeats.hpp](src/segment-tree/SegmentTreeBeats.hpp) | 2026-12-22 02:19 | [`165d89b`](https://github.com/amesyu/amesyu_cpplib/commit/165d89bd40c586dcd5ffc7663012005a7297fdae) |
 | SqrtTree | [src/segment-tree/SqrtTree.hpp](src/segment-tree/SqrtTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | AhoCorasick | [src/string/AhoCorasick.hpp](src/string/AhoCorasick.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Eertree | [src/string/Eertree.hpp](src/string/Eertree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -1223,10 +1224,11 @@
 
 `src/monoid/Monoid.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-22 02:19 | [`165d89b`](https://github.com/amesyu/amesyu_cpplib/commit/165d89bd40c586dcd5ffc7663012005a7297fdae) | Add SegmentTreeBeats with a checked fail flag and range update verification |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
 
@@ -1447,6 +1449,23 @@
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
 | 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
+| 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
+
+</details>
+
+## SegmentTreeBeats
+
+`src/segment-tree/SegmentTreeBeats.hpp`
+
+<details><summary>commit 履歴 (6)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-22 02:19 | [`165d89b`](https://github.com/amesyu/amesyu_cpplib/commit/165d89bd40c586dcd5ffc7663012005a7297fdae) | Add SegmentTreeBeats with a checked fail flag and range update verification |
+| 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
+| 2026-12-18 23:15 | [`f713eb2`](https://github.com/amesyu/amesyu_cpplib/commit/f713eb223c03a21f952b95bb4f828d3cc4489a92) | Add online DynamicFenwickTree and IntervalSet, accelerate segment trees and tree distance counting |
+| 2026-12-18 22:43 | [`3fdcf2c`](https://github.com/amesyu/amesyu_cpplib/commit/3fdcf2c50ffd94cb1771ec6a53e4b28b35feaa7c) | Accept constrained monoid types in segment trees and range products |
+| 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
 
 </details>
