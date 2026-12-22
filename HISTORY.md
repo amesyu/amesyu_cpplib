@@ -12,7 +12,7 @@
 | AndConvolution | [src/convolution/AndConvolution.hpp](src/convolution/AndConvolution.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Convolution | [src/convolution/Convolution.hpp](src/convolution/Convolution.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Convolution998244353 | [src/convolution/Convolution998244353.hpp](src/convolution/Convolution998244353.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| FormalPowerSeries | [src/convolution/FormalPowerSeries.hpp](src/convolution/FormalPowerSeries.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
+| FormalPowerSeries | [src/convolution/FormalPowerSeries.hpp](src/convolution/FormalPowerSeries.hpp) | 2026-12-22 23:31 | [`ebec1e7`](https://github.com/amesyu/amesyu_cpplib/commit/ebec1e7a6861c8ad14b0ec071ccbb0c2f46748d7) |
 | MinPlusConvolution | [src/convolution/MinPlusConvolution.hpp](src/convolution/MinPlusConvolution.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | OrConvolution | [src/convolution/OrConvolution.hpp](src/convolution/OrConvolution.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | SparseFPSPow | [src/convolution/SparseFPSPow.hpp](src/convolution/SparseFPSPow.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -68,9 +68,9 @@
 | SCC | [src/graph/SCC.hpp](src/graph/SCC.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | TwoSAT | [src/graph/TwoSAT.hpp](src/graph/TwoSAT.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | InteractiveJudge | [src/interactive/InteractiveJudge.hpp](src/interactive/InteractiveJudge.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| BabyStepGiantStep | [src/math/BabyStepGiantStep.hpp](src/math/BabyStepGiantStep.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| BabyStepGiantStep | [src/math/BabyStepGiantStep.hpp](src/math/BabyStepGiantStep.hpp) | 2026-12-22 23:32 | [`9c1566d`](https://github.com/amesyu/amesyu_cpplib/commit/9c1566dc0e3b9e2fcf0edbeffa377509fc9100fd) |
 | Binom | [src/math/Binom.hpp](src/math/Binom.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| BinomArbitraryMod | [src/math/BinomArbitraryMod.hpp](src/math/BinomArbitraryMod.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
+| BinomArbitraryMod | [src/math/BinomArbitraryMod.hpp](src/math/BinomArbitraryMod.hpp) | 2026-12-22 23:31 | [`ebec1e7`](https://github.com/amesyu/amesyu_cpplib/commit/ebec1e7a6861c8ad14b0ec071ccbb0c2f46748d7) |
 | BinomPrefixSum | [src/math/BinomPrefixSum.hpp](src/math/BinomPrefixSum.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
 | ChineseRemainderTheorem | [src/math/ChineseRemainderTheorem.hpp](src/math/ChineseRemainderTheorem.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Eratosthenes | [src/math/Eratosthenes.hpp](src/math/Eratosthenes.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
@@ -111,7 +111,7 @@
 | Eertree | [src/string/Eertree.hpp](src/string/Eertree.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
 | Manacher | [src/string/Manacher.hpp](src/string/Manacher.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
 | PrefixFunction | [src/string/PrefixFunction.hpp](src/string/PrefixFunction.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
-| RollingHash | [src/string/RollingHash.hpp](src/string/RollingHash.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
+| RollingHash | [src/string/RollingHash.hpp](src/string/RollingHash.hpp) | 2026-12-22 23:31 | [`ebec1e7`](https://github.com/amesyu/amesyu_cpplib/commit/ebec1e7a6861c8ad14b0ec071ccbb0c2f46748d7) |
 | RollingHashMonoid | [src/string/RollingHashMonoid.hpp](src/string/RollingHashMonoid.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
 | RunLengthEncoding | [src/string/RunLengthEncoding.hpp](src/string/RunLengthEncoding.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
 | SuffixArray | [src/string/SuffixArray.hpp](src/string/SuffixArray.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -129,7 +129,7 @@
 | CartesianTree | [src/tree/CartesianTree.hpp](src/tree/CartesianTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | EulerTour | [src/tree/EulerTour.hpp](src/tree/EulerTour.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | FrequencyTableOfTreeDistance | [src/tree/FrequencyTableOfTreeDistance.hpp](src/tree/FrequencyTableOfTreeDistance.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| HeavyLightDecomposition | [src/tree/HeavyLightDecomposition.hpp](src/tree/HeavyLightDecomposition.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
+| HeavyLightDecomposition | [src/tree/HeavyLightDecomposition.hpp](src/tree/HeavyLightDecomposition.hpp) | 2026-12-22 23:31 | [`ebec1e7`](https://github.com/amesyu/amesyu_cpplib/commit/ebec1e7a6861c8ad14b0ec071ccbb0c2f46748d7) |
 | LowestCommonAncestor | [src/tree/LowestCommonAncestor.hpp](src/tree/LowestCommonAncestor.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
 | PathMonoidProduct | [src/tree/PathMonoidProduct.hpp](src/tree/PathMonoidProduct.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | PathSum | [src/tree/PathSum.hpp](src/tree/PathSum.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -245,10 +245,11 @@
 
 `src/convolution/FormalPowerSeries.hpp`
 
-<details><summary>commit 履歴 (5)</summary>
+<details><summary>commit 履歴 (6)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-22 23:31 | [`ebec1e7`](https://github.com/amesyu/amesyu_cpplib/commit/ebec1e7a6861c8ad14b0ec071ccbb0c2f46748d7) | Speed up FPS square roots, build HLD iteratively and clarify library APIs and docs |
 | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) | Add graph, combinatorics and string algorithms and optimize core data structures |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
@@ -1054,10 +1055,11 @@
 
 `src/math/BabyStepGiantStep.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-22 23:32 | [`9c1566d`](https://github.com/amesyu/amesyu_cpplib/commit/9c1566dc0e3b9e2fcf0edbeffa377509fc9100fd) | Update BabyStepGiantStep |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -1085,10 +1087,11 @@
 
 `src/math/BinomArbitraryMod.hpp`
 
-<details><summary>commit 履歴 (1)</summary>
+<details><summary>commit 履歴 (2)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-22 23:31 | [`ebec1e7`](https://github.com/amesyu/amesyu_cpplib/commit/ebec1e7a6861c8ad14b0ec071ccbb0c2f46748d7) | Speed up FPS square roots, build HLD iteratively and clarify library APIs and docs |
 | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) | Add graph, combinatorics and string algorithms and optimize core data structures |
 
 </details>
@@ -1678,10 +1681,11 @@
 
 `src/string/RollingHash.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-22 23:31 | [`ebec1e7`](https://github.com/amesyu/amesyu_cpplib/commit/ebec1e7a6861c8ad14b0ec071ccbb0c2f46748d7) | Speed up FPS square roots, build HLD iteratively and clarify library APIs and docs |
 | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) | Add graph, combinatorics and string algorithms and optimize core data structures |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
@@ -1944,10 +1948,11 @@
 
 `src/tree/HeavyLightDecomposition.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-22 23:31 | [`ebec1e7`](https://github.com/amesyu/amesyu_cpplib/commit/ebec1e7a6861c8ad14b0ec071ccbb0c2f46748d7) | Speed up FPS square roots, build HLD iteratively and clarify library APIs and docs |
 | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) | Add graph, combinatorics and string algorithms and optimize core data structures |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |

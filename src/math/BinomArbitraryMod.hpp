@@ -6,8 +6,8 @@
 /**
  * @brief BinomArbitraryMod
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/BinomArbitraryMod.hpp
- * @date 2026-12-22 22:51 (JST)
- * @commit ed64c9c
+ * @date 2026-12-22 23:31 (JST)
+ * @commit ebec1e7
  */
 class BinomArbitraryMod {
     static long long inverse(long long value, int modulus) {

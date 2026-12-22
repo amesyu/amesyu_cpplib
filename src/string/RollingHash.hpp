@@ -29,8 +29,8 @@ inline long long slice(long long left, long long right, long long shift) {
 /**
  * @brief RollingHash
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/RollingHash.hpp
- * @date 2026-12-22 22:51 (JST)
- * @commit ed64c9c
+ * @date 2026-12-22 23:31 (JST)
+ * @commit ebec1e7
  * @note get(l, r) は s[l, r) のハッシュ値
  */
 struct RollingHash {

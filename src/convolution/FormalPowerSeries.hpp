@@ -7,8 +7,8 @@
 /**
  * @brief FormalPowerSeries
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/convolution/FormalPowerSeries.hpp
- * @date 2026-12-22 22:51 (JST)
- * @commit ed64c9c
+ * @date 2026-12-22 23:31 (JST)
+ * @commit ebec1e7
  */
 template <class Mint = ModInt<998244353>> struct FormalPowerSeries : std::vector<Mint> {
     using Base = std::vector<Mint>;
