@@ -2,6 +2,8 @@
   "verify/convolution/convolution998244353.test.cpp": "2026-12-20 16:57:45 +0000",
   "verify/convolution/unit_test.test.cpp": "2026-12-20 16:57:45 +0000",
   "verify/data-structure/area_of_union_of_rectangles.test.cpp": "2026-12-21 17:20:18 +0000",
+  "verify/data-structure/associative_array.test.cpp": "2026-12-22 00:58:34 +0000",
+  "verify/data-structure/hash_map.test.cpp": "2026-12-22 00:58:34 +0000",
   "verify/data-structure/interval_set.test.cpp": "2026-12-20 16:57:45 +0000",
   "verify/data-structure/prefix_sum_multiset.test.cpp": "2026-12-20 16:57:45 +0000",
   "verify/data-structure/range.test.cpp": "2026-12-21 17:20:18 +0000",
