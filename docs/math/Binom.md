@@ -3,7 +3,7 @@ title: "Binom"
 documentation_of: //src/math/Binom.hpp
 ---
 
-法 $P$ での組合せと順列を求めます。
+組合せと順列の個数を素数 $P$ で割った余りを求めます。合成数を法とする場合や $n \ge P$ の場合は [BinomArbitraryMod](BinomArbitraryMod.hpp.html)、二項係数の累積和をオンラインで求める場合は [BinomPrefixSum](BinomPrefixSum.hpp.html) を使えます。
 
 ## コンストラクタ
 

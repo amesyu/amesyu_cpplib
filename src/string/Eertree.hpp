@@ -1,6 +1,7 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
+#include "CharTransitions.hpp"
 
 /**
  * @brief Eertree
@@ -11,12 +12,13 @@
 struct Eertree {
     struct Node {
         int len, link, occ = 0;
-        std::map<char, int> next{};
+        CharTransitions next{};
     };
 
     Eertree() : nodes{{-1, 0}, {0, 0}} {}
 
     explicit Eertree(std::string_view s) : Eertree() {
+        text.reserve(s.size());
         for (char c : s) add(c);
     }
 
@@ -24,13 +26,13 @@ struct Eertree {
     int add(char c) {
         text.push_back(c);
         int v = extendable(last, c);
-        if (!nodes[v].next.count(c)) {
+        auto [target, inserted] = nodes[v].next.insert(c, int(nodes.size()));
+        if (inserted) {
             int len = nodes[v].len + 2;
             int link = len == 1 ? 1 : nodes[extendable(nodes[v].link, c)].next.at(c);
-            nodes[v].next[c] = nodes.size();
             nodes.push_back({len, link});
         }
-        last = nodes[v].next.at(c);
+        last = target;
         ++nodes[last].occ;
         return last;
     }

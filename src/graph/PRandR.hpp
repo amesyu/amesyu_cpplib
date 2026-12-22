@@ -150,6 +150,10 @@ std::vector<std::vector<T>> pruned_report_and_run(
         if (!progress) break;
     }
 
+    head.clear();
+    next.clear();
+    cursor.clear();
+    candidates.clear();
     std::vector dist(n, std::vector<T>(n, inf));
     const bool has_cycle = std::ranges::any_of(bad, std::identity{});
     for (int s = 0; s < n; ++s) {

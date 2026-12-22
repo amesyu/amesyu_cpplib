@@ -1,8 +1,7 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
-#include "../graph/GraphTemplate.hpp"
-#include "../segment-tree/DisjointSparseTable.hpp"
+#include "EulerTour.hpp"
 
 /**
  * @brief LowestCommonAncestor
@@ -11,47 +10,34 @@
  * @commit 2171c7a
  * @note 構築 O(N log N), クエリ O(1)
  */
-namespace lca_internal {
-struct DepthMin {
-    using S = std::pair<int, int>;
-    static S op(S a, S b) { return std::min(a, b); }
-    static S e() { return {INT_MAX, -1}; }
-};
-}  // namespace lca_internal
-
 struct LowestCommonAncestor {
 public:
-	LowestCommonAncestor(const Tree& tree, int root = 0)
-		: n(tree.size()), in(n, -1), parent(n, -1), depth(n, 0) {
-		assert(0 <= root && root < n);
-		std::vector<lca_internal::DepthMin::S> tour;
-		tour.reserve(2 * n);
-		std::vector<int> it(n, 0), st;
-		st.push_back(root);
-		in[root] = 0;
-		tour.emplace_back(0, root);
-		while (!st.empty()) {
-			int v = st.back();
-			if (it[v] < (int)tree[v].size()) {
-				int u = tree[v][it[v]++];
-				if (u == parent[v]) continue;
-				parent[u] = v;
-				depth[u] = depth[v] + 1;
-				in[u] = tour.size();
-				tour.emplace_back(depth[u], u);
-				st.push_back(u);
-			} else {
-				st.pop_back();
-				if (!st.empty()) tour.emplace_back(depth[st.back()], st.back());
-			}
+	LowestCommonAncestor(const Tree& tree, int root = 0) : n(tree.size()) {
+		EulerTour tour(tree, root);
+		parent = std::move(tour.parent);
+		depth = std::move(tour.depth);
+		order = std::move(tour.order);
+		in = std::move(tour.in);
+		table.emplace_back(n - 1);
+		for (int index = 1; index < n; ++index)
+			table[0][index - 1] = in[parent[order[index]]];
+		for (int vertex = 0; vertex < n; ++vertex)
+			in[vertex] = 2LL * in[vertex] - depth[vertex];
+		for (int half = 1; half <= (n - 1) / 2; half *= 2) {
+			auto& row = table.emplace_back(n - 2 * half);
+			const auto& prev = table[table.size() - 2];
+			for (int index = 0; index < int(row.size()); ++index)
+				row[index] = std::min(prev[index], prev[index + half]);
 		}
-		assert(*std::min_element(in.begin(), in.end()) != -1);
-		dst = DisjointSparseTable<lca_internal::DepthMin>(tour);
 	}
 	int get(int u, int v) const {
 		assert(0 <= u && u < n && 0 <= v && v < n);
-		int l = std::min(in[u], in[v]), r = std::max(in[u], in[v]);
-		return dst.prod(l, r + 1).second;
+		if (u == v) return u;
+		int left = preorder(u), right = preorder(v);
+		if (left > right) std::swap(left, right);
+		int level = std::bit_width(unsigned(right - left)) - 1;
+		const auto& row = table[level];
+		return order[std::min(row[left], row[right - (1 << level)])];
 	}
 	int dist(int u, int v) const {
 		return depth[u] + depth[v] - 2 * depth[get(u, v)];
@@ -59,5 +45,7 @@ public:
 	int n;
 	std::vector<int> in, parent, depth;
 private:
-	DisjointSparseTable<lca_internal::DepthMin> dst;
+	std::vector<int> order;
+	std::vector<std::vector<int>> table;
+	int preorder(int vertex) const { return (unsigned(in[vertex]) + depth[vertex]) / 2; }
 };

@@ -42,3 +42,6 @@ private:
         }
     }
 };
+
+template<class T, class... Options>
+using ExtPriorityQueue = ExPriorityQueue<T, Options...>;

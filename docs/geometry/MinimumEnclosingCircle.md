@@ -20,8 +20,7 @@ Circle minimum_enclosing_circle(const std::vector<Point>& points)
 
 **計算量**
 
-- 点数を $N$ として $\Theta(N^3)$ 時間
-- expected $\Theta(N)$ 時間
+- 最悪 $O(N^3)$ 時間、expected $\Theta(N)$ 時間
 - $\Theta(N)$ 追加空間
 
 ## 使用例

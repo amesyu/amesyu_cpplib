@@ -3,7 +3,7 @@ title: "ExtPriorityQueue"
 documentation_of: //src/data-structure/ExtPriorityQueue.hpp
 ---
 
-`ExPriorityQueue<T> q` は任意の値を削除できる優先度付きキューです。挿入回数を $N$、比較 1 回の時間の上限を $C$ とします。
+`ExtPriorityQueue<T> q` は任意の値を削除できる優先度付きキューです。従来の名前 `ExPriorityQueue<T>` でも使えます。挿入回数を $N$、比較 1 回の時間の上限を $C$ とします。
 
 ## push, erase
 
@@ -45,7 +45,7 @@ void q.pop()
 #include "src/data-structure/ExtPriorityQueue.hpp"
 
 int main() {
-    ExPriorityQueue<int> q;
+    ExtPriorityQueue<int> q;
     q.push(2);
     q.push(7);
     q.erase(7);

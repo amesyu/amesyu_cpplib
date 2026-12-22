@@ -84,7 +84,7 @@ struct HeavyLightDecomposition {
   std::pair<int, int> idx(int i) const { return std::make_pair(down[i], up[i]); }
 
   template <typename F>
-  void path_query(int u, int v, bool vertex, const F& f) {
+  void path_query(int u, int v, bool vertex, const F& f) const {
     int l = lca(u, v);
     for (auto&& [a, b] : ascend(u, l)) {
       int s = a + 1, t = b;
@@ -98,7 +98,7 @@ struct HeavyLightDecomposition {
   }
 
   template <typename F>
-  void path_noncommutative_query(int u, int v, bool vertex, const F& f) {
+  void path_noncommutative_query(int u, int v, bool vertex, const F& f) const {
     int l = lca(u, v);
     for (auto&& [a, b] : ascend(u, l)) f(a + 1, b);
     if (vertex) f(down[l], down[l] + 1);
@@ -106,11 +106,11 @@ struct HeavyLightDecomposition {
   }
 
   template <typename F>
-  void subtree_query(int u, bool vertex, const F& f) {
+  void subtree_query(int u, bool vertex, const F& f) const {
     f(down[u] + int(!vertex), up[u]);
   }
 
-  int lca(int a, int b) {
+  int lca(int a, int b) const {
     while (nxt[a] != nxt[b]) {
       if (down[a] < down[b]) std::swap(a, b);
       a = par[nxt[a]];
@@ -118,5 +118,5 @@ struct HeavyLightDecomposition {
     return depth[a] < depth[b] ? a : b;
   }
 
-  int dist(int a, int b) { return depth[a] + depth[b] - depth[lca(a, b)] * 2; }
+  int dist(int a, int b) const { return depth[a] + depth[b] - depth[lca(a, b)] * 2; }
 };

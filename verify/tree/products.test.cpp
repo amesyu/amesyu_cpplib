@@ -7,6 +7,7 @@
 #include "../../src/tree/PathSum.hpp"
 #include "../../src/tree/FrequencyTableOfTreeDistance.hpp"
 #include "../../src/tree/AuxiliaryTree.hpp"
+#include "../../src/tree/LowestCommonAncestor.hpp"
 using namespace std;
 
 using Sum = monoid::Sum<long long>;
@@ -36,6 +37,48 @@ struct DP {
         return {a.first * b.first % mod, (a.first * b.second + a.second) % mod};
     }
 };
+
+void test_lca() {
+    mt19937 random(36);
+    for (int size : {1, 2, 3, 7, 8, 9, 31, 32, 33, 65}) {
+        for (int shape = 0; shape < 3; ++shape) {
+            Tree graph(size);
+            for (int vertex = 1; vertex < size; ++vertex) {
+                int parent = shape == 0 ? vertex - 1 : shape == 1 ? 0 : int(random() % vertex);
+                graph.add_undirected_edge(parent, vertex);
+            }
+            for (int root : {0, size / 2, size - 1}) {
+                LowestCommonAncestor lca(graph, root);
+                int time = 0;
+                auto check_order = [&](auto&& self, int vertex, int parent, int depth) -> void {
+                    assert(lca.in[vertex] == time);
+                    assert(lca.parent[vertex] == parent && lca.depth[vertex] == depth);
+                    for (int child : graph[vertex]) {
+                        if (child == parent) continue;
+                        ++time;
+                        self(self, child, vertex, depth + 1);
+                        ++time;
+                    }
+                };
+                check_order(check_order, root, -1, 0);
+                for (int from = 0; from < size; ++from) {
+                    vector<int> steps(size, -1);
+                    for (int vertex = from, distance = 0; vertex != -1; vertex = lca.parent[vertex])
+                        steps[vertex] = distance++;
+                    for (int to = 0; to < size; ++to) {
+                        int ancestor = to, distance = 0;
+                        while (steps[ancestor] < 0) {
+                            ancestor = lca.parent[ancestor];
+                            ++distance;
+                        }
+                        assert(lca.get(from, to) == ancestor);
+                        assert(lca.dist(from, to) == distance + steps[ancestor]);
+                    }
+                }
+            }
+        }
+    }
+}
 
 void test() {
     assert(frequency_table_of_tree_distance(Tree(0)).empty());
@@ -127,6 +170,7 @@ void test() {
 }
 
 int main() {
+    test_lca();
     test();
     long long a, b;
     cin >> a >> b;

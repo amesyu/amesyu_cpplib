@@ -23,8 +23,7 @@ ExFenwickTree<T> bit(int N)
 
 **計算量**
 
-- 長さ指定は $\Theta(N)$、配列指定は $\Theta(N\log N)$ 時間
-- $\Theta(N)$ 空間
+- 長さ指定・配列指定ともに $\Theta(N)$ 時間、$\Theta(N)$ 空間
 
 ## add, set
 

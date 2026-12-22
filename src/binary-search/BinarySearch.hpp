@@ -8,7 +8,9 @@
  * @date 2026-12-21 15:21 (JST)
  * @commit 744150c
  */
-template <std::integral T, class F> T binary_search(T ok, T ng, const F& f) {
+template <std::integral T, class F>
+    requires (!std::same_as<std::remove_cv_t<T>, bool>)
+T binary_search(T ok, T ng, const F& f) {
     while (true) {
         T mid = std::midpoint(ok, ng);
         if (mid == ok) return ok;
@@ -16,7 +18,9 @@ template <std::integral T, class F> T binary_search(T ok, T ng, const F& f) {
     }
 }
 
-template <std::integral T, class F> T max_right(T l, T r, F f) {
+template <std::integral T, class F>
+    requires (!std::same_as<std::remove_cv_t<T>, bool>)
+T max_right(T l, T r, F f) {
     assert(l <= r && f(l));
     while (l < r) {
         T mid = std::midpoint(r, l);

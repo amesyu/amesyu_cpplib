@@ -15,8 +15,11 @@ public:
     FenwickTree() : FenwickTree(0) {}
     FenwickTree(int n) : _n(n), v(n, T(0)) {}
     template<class U>
-    FenwickTree(const std::vector<U>& a) : FenwickTree((int)a.size()) {
-        for (int i = 0; i < _n; ++i) add(i, a[i]);
+    FenwickTree(const std::vector<U>& a) : _n(int(a.size())), v(a.begin(), a.end()) {
+        for (int index = 0; index < _n; ++index) {
+            int parent = index | (index + 1);
+            if (parent < _n) v[parent] += v[index];
+        }
     }
 
     // a[i] += x

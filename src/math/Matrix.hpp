@@ -76,13 +76,13 @@ struct Matrix {
 
     Matrix pow(long long k) const {
         assert(height() == w && k >= 0);
-        Matrix r = identity(w), base = *this;
-        while (k) {
-            if (k & 1) r = r * base;
-            k >>= 1;
-            if (k) base = base * base;
+        if (k == 0) return identity(w);
+        Matrix result = *this;
+        for (auto bit = std::bit_floor(static_cast<unsigned long long>(k)) >> 1; bit; bit >>= 1) {
+            result = result * result;
+            if (k & bit) result = result * (*this);
         }
-        return r;
+        return result;
     }
 
   private:

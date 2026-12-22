@@ -3,7 +3,23 @@ title: "Eratosthenes"
 documentation_of: //src/math/Eratosthenes.hpp
 ---
 
-エラトステネスの篩で素数を列挙します。
+エラトステネスの篩で素数を列挙します。最小素因数も必要なら `Eratosthenes`、素数列だけなら `enumerate_primes`、大きな整数の近くの狭い区間だけを調べるなら [SegmentedSieve](SegmentedSieve.hpp.html) を使えます。
+
+## enumerate_primes
+
+```cpp
+std::vector<int> enumerate_primes(int N)
+```
+
+$N$ 以下の素数を昇順に返します。$N < 2$ なら空列です。奇数が合成数かどうかだけをビット列で管理し、最小素因数の表は作りません。
+
+**制約**
+
+- $0 \le N \le 2^{31}-1$
+
+**計算量**
+
+- $O(N\log\log N)$ 時間、出力を除き $O(N)$ ビット
 
 ## コンストラクタ
 
@@ -65,5 +81,6 @@ int main() {
     Eratosthenes sieve(100);
     assert(sieve.isPrime(97));
     assert((sieve.get(12) == std::vector<int>{2, 2, 3}));
+    assert(enumerate_primes(100) == sieve.primes());
 }
 ```

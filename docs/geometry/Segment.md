@@ -12,7 +12,7 @@ bool s.contains(Point p)
 Real distance(Segment s, Point p)
 ```
 
-`contains` は点が線分上にあるか、`distance` は線分と点の最短距離を返します。線分どうしの距離には [Intersection](Intersection.hpp.html) も読み込みます。
+`contains` は点が線分上にあるかどうかを、`distance` は線分と点の最短距離を返します。線分どうしの最短距離を求める関数は [Intersection](Intersection.hpp.html) で定義しています。
 
 ## 使用例
 

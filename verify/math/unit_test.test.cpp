@@ -8,6 +8,7 @@
 #include "../../src/math/Eratosthenes.hpp"
 #include "../../src/math/Math.hpp"
 #include "../../src/math/Binom.hpp"
+#include "../../src/math/FloorSum.hpp"
 
 void test_crt() {
     assert(ChineseRem({}, {}) == std::make_pair(0LL, 1LL));
@@ -95,6 +96,22 @@ void test_factorize() {
     }
 }
 
+void test_floor_sum() {
+    assert(floor_sum<long long>(1LL << 31, 1, 3, 0) == 3 * (1LL << 30) * ((1LL << 31) - 1));
+    assert(floor_sum<long long>(1LL << 32, 1, 1, 0) == (1LL << 31) * ((1LL << 32) - 1));
+    assert(floor_sum<long long>(LLONG_MAX, LLONG_MAX, 1, LLONG_MAX - 1) == LLONG_MAX - 1);
+    assert(floor_sum<unsigned long long>(3, ULLONG_MAX, ULLONG_MAX - 1, ULLONG_MAX - 1) == 3);
+    std::mt19937 random(108);
+    for (int trial = 0; trial < 2000; ++trial) {
+        int count = random() % 100, divisor = random() % 100 + 1;
+        int slope = random() % 200, offset = random() % 200;
+        int expected = 0;
+        for (int index = 0; index < count; ++index)
+            expected += (slope * index + offset) / divisor;
+        assert(floor_sum(count, divisor, slope, offset) == expected);
+    }
+}
+
 void test_math() {
     for (long long p : {998244353LL, 1000000007LL, 2147483629LL, 2147483647LL}) {
         Binom b(100, p);
@@ -139,6 +156,7 @@ void test_sieve() {
 }
 
 int main() {
+    test_floor_sum();
     test_math();
     test_sieve();
     test_crt();

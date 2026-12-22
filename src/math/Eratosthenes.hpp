@@ -46,3 +46,18 @@ private:
     int n_;
     std::vector<int> lpf, primes_;
 };
+
+inline std::vector<int> enumerate_primes(int limit) {
+    assert(limit >= 0);
+    if (limit < 2) return {};
+    std::vector<bool> composite(limit / 2 + 1);
+    for (int prime = 3; 1LL * prime * prime <= limit; prime += 2) {
+        if (composite[prime / 2]) continue;
+        for (long long multiple = 1LL * prime * prime; multiple <= limit; multiple += 2 * prime)
+            composite[multiple / 2] = true;
+    }
+    std::vector<int> primes{2};
+    for (long long value = 3; value <= limit; value += 2)
+        if (!composite[value / 2]) primes.push_back(int(value));
+    return primes;
+}

@@ -8,9 +8,61 @@
 #include "../../src/technique/TwoPointers.hpp"
 #include "../../src/technique/SlidingWindow.hpp"
 #include "../../src/technique/InclusionExclusion.hpp"
+#include "../../src/technique/Inversion.hpp"
+#include "../../src/technique/LIS.hpp"
 #include "../../src/random/GraphGenerator.hpp"
 #include "../../src/interactive/InteractiveJudge.hpp"
 using namespace std;
+
+template<class T>
+concept HasBinarySearch = requires(T value) { ::binary_search(value, value, std::identity{}); };
+template<class T>
+concept HasMaxRight = requires(T value) { ::max_right(value, value, std::identity{}); };
+static_assert(HasBinarySearch<int> && !HasBinarySearch<bool>);
+static_assert(HasMaxRight<int> && !HasMaxRight<bool>);
+
+void test_sequences() {
+    mt19937 random(2026);
+    assert(inversion("baba") == 3 && lis("abba", false).size() == 3);
+    char buffer[] = "abba\0z";
+    char* text = buffer;
+    const char* view = buffer;
+    assert(inversion(buffer) == 2 && inversion(text) == 2 && inversion(view) == 2);
+    assert(lis(buffer).size() == 2 && lis(text, false).size() == 3 && lis(view).size() == 2);
+    for (int trial = 0; trial < 500; ++trial) {
+        int size = random() % 50;
+        vector<int> values(size);
+        for (int& value : values) value = int(random() % 11) - 5;
+        long long count = 0;
+        for (int left = 0; left < size; ++left)
+            for (int right = left + 1; right < size; ++right)
+                count += values[left] > values[right];
+        assert(inversion(values) == count);
+        for (bool strict : {true, false}) {
+            auto increasing = [&](int left, int right) {
+                return strict ? values[left] < values[right] : values[left] <= values[right];
+            };
+            vector<int> lengths(size, 1);
+            int best = 0;
+            for (int right = 0; right < size; ++right) {
+                for (int left = 0; left < right; ++left)
+                    if (increasing(left, right)) lengths[right] = max(lengths[right], lengths[left] + 1);
+                best = max(best, lengths[right]);
+            }
+            auto indices = lis(values, strict);
+            assert(int(indices.size()) == best);
+            int previous = -1;
+            for (int index : indices) {
+                assert(previous < index && index < size);
+                assert(previous < 0 || increasing(previous, index));
+                previous = index;
+            }
+        }
+    }
+    vector<int> descending(100000);
+    iota(descending.rbegin(), descending.rend(), 0);
+    assert(inversion(descending) == 4999950000LL);
+}
 
 void test() {
     assert(binary_search(INT_MIN, INT_MAX, [](int x) { return x < 42; }) == 41);
@@ -81,6 +133,7 @@ void test() {
 }
 
 int main() {
+    test_sequences();
     test();
     long long a, b;
     cin >> a >> b;

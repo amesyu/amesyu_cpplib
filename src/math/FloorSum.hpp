@@ -11,21 +11,24 @@
  */
 template<class T>
 T floor_sum(T n, T m, T a, T b) {
+    using Wide = std::conditional_t<(sizeof(T) <= 8), __uint128_t, T>;
     T res = 0;
-    if (a >= m) {
-        res += (n - 1) * n * (a / m) / 2;
-        a %= m;
+    while (n > 0) {
+        if (a >= m) {
+            T pairs = n % 2 == 0 ? n / 2 * (n - 1) : n * ((n - 1) / 2);
+            res += pairs * (a / m);
+            a %= m;
+        }
+        if (b >= m) {
+            res += n * (b / m);
+            b %= m;
+        }
+        Wide top = Wide(a) * n + b;
+        if (top < Wide(m)) break;
+        n = T(top / m);
+        b = T(top % m);
+        std::swap(a, m);
     }
-    if (b >= m) {
-        res += n * (b / m);
-        b %= m;
-    }
-    T y_max = (a * n + b) / m;
-    if (y_max == 0) return res;
-
-    T x_max = m * y_max - b;
-    res += (n - (x_max + a - 1) / a) * y_max;
-    res += floor_sum(y_max, a, m, (a - x_max % a) % a);
     return res;
 }
 

@@ -13,21 +13,23 @@ LowestCommonAncestor lca(const Tree& tree, int root = 0)
 
 `root` を根とする木で最小共通祖先を前計算します。
 
+`parent[v]` は親の頂点番号 (根では -1)、`depth[v]` は根からの辺数です。`in[v]` は従来と同じく、辺を往復するオイラーツアーで頂点 $v$ を最初に訪れる位置を 0 始まりで表します。
+
 **制約**
 
-- $1 \le N$
+- $1 \le N \le 10^8$
 - $0 \le \mathrm{root} < N$
 - 入力は頂点番号が $0$ から $N-1$ までの木
 
 **計算量**
 
-- 時間・空間ともに $\Theta(N\log N)$
+- 時間・空間ともに $\Theta(N\log(N+1))$
 
 ## get, dist
 
 ```cpp
-int lca.get(int u, int v)
-int lca.dist(int u, int v)
+int lca.get(int u, int v) const
+int lca.dist(int u, int v) const
 ```
 
 最小共通祖先とパスの辺数をそれぞれ返します。
@@ -39,6 +41,12 @@ int lca.dist(int u, int v)
 **計算量**
 
 - $\Theta(1)$ 時間
+
+## 仕組み
+
+DFS で頂点を初めて訪れる順に $0$ から番号を付けます。頂点 $v$ の番号は $(\mathrm{in}[v]+\mathrm{depth}[v])/2$ です。根を除く各頂点について、その親の DFS 番号を訪問順に並べた長さ $N-1$ の列を作ります。
+
+異なる 2 頂点の DFS 番号を $l < r$ とすると、この列の半開区間 $[l,r)$ の最小値が最小共通祖先の DFS 番号です。最小値は区間が重なっても変わらないので、Sparse Table に整数だけを保存し、2 区間の最小値から答えを求めます。
 
 ## 使用例
 

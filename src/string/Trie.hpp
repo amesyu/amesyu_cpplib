@@ -1,6 +1,7 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
+#include "CharTransitions.hpp"
 
 /**
  * @brief Trie
@@ -13,13 +14,9 @@ struct Trie {
         int v = 0;
         ++nodes[v].pass;
         for (char c : s) {
-            int u = next(v, c);
-            if (u < 0) {
-                u = nodes.size();
-                nodes[v].child[c] = u;
-                nodes.emplace_back();
-            }
-            v = u;
+            auto [child, inserted] = nodes[v].child.insert(c, int(nodes.size()));
+            if (inserted) nodes.emplace_back();
+            v = child;
             ++nodes[v].pass;
         }
         ++nodes[v].end;
@@ -49,7 +46,7 @@ struct Trie {
 
   protected:
     struct Node {
-        std::map<char, int> child;
+        CharTransitions child;
         int pass = 0, end = 0;
     };
 

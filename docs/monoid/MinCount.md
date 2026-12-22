@@ -3,11 +3,11 @@ title: "MinCount"
 documentation_of: //src/monoid/MinCount.hpp
 ---
 
-`MinCount<T, Count>::S` は最小値とその値を取る要素の重みの総和を持ちます。`{値}` と書くと重みは 1 です。`{値, 長さ}` とすると、最小値を取る区間の長さを合算できます。
+`monoid::MinCount<T, Count>::S` は最小値とその値を取る要素の重みの総和を持ちます。`{値}` と書くと重みは 1 です。`{値, 長さ}` とすると、最小値を取る区間の長さを合算できます。
 
 `op` は小さい側を採用し、同値なら重みを足します。`e()` は重み 0 の単位元です。`mapping` は最小値にだけ加算し、単位元は変えません。
 
-`MinCount<T, Count>` は `monoid::LazyMonoid` を満たすため、通常版と永続版のどちらの遅延セグメント木にも渡せます。
+`monoid::MinCount<T, Count>` は `monoid::LazyMonoid` を満たすため、通常版と永続版のどちらの遅延セグメント木にも渡せます。従来の名前 `MinCount<T, Count>` でも使えます。
 
 **制約**
 
@@ -20,7 +20,7 @@ documentation_of: //src/monoid/MinCount.hpp
 #include "src/monoid/MinCount.hpp"
 #include "src/segment-tree/LazySegmentTree.hpp"
 
-using M = MinCount<long long>;
+using M = monoid::MinCount<long long>;
 
 int main() {
     std::vector<M::S> a{ {3}, {1}, {2}};

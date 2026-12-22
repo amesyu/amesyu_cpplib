@@ -18,3 +18,7 @@ template <class T = int, class Count = int> struct MinCount {
     static F composition(F f, F g) { return f + g; }
     static F id() { return 0; }
 };
+
+namespace monoid {
+using ::MinCount;
+}

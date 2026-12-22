@@ -6,11 +6,16 @@
 
 int main() {
     std::mt19937 rng(7);
+    assert(FenwickTree<long long>(std::vector<int>{}).get(0) == 0);
     for (int it = 0; it < 200; ++it) {
         int n = rng() % 50 + 1;
         ExFenwickTree<long long> ex(n);
-        FenwickTree<long long> fw(n);
-        std::vector<long long> a(n, 0), b(n, 0);
+        std::vector<int> initial(n);
+        for (int& value : initial) value = int(rng() % 2001) - 1000;
+        FenwickTree<long long> fw(initial);
+        std::vector<long long> a(n, 0), b(initial.begin(), initial.end());
+        for (int end = 0; end <= n; ++end)
+            assert(fw.get(end) == std::accumulate(b.begin(), b.begin() + end, 0LL));
         for (int q = 0; q < 200; ++q) {
             int l = rng() % (n + 1), r = rng() % (n + 1);
             if (l > r) std::swap(l, r);

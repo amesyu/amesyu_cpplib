@@ -12,9 +12,12 @@
 - [x]: BinaryTrie — `BinaryTrie.hpp`
 
 ## Graph (`src/graph/`)
+- [x]: OnlineDynamicConnectivity, OfflineDynamicConnectivity — `OnlineDynamicConnectivity.hpp`, `OfflineDynamicConnectivity.hpp`
 - [v]: GraphTemplate — `GraphTemplate.hpp`
 - [v]: SCC — `SCC.hpp`
 - [v]: TwoSAT — `TwoSAT.hpp`
+- [x]: DifferenceConstraints (牛ゲー) — `DifferenceConstraints.hpp`
+- [x]: BipartiteMatching — `BipartiteMatching.hpp`
 - [x]: PRandR — `PRandR.hpp`
 
 ## Tree (`src/tree/`)
@@ -38,8 +41,10 @@
 ## Math (`src/math/`)
 - [v]: ModInt — `ModInt.hpp`
 - [v]: Binom — `Binom.hpp`
+- [x]: BinomArbitraryMod, BinomPrefixSum — `BinomArbitraryMod.hpp`, `BinomPrefixSum.hpp`
 - [v]: FloorSum — `FloorSum.hpp`
 - [v]: Eratosthenes — `Eratosthenes.hpp`
+- [x]: SegmentedSieve — `SegmentedSieve.hpp`
 - [v]: Math — `Math.hpp`
 - [x]: EulerPhi — `EulerPhi.hpp`
 - [x]: PrimeCount — `PrimeCount.hpp`
@@ -52,11 +57,14 @@
 
 ## String (`src/string/`)
 - [v]: RollingHash — `RollingHash.hpp`
+- [x]: RollingHashMonoid, RollingHashPrefix — `RollingHashMonoid.hpp`
 - [x]: ZAlgorithm — `ZAlgorithm.hpp`
+- [x]: PrefixFunction — `PrefixFunction.hpp`
 - [x]: Manacher — `Manacher.hpp`
 - [x]: SuffixArray — `SuffixArray.hpp`
 - [x]: AhoCorasick — `AhoCorasick.hpp`
 - [x]: Trie — `Trie.hpp`
+- [x]: CharTransitions — `CharTransitions.hpp`
 - [x]: WildcardPatternMatching — `WildcardPatternMatching.hpp`
 - [x]: Eertree — `Eertree.hpp`
 - [v]: RunLengthEncoding — `RunLengthEncoding.hpp` (ランダムテストのみ)
@@ -131,6 +139,7 @@
 - [x]: Intersection — `Intersection.hpp`
 
 ## Techniques (`src/technique/`)
+- [x]: Inversion, LIS — `Inversion.hpp`, `LIS.hpp`
 - [x]: TwoPointers — `TwoPointers.hpp`
 - [x]: SlidingWindow — `SlidingWindow.hpp`
 - [x]: InclusionExclusion — `InclusionExclusion.hpp`

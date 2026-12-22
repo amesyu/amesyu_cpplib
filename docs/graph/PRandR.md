@@ -35,6 +35,8 @@ std::vector<std::vector<T>> pruned_report_and_run(const WeightedGraph<T>& g, T i
 - $\Theta(N(N+M))$ 時間
 - $\Theta(N^2+M)$ 空間
 
+整数の辺重みを使い、`Path` が 32 バイト、`int` が 4 バイトの環境では、経路の表と 2 つの索引表だけで約 $40N^2$ バイト (例: $N=3000$ で約 360 MB) を使います。このほかに確定順や候補の保存領域が必要です。距離の表を作る前に、索引表と候補の保存領域を解放します。
+
 ## 使用例
 
 ```cpp

@@ -22,6 +22,8 @@ documentation_of: //src/monoid/Monoid.hpp
 
 区間加算で最小値とその出現回数を求める場合は [MinCount](./MinCount.hpp.html) を使えます。
 
+文字列の連結には [RollingHashMonoid](../string/RollingHashMonoid.hpp.html) を使えます。`segtree<RollingHashMonoid>` の区間積は、左から順に連結した文字列のハッシュ値と長さを保持します。
+
 ## monoid::Monoid
 
 | 必要な型・式 | 要件 |

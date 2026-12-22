@@ -2,6 +2,7 @@
 #include <cassert>
 #include <bits/stdc++.h>
 #include "Convolution.hpp"
+#include "Convolution998244353.hpp"
 
 /**
  * @brief FormalPowerSeries
@@ -49,7 +50,13 @@ template <class Mint = ModInt<998244353>> struct FormalPowerSeries : std::vector
 
     friend FPS operator*(FPS a, Mint c) { return a *= c; }
 
-    friend FPS operator*(const FPS& a, const FPS& b) { return convolution<Mint>(a, b); }
+    friend FPS operator*(const FPS& a, const FPS& b) {
+        if constexpr (std::same_as<Mint, ModInt<998244353>>) {
+            if (a.size() + b.size() <= (1u << 23) + 1)
+                return convolution998244353<Mint>(a, b);
+        }
+        return convolution<Mint>(a, b);
+    }
 
     FPS diff() const {
         FPS a(size() ? size() - 1 : 0);
@@ -119,23 +126,26 @@ template <class Mint = ModInt<998244353>> struct FormalPowerSeries : std::vector
         return ans;
     }
 
-    // 平方根が存在しなければ空列. 末尾の未定係数は 0.
     FPS sqrt(int n = -1) const {
         if (n < 0) n = size();
+        if (!n) return {};
         int d = 0;
-        while (d < n && d < int(size()) && (*this)[d] == Mint(0)) ++d;
-        if (d == n || d == int(size())) return FPS(n);
+        while (d < int(size()) && (*this)[d] == Mint(0)) ++d;
+        int shift = d / 2;
+        if (d == int(size()) || shift >= n) return FPS(n);
         if (d % 2) return {};
         auto root = mod_sqrt((*this)[d]);
         if (!root) return {};
-        FPS f(this->begin() + d, this->end()), g{*root};
+        int terms = n - shift;
+        auto first = this->begin() + d;
+        FPS f(first, first + std::min(terms, int(size()) - d)), g{*root};
         Mint half = Mint(2).inv();
-        for (int m = 1; m < n - d; m *= 2) {
-            int k = std::min(2 * m, n - d);
+        for (int m = 1; m < terms; m *= 2) {
+            int k = std::min(2 * m, terms);
             g = (g + (f.pre(k) * g.inv(k)).pre(k)) * half;
         }
         FPS ans(n);
-        std::copy(g.begin(), g.end(), ans.begin() + d / 2);
+        std::copy(g.begin(), g.end(), ans.begin() + shift);
         return ans;
     }
 

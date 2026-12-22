@@ -37,6 +37,23 @@ void test() {
     mt19937 rng(12);
     using Mint = ModInt<998244353>;
     using FPS = FormalPowerSeries<Mint>;
+    using OtherFPS = FormalPowerSeries<ModInt<17>>;
+    assert((OtherFPS{3, 4} * OtherFPS{5, 6} == OtherFPS{15, 4, 7}));
+    assert((FPS{0, 0, 1, 1}.sqrt(2) == FPS{0, 1}));
+    auto shifted = FPS{0, 0, 4, 4, 1}.sqrt(3);
+    assert((shifted == FPS{0, 2, 1} || shifted == FPS{0, -2, -1}));
+    assert((FPS{0, 0, 0, 1}.sqrt(2).empty()));
+    assert((FPS{0, 0, 0, 0, 1}.sqrt(2) == FPS{0, 0}));
+    assert(FPS{}.sqrt(3) == FPS(3));
+    assert(FPS{1}.sqrt(0).empty());
+    for (int shift = 0; shift <= 8; ++shift) {
+        FPS expected(shift + 70);
+        for (int index = shift; index < int(expected.size()); ++index) expected[index] = rng();
+        expected[shift] = 1;
+        auto square = expected * expected;
+        for (int terms : {shift, shift + 1, shift + 2, 32, 67, 100})
+            assert(square.sqrt(terms) == expected.pre(terms));
+    }
     for (int n : {1, 2, 5, 32, 69, 128, 257}) {
         FPS f(n);
         for (auto& x : f) x = rng();

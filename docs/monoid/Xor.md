@@ -3,7 +3,7 @@ title: "Xor"
 documentation_of: //src/monoid/Xor.hpp
 ---
 
-`monoid::Xor<T>` は区間 XORを求めるモノイドです。型 `T` の既定値は `long long` です。整数列のビットごとの排他的論理和を返します。単位元は 0 で、同じ値を 2 回 XOR すると打ち消し合います。
+`monoid::Xor<T>` は区間 XOR を求めるモノイドです。型 `T` の既定値は `long long` です。整数列のビットごとの排他的論理和を返します。単位元は 0 で、同じ値を 2 回 XOR すると打ち消し合います。
 
 ## 使用例
 
