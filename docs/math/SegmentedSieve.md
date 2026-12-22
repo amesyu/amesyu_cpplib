@@ -22,8 +22,8 @@ SegmentedSieve sieve(long long L, long long R)
 
 区間幅を $W=R-L$ とします。区間が狭くても、$R$ が大きいと $\sqrt{R-1}$ 以下の素数の列挙に時間とメモリが必要です。
 
-- $O((\sqrt R+W+1)\log\log(R+4))$ 時間
-- $O(\sqrt R+W+1)$ 空間
+- $O((\sqrt R+W)\log\log R)$ 時間
+- $O(\sqrt R+W)$ 空間
 
 ## isPrime, primes
 

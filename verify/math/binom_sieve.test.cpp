@@ -4,6 +4,7 @@
 using namespace std;
 
 void test_binom() {
+    static_assert(!is_constructible_v<BinomArbitraryMod, int>);
     constexpr int limit = 75;
     vector<int> moduli{256, 729, 3600, 510510, 998244353, 1000000000, INT_MAX};
     for (int modulus = 1; modulus <= 100; ++modulus) moduli.push_back(modulus);
@@ -33,7 +34,7 @@ void test_binom() {
     }
     assert(BinomPrefixSum(0).sum(0, 0) == 1);
     for (int modulus : {1, 2, 3, 8, 9, 16, 27, 125, 720720, 999983}) {
-        BinomArbitraryMod binom(modulus);
+        BinomArbitraryMod binom(LLONG_MAX, modulus);
         assert(binom.get(LLONG_MAX, 0) == 1 % modulus);
         assert(binom.get(LLONG_MAX, 1) == LLONG_MAX % modulus);
         assert(binom.get(LLONG_MAX, LLONG_MAX - 2) == LLONG_MAX % modulus * (LLONG_MAX / 2 % modulus) % modulus);

@@ -14,33 +14,46 @@
 template <class G = Graph>
 struct HeavyLightDecomposition {
  private:
-  void dfs_sz(int cur) {
-    size[cur] = 1;
-    for (auto& dst : g[cur]) {
-      if (dst == par[cur]) {
-        if (g[cur].size() >= 2 && int(dst) == int(g[cur][0]))
-          std::swap(g[cur][0], g[cur][1]);
-        else
-          continue;
-      }
-      depth[dst] = depth[cur] + 1;
-      par[dst] = cur;
-      dfs_sz(dst);
-      size[cur] += size[dst];
-      if (size[dst] > size[g[cur][0]]) {
-        std::swap(dst, g[cur][0]);
+  void build() {
+    std::vector<int> order;
+    order.reserve(g.size());
+    order.push_back(root);
+    for (int index = 0; index < int(order.size()); ++index) {
+      int vertex = order[index];
+      auto& edges = g[vertex];
+      if (edges.size() >= 2 && int(edges[0]) == par[vertex])
+        std::swap(edges[0], edges[1]);
+      for (int child : edges) {
+        if (child == par[vertex]) continue;
+        par[child] = vertex;
+        depth[child] = depth[vertex] + 1;
+        order.push_back(child);
       }
     }
-  }
+    for (int vertex : std::views::reverse(order)) {
+      size[vertex] = 1;
+      auto& edges = g[vertex];
+      for (auto& child : edges) {
+        if (child == par[vertex]) continue;
+        size[vertex] += size[child];
+        if (size[child] > size[edges[0]]) std::swap(child, edges[0]);
+      }
+    }
 
-  void dfs_hld(int cur) {
-    down[cur] = id++;
-    for (auto dst : g[cur]) {
-      if (dst == par[cur]) continue;
-      nxt[dst] = (int(dst) == int(g[cur][0]) ? nxt[cur] : int(dst));
-      dfs_hld(dst);
+    order.clear();
+    order.push_back(root);
+    while (!order.empty()) {
+      int vertex = order.back();
+      order.pop_back();
+      down[vertex] = id++;
+      up[vertex] = down[vertex] + size[vertex];
+      for (int index = int(g[vertex].size()) - 1; index >= 0; --index) {
+        int child = g[vertex][index];
+        if (child == par[vertex]) continue;
+        nxt[child] = index == 0 ? nxt[vertex] : child;
+        order.push_back(child);
+      }
     }
-    up[cur] = id;
   }
 
   // [u, v)
@@ -77,8 +90,7 @@ struct HeavyLightDecomposition {
         up(g.size(), -1),
         nxt(g.size(), root),
         par(g.size(), root) {
-    dfs_sz(root);
-    dfs_hld(root);
+    build();
   }
 
   std::pair<int, int> idx(int i) const { return std::make_pair(down[i], up[i]); }

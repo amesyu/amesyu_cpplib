@@ -11,7 +11,7 @@ documentation_of: //src/tree/HeavyLightDecomposition.hpp
 HeavyLightDecomposition<G> hld(G& g, int root = 0)
 ```
 
-隣接リストの順序を変更します。深い木では再帰スタックを十分に確保してください。
+構築時に隣接リストを並べ替え、部分木の頂点数が最大の子を先頭に置きます。構築には再帰を使わないため、深い木でもコールスタックの使用量は一定です。
 
 **制約**
 
@@ -55,7 +55,7 @@ int hld.dist(int u, int v) const
 
 **計算量**
 
-- $\Theta(\log N)$ 時間
+- $O(\log N)$ 時間
 
 ## path_query, path_noncommutative_query
 
@@ -66,7 +66,7 @@ void hld.path_noncommutative_query(int u, int v, bool vertex, const F& f) const
 
 `path_query(u, v, vertex, f)` でパスを $O(\log N)$ 個の半開区間に分解し、各区間で `f(l, r)` を呼びます。頂点には `down[v]` の位置を割り当てます。辺を扱う場合は値を子側に置き `vertex=false` を指定します。
 
-`path_noncommutative_query` では逆向きの区間は $l > r$ で渡ります。
+`path_noncommutative_query` は、逆向きの区間では $l > r$ となるように `f(l, r)` を呼びます。
 
 **制約**
 

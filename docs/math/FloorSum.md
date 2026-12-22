@@ -22,7 +22,7 @@ $\mathrm{max}(T)$ は `std::numeric_limits<T>::max()` を表します。
 
 **計算量**
 
-- $O(\log(M+1))$ 時間、$\Theta(1)$ 追加空間
+- $O(\log M)$ 時間、$\Theta(1)$ 追加空間
 
 ## 使用例
 

@@ -8,13 +8,12 @@ documentation_of: //src/math/BinomArbitraryMod.hpp
 ## コンストラクタ
 
 ```cpp
-BinomArbitraryMod binom(int M)
 BinomArbitraryMod binom(long long N, int M)
 ```
 
-第 1 形式では $n$ の上限を $N=2^{63}-1$ とします。第 2 形式では上限 $N$ を指定し、前計算する表を小さくできます。例えば $M=10^9+7$ の場合、上限を省略すると階乗と逆階乗の表だけで約 8 GB 必要です。
+`get(n, k)` に渡す $n$ の上限 $N$ と法 $M$ を指定します。$M$ を素因数分解し、各素数冪 $q=p^e$ について、$p$ の倍数を除いた階乗とその逆元を $\min(N,q-1)$ まで前計算します。
 
-$M$ を素因数分解し、各素数冪 $q=p^e$ について、$p$ の倍数を除いた階乗とその逆元を前計算します。
+法に大きな素数冪が含まれると、$N$ によっては表が非常に大きくなります。例えば $M=10^9+7$ で `N = LLONG_MAX` とすると、`int` が 4 バイトの環境では 2 つの表だけで約 8 GB 必要です。$N=200\,000$ なら約 1.6 MB で済みます。
 
 **制約**
 
@@ -25,7 +24,7 @@ $M$ を素因数分解し、各素数冪 $q=p^e$ について、$p$ の倍数を
 
 $M$ の素因数分解を $M=\prod_i p_i^{e_i}$ とし、$D=\sum_i\min(N+1,p_i^{e_i})$ とします。
 
-- $O(\sqrt M+D)$ 時間、$O(D+\log M+1)$ 空間
+- $O(\sqrt M+D)$ 時間、$O(D+\log M)$ 空間
 
 ## get
 
@@ -41,7 +40,10 @@ long long binom.get(long long n, long long k) const
 
 **計算量**
 
-- $O(1+\sum_i (1+\log_{p_i}(n+1)))$ 時間、$O(1)$ 追加空間
+$M$ の異なる素因数の個数を $\omega(M)$ とします。
+
+- $O(\omega(M)\log n)$ 時間、$O(1)$ 追加空間
+- $M=1$ または $n \le 1$ の場合は $\Theta(1)$ 時間
 - $M$ が素数かつ $0 \le n < M$ の場合は $\Theta(1)$ 時間
 
 ## 仕組み
@@ -56,7 +58,7 @@ $p$ の倍数を除いた積は、連続する $q$ 個の整数を 1 ブロッ�
 #include "src/math/BinomArbitraryMod.hpp"
 
 int main() {
-    BinomArbitraryMod small(12);
+    BinomArbitraryMod small(LLONG_MAX, 12);
     assert(small.get(10, 4) == 6);
     assert(small.get(1000000000000000000LL, 1) == 4);
 

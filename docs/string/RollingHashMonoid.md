@@ -11,12 +11,14 @@ documentation_of: //src/string/RollingHashMonoid.hpp
 
 ```cpp
 RollingHashMonoid()
-RollingHashMonoid(char symbol)
-RollingHashMonoid(std::string_view text)
+explicit RollingHashMonoid(char symbol)
+explicit RollingHashMonoid(std::string_view text)
 RollingHashMonoid(long long hash, long long length)
 ```
 
 順に、空文字列、1 文字、文字列、計算済みのハッシュ値と長さから構築します。既存の `RollingHash rh` からは `RollingHashMonoid(rh.get(l, r), r - l)` で変換できます。
+
+1 文字や文字列からの暗黙変換はできません。例えば 1 文字から構築するときは `RollingHashMonoid h('a');` と書きます。
 
 **制約**
 
@@ -26,7 +28,7 @@ RollingHashMonoid(long long hash, long long length)
 
 **計算量**
 
-- 文字列からの構築は $\Theta(N+1)$ 時間、それ以外は $\Theta(1)$ 時間
+- 文字列からの構築は $\Theta(N)$ 時間、それ以外は $\Theta(1)$ 時間
 - 各オブジェクトは `long long` 型の値を 2 個だけ保持する
 
 ## hash, size, 比較
@@ -105,12 +107,13 @@ RollingHashMonoid block.pow(long long k) const
 
 **計算量**
 
-- $O(T(d)+\log(k+1))$ 時間、$\Theta(1)$ 追加空間
+- $O(T(d)+\log k)$ 時間、$\Theta(1)$ 追加空間
+- $k \le 1$ または $d=0$ の場合は $\Theta(1)$ 時間
 
 ## RollingHashPrefix
 
 ```cpp
-RollingHashPrefix prefix(std::string_view text)
+explicit RollingHashPrefix(std::string_view text = {})
 RollingHashMonoid prefix.get(int l, int r) const
 int prefix.size() const
 ```
@@ -124,7 +127,7 @@ int prefix.size() const
 
 **計算量**
 
-- 構築は $\Theta(N+1)$ 時間、$\Theta(N+1)$ 空間
+- 構築は時間・空間ともに $\Theta(N)$
 - `get` は $O(T(r-l))$ 時間、`size` は $\Theta(1)$ 時間
 
 ## 使用例

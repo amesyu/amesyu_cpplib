@@ -68,7 +68,6 @@ class BinomArbitraryMod {
     std::vector<PrimePower> factors;
 
 public:
-    explicit BinomArbitraryMod(int modulus) : BinomArbitraryMod(LLONG_MAX, modulus) {}
     BinomArbitraryMod(long long max_n, int modulus) : limit(max_n), modulus(modulus) {
         assert(max_n >= 0 && modulus >= 1);
         int remaining = modulus;
@@ -87,6 +86,7 @@ public:
     long long get(long long row, long long column) const {
         if (column < 0 || row < column || modulus == 1) return 0;
         assert(row <= limit);
+        if (column == 0 || column == row) return 1;
         if (factors.size() == 1 && row < factors.front().prime)
             return factors.front().unit_ratio(row, column, row - column);
         long long result = 0;

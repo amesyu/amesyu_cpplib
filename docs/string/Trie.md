@@ -40,7 +40,7 @@ int t.size() const
 
 **計算量**
 
-- `find`、`count`、`prefix_count` は $O(M+1)$ 時間
+- `find`、`count`、`prefix_count` は $O(M)$ 時間
 - `size` は $\Theta(1)$ 時間
 
 ## 使用例

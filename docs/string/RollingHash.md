@@ -11,10 +11,10 @@ documentation_of: //src/string/RollingHash.hpp
 
 ```cpp
 RollingHash rh
-RollingHash rh(const std::string& s)
+RollingHash rh(std::string_view s)
 ```
 
-長さ $N$ の文字列の先頭からのハッシュ値と、基数の累乗を前計算します。引数を省略すると空文字列を扱います。
+長さ $N$ の文字列の先頭からのハッシュ値と、基数の累乗を前計算します。構築後は元の文字列を保持する必要はありません。引数を省略すると空文字列を扱います。
 
 基数は初回にランダムに選び、同じプログラムの実行中はすべてのインスタンスで共有します。別の文字列から作ったインスタンス間でも比較できますが、実行をまたいでハッシュ値を使い回すことはできません。従来の固定基数 `B1`、`B2` は廃止し、基数は `RollingHash::base()`、法は `RollingHash::MOD` で取得できます。
 

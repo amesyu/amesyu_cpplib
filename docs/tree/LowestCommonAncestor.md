@@ -23,7 +23,9 @@ LowestCommonAncestor lca(const Tree& tree, int root = 0)
 
 **計算量**
 
-- 時間・空間ともに $\Theta(N\log(N+1))$
+- 時間・空間ともに $\Theta(N\log N)$
+
+Sparse Table の第 $j$ 段には、長さ $2^j$ の区間に対応する `int` が $N-2^j$ 個あります。`int` が 4 バイトの環境では、表だけで $N=5\times 10^5$ のとき約 36 MB、$N=10^8$ のとき約 10.3 GB 必要です。入力の木や頂点ごとの配列にも別途メモリを使います。
 
 ## get, dist
 

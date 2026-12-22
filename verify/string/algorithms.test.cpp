@@ -50,6 +50,8 @@ void test_rolling_hash() {
     mt19937 random(192);
     shuffle(bytes.begin(), bytes.end(), random);
     RollingHash hash(bytes), doubled(bytes + bytes);
+    RollingHash slice(string_view(bytes).substr(1, 200));
+    assert(slice.size() == 200 && slice.get(0, 200) == hash.get(1, 201));
     for (int left = 0; left <= hash.size(); ++left) {
         long long expected = 0;
         for (int right = left; right <= hash.size(); ++right) {

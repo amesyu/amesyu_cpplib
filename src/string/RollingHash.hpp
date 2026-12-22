@@ -44,7 +44,7 @@ public:
         return value;
     }
     RollingHash() : RollingHash("") {}
-    RollingHash(const std::string& s) : n_(s.size()), prefix(n_ + 1), power(n_ + 1) {
+    RollingHash(std::string_view s) : n_(s.size()), prefix(n_ + 1), power(n_ + 1) {
         const long long radix = base();
         power[0] = 1;
         for (int index = 0; index < n_; ++index) {

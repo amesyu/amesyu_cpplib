@@ -3,7 +3,7 @@ title: "CharTransitions"
 documentation_of: //src/string/CharTransitions.hpp
 ---
 
-[Trie](Trie.hpp.html) と [Eertree](Eertree.hpp.html) で使う、文字から遷移先の節点番号への対応表です。登録済みの組だけを `char` の昇順に並べて保持します。登録数を $D$ とすると、空間は $O(D+1)$ です。
+[Trie](Trie.hpp.html) と [Eertree](Eertree.hpp.html) で使う、文字から遷移先の節点番号への対応表です。登録済みの組だけを `char` の昇順に並べて保持します。登録数を $D$ とすると、空間は $O(D)$ です。
 
 ## insert
 
@@ -15,7 +15,7 @@ std::pair<int, bool> edges.insert(char symbol, int target)
 
 **計算量**
 
-- $O(D+1)$ 時間
+- $O(D)$ 時間
 
 ## 検索・列挙
 
@@ -33,7 +33,7 @@ auto edges.lower_bound(char symbol) const
 
 **計算量**
 
-- 検索は $O(\log(D+2))$ 時間
+- 検索は $O(\log D)$ 時間
 - `size`、`empty`、`begin`、`end` は $\Theta(1)$ 時間
 
 ## 使用例

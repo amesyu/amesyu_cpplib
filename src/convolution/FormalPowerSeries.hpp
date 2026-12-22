@@ -137,12 +137,26 @@ template <class Mint = ModInt<998244353>> struct FormalPowerSeries : std::vector
         auto root = mod_sqrt((*this)[d]);
         if (!root) return {};
         int terms = n - shift;
-        auto first = this->begin() + d;
-        FPS f(first, first + std::min(terms, int(size()) - d)), g{*root};
+        FPS g{*root}, inverse{root->inv()};
         Mint half = Mint(2).inv();
         for (int m = 1; m < terms; m *= 2) {
             int k = std::min(2 * m, terms);
-            g = (g + (f.pre(k) * g.inv(k)).pre(k)) * half;
+            auto square = g * g;
+            square.resize(k);
+            FPS residual(k - m);
+            for (int index = m; index < k; ++index) {
+                Mint coefficient = index < int(size()) - d ? (*this)[d + index] : Mint(0);
+                residual[index - m] = coefficient - square[index];
+            }
+            auto correction = residual * inverse;
+            for (int index = 0; index < k - m; ++index)
+                g.push_back(correction[index] * half);
+            if (k == terms) break;
+
+            auto product = g * inverse;
+            auto excess = FPS(product.begin() + m, product.begin() + k) * inverse;
+            for (int index = 0; index < k - m; ++index)
+                inverse.push_back(-excess[index]);
         }
         FPS ans(n);
         std::copy(g.begin(), g.end(), ans.begin() + shift);

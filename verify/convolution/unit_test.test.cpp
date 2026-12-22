@@ -39,6 +39,9 @@ void test() {
     using FPS = FormalPowerSeries<Mint>;
     using OtherFPS = FormalPowerSeries<ModInt<17>>;
     assert((OtherFPS{3, 4} * OtherFPS{5, 6} == OtherFPS{15, 4, 7}));
+    OtherFPS other{4, 3, 5, 6, 2};
+    auto other_root = other.sqrt();
+    assert((other_root * other_root).pre(other.size()) == other);
     assert((FPS{0, 0, 1, 1}.sqrt(2) == FPS{0, 1}));
     auto shifted = FPS{0, 0, 4, 4, 1}.sqrt(3);
     assert((shifted == FPS{0, 2, 1} || shifted == FPS{0, -2, -1}));
@@ -47,12 +50,15 @@ void test() {
     assert(FPS{}.sqrt(3) == FPS(3));
     assert(FPS{1}.sqrt(0).empty());
     for (int shift = 0; shift <= 8; ++shift) {
-        FPS expected(shift + 70);
+        FPS expected(shift + 135);
         for (int index = shift; index < int(expected.size()); ++index) expected[index] = rng();
-        expected[shift] = 1;
+        expected[shift] = shift + 1;
         auto square = expected * expected;
-        for (int terms : {shift, shift + 1, shift + 2, 32, 67, 100})
-            assert(square.sqrt(terms) == expected.pre(terms));
+        for (int precision : {0, 1, 2, 31, 32, 33, 63, 64, 65, 127, 128, 129, 257}) {
+            int terms = shift + precision;
+            auto root = square.sqrt(terms);
+            assert(root == expected.pre(terms) || root == expected.pre(terms) * Mint(-1));
+        }
     }
     for (int n : {1, 2, 5, 32, 69, 128, 257}) {
         FPS f(n);

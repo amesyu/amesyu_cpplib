@@ -50,7 +50,7 @@ DifferenceConstraints<Cost> dc(int N = 0)
 
 - 制約の追加は amortized $O(1)$ 時間
 - `constraints` と `constraint_count` は $\Theta(1)$ 時間
-- `reserve` は現在の辺数を $M$ として $O(M+1)$ 時間
+- `reserve` は現在の辺数を $M$ として $O(M)$ 時間
 
 ## solve
 
@@ -72,7 +72,7 @@ auto result = dc.solve();
 
 **計算量**
 
-- `solve` は $O((N+1)(M+1))$ 時間、$O(N+M+1)$ 空間
+- `solve` は $O(NM)$ 時間、$O(N+M)$ 空間。$N=0$ または $M=0$ の場合は $O(N+M)$ 時間
 - `feasible`、`negative_cycle`、`values`、`value` は $\Theta(1)$ 時間
 
 ## 差の最大値・最小値
@@ -92,7 +92,7 @@ auto result = dc.solve();
 
 **計算量**
 
-- 1 回の呼び出しにつき $O(N+1+M\log(M+2))$ 時間、$O(N+M+1)$ 追加空間
+- 1 回の呼び出しにつき $O(N+M\log M)$ 時間、$O(N+M)$ 追加空間
 
 ## 使用例
 

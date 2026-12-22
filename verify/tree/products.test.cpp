@@ -8,6 +8,7 @@
 #include "../../src/tree/FrequencyTableOfTreeDistance.hpp"
 #include "../../src/tree/AuxiliaryTree.hpp"
 #include "../../src/tree/LowestCommonAncestor.hpp"
+#include "../../src/tree/HeavyLightDecomposition.hpp"
 using namespace std;
 
 using Sum = monoid::Sum<long long>;
@@ -61,7 +62,11 @@ void test_lca() {
                     }
                 };
                 check_order(check_order, root, -1, 0);
+                Tree reordered = graph;
+                const HeavyLightDecomposition hld(reordered, root);
                 for (int from = 0; from < size; ++from) {
+                    auto [left, right] = hld.idx(from);
+                    assert(0 <= left && left < right && right <= size);
                     vector<int> steps(size, -1);
                     for (int vertex = from, distance = 0; vertex != -1; vertex = lca.parent[vertex])
                         steps[vertex] = distance++;
@@ -73,6 +78,9 @@ void test_lca() {
                         }
                         assert(lca.get(from, to) == ancestor);
                         assert(lca.dist(from, to) == distance + steps[ancestor]);
+                        assert(hld.lca(from, to) == ancestor);
+                        assert(hld.dist(from, to) == distance + steps[ancestor]);
+                        assert((left <= hld.down[to] && hld.down[to] < right) == (ancestor == from));
                     }
                 }
             }

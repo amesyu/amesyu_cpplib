@@ -19,7 +19,7 @@ BipartiteMatching graph(int L, int R)
 
 **計算量**
 
-- $\Theta(L+1)$ 時間、$\Theta(L+1)$ 空間
+- 時間・空間ともに $\Theta(L)$
 
 ## add_edge
 
@@ -49,8 +49,8 @@ std::vector<std::pair<int, int>> graph.solve() const
 
 頂点数を $V=L+R$、辺数を $M$ とします。
 
-- $O((V+M+1)\sqrt{V+1})$ 時間
-- グラフを含めて $O(V+M+1)$ 空間
+- $O((V+M)\sqrt V)$ 時間
+- グラフを含めて $O(V+M)$ 空間
 
 ## 使用例
 

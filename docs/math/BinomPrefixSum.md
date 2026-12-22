@@ -24,7 +24,7 @@ BinomPrefixSum prefix(int N, int M = 998244353, int B = 0)
 
 [BinomArbitraryMod](BinomArbitraryMod.hpp.html) の `get` 1 回の時間の上限を $C$ とします。
 
-- `BinomArbitraryMod` の構築に加えて $O(N+1+CN^2/B)$ 時間、$O(N+1+(N/B)^2)$ 空間
+- `BinomArbitraryMod` の構築に加えて $O(N+CN^2/B)$ 時間、$O(N+(N/B)^2)$ 空間
 - $M$ が素数で $M > N$ かつ既定のブロック幅の場合、法の素因数分解を除いて $O(N\sqrt N)$ 時間、$O(N)$ 空間
 
 ## sum

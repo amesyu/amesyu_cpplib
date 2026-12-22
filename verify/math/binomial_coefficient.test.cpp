@@ -6,7 +6,7 @@ int main() {
     std::cin.tie(nullptr);
     int queries, modulus;
     std::cin >> queries >> modulus;
-    BinomArbitraryMod binom(modulus);
+    BinomArbitraryMod binom(LLONG_MAX, modulus);
     while (queries--) {
         long long row, column;
         std::cin >> row >> column;
