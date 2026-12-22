@@ -6,6 +6,9 @@
 
 /**
  * @brief Inversion
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/Inversion.hpp
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  */
 template<class S>
     requires requires(const S& values) { values.begin(); values.end(); values.size(); values[0]; }

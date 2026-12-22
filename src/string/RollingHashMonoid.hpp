@@ -5,6 +5,9 @@
 
 /**
  * @brief RollingHashMonoid
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/RollingHashMonoid.hpp
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  */
 inline long long rolling_hash_power(long long exponent) {
     assert(exponent >= 0);

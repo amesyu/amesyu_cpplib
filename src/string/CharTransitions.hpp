@@ -4,6 +4,9 @@
 
 /**
  * @brief CharTransitions
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/CharTransitions.hpp
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  */
 class CharTransitions {
     using Edge = std::pair<char, int>;

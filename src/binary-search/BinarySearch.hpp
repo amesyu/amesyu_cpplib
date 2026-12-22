@@ -5,8 +5,8 @@
 /**
  * @brief BinarySearch
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/binary-search/BinarySearch.hpp
- * @date 2026-12-21 15:21 (JST)
- * @commit 744150c
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  */
 template <std::integral T, class F>
     requires (!std::same_as<std::remove_cv_t<T>, bool>)

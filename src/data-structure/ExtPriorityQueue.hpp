@@ -5,8 +5,8 @@
 /**
  * @brief ExtPriorityQueue
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/ExtPriorityQueue.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  * @note erase(x) は x がキューに含まれている場合のみ呼ぶこと
  */
 template<

@@ -5,8 +5,8 @@
 /**
  * @brief RunLengthEncoding
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/string/RunLengthEncoding.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  */
 template<class S>
 std::vector<std::pair<typename S::value_type, int>> rle(const S& values) {

@@ -5,6 +5,9 @@
 
 /**
  * @brief DifferenceConstraints
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/graph/DifferenceConstraints.hpp
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  */
 template<class Cost = long long>
 class DifferenceConstraints {

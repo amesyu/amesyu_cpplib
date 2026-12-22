@@ -5,8 +5,8 @@
 /**
  * @brief Matrix
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/Matrix.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  */
 namespace matrix_internal {
 template <class T> T add(T a, T b) {

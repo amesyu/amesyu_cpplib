@@ -6,8 +6,8 @@
 /**
  * @brief LowestCommonAncestor
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/tree/LowestCommonAncestor.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  * @note 構築 O(N log N), クエリ O(1)
  */
 struct LowestCommonAncestor {

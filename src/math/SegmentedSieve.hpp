@@ -5,6 +5,9 @@
 
 /**
  * @brief SegmentedSieve
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/math/SegmentedSieve.hpp
+ * @date 2026-12-22 22:51 (JST)
+ * @commit ed64c9c
  */
 class SegmentedSieve {
     long long first, last;
