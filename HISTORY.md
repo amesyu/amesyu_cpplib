@@ -25,6 +25,7 @@
 | CumulativeSum | [src/data-structure/CumulativeSum.hpp](src/data-structure/CumulativeSum.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | CumulativeSum2D | [src/data-structure/CumulativeSum2D.hpp](src/data-structure/CumulativeSum2D.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | ExtPriorityQueue | [src/data-structure/ExtPriorityQueue.hpp](src/data-structure/ExtPriorityQueue.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| HashMap | [src/data-structure/HashMap.hpp](src/data-structure/HashMap.hpp) | 2026-12-22 02:42 | [`464b6b8`](https://github.com/amesyu/amesyu_cpplib/commit/464b6b80647ee2d6b1d465adf3eddcabfe339f35) |
 | IntervalSet | [src/data-structure/IntervalSet.hpp](src/data-structure/IntervalSet.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | LiChaoTree | [src/data-structure/LiChaoTree.hpp](src/data-structure/LiChaoTree.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | MoAlgorithm | [src/data-structure/MoAlgorithm.hpp](src/data-structure/MoAlgorithm.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -416,6 +417,18 @@
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 15:07 | [`a446912`](https://github.com/amesyu/amesyu_cpplib/commit/a446912ca7e2c7b2ed835f1f2c74352b8d69da61) | Port library from amesyu_library |
+
+</details>
+
+## HashMap
+
+`src/data-structure/HashMap.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-22 02:42 | [`464b6b8`](https://github.com/amesyu/amesyu_cpplib/commit/464b6b80647ee2d6b1d465adf3eddcabfe339f35) | Add randomized integer HashMap with HashMapInt and HashMapll aliases |
 
 </details>
 

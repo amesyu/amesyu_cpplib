@@ -4,6 +4,9 @@
 
 /**
  * @brief HashMap
+ * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/HashMap.hpp
+ * @date 2026-12-22 02:42 (JST)
+ * @commit 464b6b8
  */
 template <std::integral Key, class T>
     requires (sizeof(Key) <= 8)
