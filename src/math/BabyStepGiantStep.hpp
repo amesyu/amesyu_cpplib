@@ -1,6 +1,7 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
+#include "../data-structure/HashMap.hpp"
 
 /**
  * @brief BabyStepGiantStep
@@ -28,10 +29,10 @@ inline int baby_step_giant_step(int a, int b, int m) {
         ++offset;
     }
     int k = int(std::sqrt(m)) + 1;
-    std::unordered_map<int, int> baby;
+    HashMap<int, int> baby(k);
     long long cur = b, step = 1;
     for (int j = 0; j < k; ++j) {
-        baby[cur] = j;
+        baby.insert_or_assign(int(cur), j);
         cur = cur * a % m;
         step = step * a % m;
     }
