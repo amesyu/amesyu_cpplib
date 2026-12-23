@@ -45,20 +45,20 @@
 | FordFulkerson | [src/flow/FordFulkerson.hpp](src/flow/FordFulkerson.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | MinCostFlow | [src/flow/MinCostFlow.hpp](src/flow/MinCostFlow.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | ResidualGraph | [src/flow/ResidualGraph.hpp](src/flow/ResidualGraph.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| ArgSort | [src/geometry/ArgSort.hpp](src/geometry/ArgSort.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| Circle | [src/geometry/Circle.hpp](src/geometry/Circle.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| CommonTangents | [src/geometry/CommonTangents.hpp](src/geometry/CommonTangents.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| ConvexHull | [src/geometry/ConvexHull.hpp](src/geometry/ConvexHull.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| CountPointsInTriangles | [src/geometry/CountPointsInTriangles.hpp](src/geometry/CountPointsInTriangles.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| ArgSort | [src/geometry/ArgSort.hpp](src/geometry/ArgSort.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| Circle | [src/geometry/Circle.hpp](src/geometry/Circle.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| CommonTangents | [src/geometry/CommonTangents.hpp](src/geometry/CommonTangents.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| ConvexHull | [src/geometry/ConvexHull.hpp](src/geometry/ConvexHull.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| CountPointsInTriangles | [src/geometry/CountPointsInTriangles.hpp](src/geometry/CountPointsInTriangles.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
 | Geometry2D | [src/geometry/Geometry2D.hpp](src/geometry/Geometry2D.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| Geometry3D | [src/geometry/Geometry3D.hpp](src/geometry/Geometry3D.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| Intersection | [src/geometry/Intersection.hpp](src/geometry/Intersection.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| Line | [src/geometry/Line.hpp](src/geometry/Line.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| MinimumEnclosingCircle | [src/geometry/MinimumEnclosingCircle.hpp](src/geometry/MinimumEnclosingCircle.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| Point | [src/geometry/Point.hpp](src/geometry/Point.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| Polygon | [src/geometry/Polygon.hpp](src/geometry/Polygon.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| RotatingCalipers | [src/geometry/RotatingCalipers.hpp](src/geometry/RotatingCalipers.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| Segment | [src/geometry/Segment.hpp](src/geometry/Segment.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| Geometry3D | [src/geometry/Geometry3D.hpp](src/geometry/Geometry3D.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| Intersection | [src/geometry/Intersection.hpp](src/geometry/Intersection.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| Line | [src/geometry/Line.hpp](src/geometry/Line.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| MinimumEnclosingCircle | [src/geometry/MinimumEnclosingCircle.hpp](src/geometry/MinimumEnclosingCircle.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| Point | [src/geometry/Point.hpp](src/geometry/Point.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| Polygon | [src/geometry/Polygon.hpp](src/geometry/Polygon.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| RotatingCalipers | [src/geometry/RotatingCalipers.hpp](src/geometry/RotatingCalipers.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| Segment | [src/geometry/Segment.hpp](src/geometry/Segment.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
 | BipartiteMatching | [src/graph/BipartiteMatching.hpp](src/graph/BipartiteMatching.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
 | DifferenceConstraints | [src/graph/DifferenceConstraints.hpp](src/graph/DifferenceConstraints.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
 | GraphTemplate | [src/graph/GraphTemplate.hpp](src/graph/GraphTemplate.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -726,10 +726,11 @@
 
 `src/geometry/ArgSort.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-21 01:34 | [`10b9962`](https://github.com/amesyu/amesyu_cpplib/commit/10b9962e97ee4b7bcb947dafafa757f91df53515) | Preserve cassert in bundled geometry headers and add CC0 badge |
 | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) | Add polar angle sort, triangle point counts, minimum enclosing circle and common tangents |
@@ -740,10 +741,11 @@
 
 `src/geometry/Circle.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -755,10 +757,11 @@
 
 `src/geometry/CommonTangents.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-21 01:34 | [`10b9962`](https://github.com/amesyu/amesyu_cpplib/commit/10b9962e97ee4b7bcb947dafafa757f91df53515) | Preserve cassert in bundled geometry headers and add CC0 badge |
 | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) | Add polar angle sort, triangle point counts, minimum enclosing circle and common tangents |
@@ -769,10 +772,11 @@
 
 `src/geometry/ConvexHull.hpp`
 
-<details><summary>commit 履歴 (5)</summary>
+<details><summary>commit 履歴 (6)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) | Add polar angle sort, triangle point counts, minimum enclosing circle and common tangents |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
@@ -785,10 +789,11 @@
 
 `src/geometry/CountPointsInTriangles.hpp`
 
-<details><summary>commit 履歴 (2)</summary>
+<details><summary>commit 履歴 (3)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) | Add polar angle sort, triangle point counts, minimum enclosing circle and common tangents |
 
@@ -814,10 +819,11 @@
 
 `src/geometry/Geometry3D.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -829,10 +835,11 @@
 
 `src/geometry/Intersection.hpp`
 
-<details><summary>commit 履歴 (5)</summary>
+<details><summary>commit 履歴 (6)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:59 | [`ec19782`](https://github.com/amesyu/amesyu_cpplib/commit/ec197821bf4106b07173d1eeb0edc52bdd0d9785) | Filter circle intersections by distance along the segment |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
@@ -845,10 +852,11 @@
 
 `src/geometry/Line.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -860,10 +868,11 @@
 
 `src/geometry/MinimumEnclosingCircle.hpp`
 
-<details><summary>commit 履歴 (3)</summary>
+<details><summary>commit 履歴 (4)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-21 01:34 | [`10b9962`](https://github.com/amesyu/amesyu_cpplib/commit/10b9962e97ee4b7bcb947dafafa757f91df53515) | Preserve cassert in bundled geometry headers and add CC0 badge |
 | 2026-12-20 19:07 | [`f2e7c53`](https://github.com/amesyu/amesyu_cpplib/commit/f2e7c5311b308c640f36b653d0ae2e3fcb6755e8) | Add polar angle sort, triangle point counts, minimum enclosing circle and common tangents |
@@ -874,10 +883,11 @@
 
 `src/geometry/Point.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -889,10 +899,11 @@
 
 `src/geometry/Polygon.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -904,10 +915,11 @@
 
 `src/geometry/RotatingCalipers.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -919,10 +931,11 @@
 
 `src/geometry/Segment.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |

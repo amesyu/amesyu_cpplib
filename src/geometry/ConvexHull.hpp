@@ -7,8 +7,8 @@
 /**
  * @brief ConvexHull
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/ConvexHull.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-23 17:22 (JST)
+ * @commit abe1915
  */
 namespace geometry {
 // Monotone Chain. keep_collinear=true で辺上の点を残す.

@@ -6,8 +6,8 @@
 /**
  * @brief MinimumEnclosingCircle
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/MinimumEnclosingCircle.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-23 17:22 (JST)
+ * @commit abe1915
  */
 namespace geometry {
 template <class T = Integer>
