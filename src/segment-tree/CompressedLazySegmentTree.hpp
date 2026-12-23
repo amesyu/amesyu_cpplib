@@ -7,6 +7,8 @@
 /**
  * @brief CompressedLazySegmentTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/CompressedLazySegmentTree.hpp
+ * @date 2026-12-23 18:15 (JST)
+ * @commit e5eadce
  */
 // 更新・取得する区間を add_range (一点なら add_key) で全て登録し, build してから使う.
 // 隣り合う境界の間 [a, b) の積を 1 つの葉で持つ.

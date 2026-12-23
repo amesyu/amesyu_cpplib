@@ -7,6 +7,8 @@
 /**
  * @brief CompressedSegmentTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/CompressedSegmentTree.hpp
+ * @date 2026-12-23 18:15 (JST)
+ * @commit e5eadce
  */
 // 更新する座標を add_key で全て登録し, build してから使う. 未登録の座標の値は e().
 template <monoid::Monoid M, class Key = long long>

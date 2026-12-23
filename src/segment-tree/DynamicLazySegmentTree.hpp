@@ -6,6 +6,8 @@
 /**
  * @brief DynamicLazySegmentTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/DynamicLazySegmentTree.hpp
+ * @date 2026-12-23 18:15 (JST)
+ * @commit e5eadce
  */
 // 座標全体を区間に分けて AVL 木で持ち, 更新の端点で区間を分割する. init(a, b) は [a, b) の初期値の積.
 template <monoid::LazyMonoid M, std::integral Key = long long>
