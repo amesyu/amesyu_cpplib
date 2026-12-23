@@ -398,12 +398,76 @@ void test_polygon() {
     assert(distance(Segment<Integer>{{0, 0}, {4, 0}}, {7, 4}) == 5);
 }
 
+void test_is_simple() {
+    using P = Polygon<Integer>;
+    assert(!is_simple(P{}) && !is_simple(P{{0, 0}}) && !is_simple(P{{0, 0}, {1, 0}}));
+    assert(is_simple(P{{0, 0}, {2, 0}, {0, 2}}) && is_simple(P{{0, 0}, {0, 2}, {2, 0}}));
+    assert(is_simple(P{{0, 0}, {1, 0}, {2, 0}, {2, 2}, {0, 2}}));  // 辺上の頂点
+    assert(is_simple(P{{0, 0}, {4, 0}, {4, 4}, {2, 1}, {0, 4}}));  // 凹
+    assert(!is_simple(P{{0, 0}, {2, 2}, {2, 0}, {0, 2}}));          // 蝶ネクタイ
+    assert(!is_simple(P{{0, 0}, {1, 0}, {2, 0}}));                  // 一直線
+    assert(!is_simple(P{{0, 0}, {2, 0}, {2, 0}, {0, 2}}));          // 長さ 0 の辺
+    assert(!is_simple(P{{0, 0}, {2, 0}, {1, 0}, {1, 2}}));          // 折り返し
+    assert(!is_simple(P{{0, 0}, {2, 0}, {1, 1}, {2, 2}, {0, 2}, {1, 1}}));  // 同じ点を 2 回通る
+    assert(!is_simple(P{{0, 0}, {4, 0}, {4, 4}, {2, 0}, {0, 4}}));  // 頂点が他の辺上
+    assert(!is_simple(P{{0, 0}, {3, 0}, {3, 3}, {0, 3}, {0, 0}}));  // 始点を末尾に重ねる
+    Polygon<Real> star;
+    for (int i = 0; i < 5; ++i) {
+        Real t = 4 * numbers::pi_v<Real> * i / 5;
+        star.push_back({cos(t), sin(t)});
+    }
+    assert(!is_simple(star) && is_convex(star));
+
+    // 交点列で照合する。隣り合う辺は共有する頂点 1 点だけ、隣り合わない辺は共有点なし。
+    auto naive = [](const P& p) {
+        int n = p.size();
+        if (n < 3) return false;
+        for (int i = 0; i < n; ++i) {
+            if (p[i] == p[(i + 1) % n]) return false;
+            for (int j = i + 1; j < n; ++j) {
+                auto points = intersection(Segment<Integer>{p[i], p[(i + 1) % n]},
+                                           Segment<Integer>{p[j], p[(j + 1) % n]});
+                if (j == i + 1 || (i == 0 && j == n - 1)) {
+                    Point<Integer> shared = j == i + 1 ? p[j] : p[0];
+                    if (points.size() != 1 || !equal(points[0], Point<Real>(shared))) return false;
+                } else if (!points.empty()) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    };
+    mt19937 rng(31);
+    int simple = 0;
+    for (int it = 0; it < 30000; ++it) {
+        P p(rng() % 8);
+        for (auto& x : p) x = {Integer(rng() % 4), Integer(rng() % 4)};
+        bool expected = naive(p);
+        simple += expected;
+        // 始点や向きを変えても結果は同じ。
+        for (int s = 0; s < max(1, int(p.size())); ++s) {
+            P q = p;
+            rotate(q.begin(), q.begin() + (q.empty() ? 0 : s), q.end());
+            assert(is_simple(q) == expected);
+            reverse(q.begin(), q.end());
+            assert(is_simple(q) == expected);
+        }
+        assert(is_simple(Polygon<Real>(p.begin(), p.end())) == expected);
+        for (bool keep : {false, true}) {
+            auto hull = convex_hull(p, keep);
+            assert(is_simple(hull) == (area2(hull) > 0));
+        }
+    }
+    assert(simple > 1000);  // 単純多角形も十分に含まれる
+}
+
 void test() {
     test_integer_geometry();
     test_integer_matches_real();
     test_large_coordinates();
     test_convex_hull();
     test_polygon();
+    test_is_simple();
     test_arg_sort();
     test_count_points_in_triangles();
     test_minimum_enclosing_circle();

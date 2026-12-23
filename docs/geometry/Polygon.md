@@ -39,11 +39,34 @@ bool is_convex(const Polygon<T>& p)
 **制約**
 
 - $0 \le N \le 10^8$
-- `is_convex(p)` の入力は自己交差しない多角形
+- `is_convex(p)` の入力は自己交差しない多角形（`is_simple(p)` で確かめられる）
 
 **計算量**
 
 - $\Theta(N)$ 時間
+
+## is_simple(p)
+
+```cpp
+bool is_simple(const Polygon<T>& p)
+```
+
+`is_simple(p)` は多角形が自己交差しないかを返します。隣り合う辺は共有する頂点だけで接し、隣り合わない辺は端点も含めて共有点を持たないときに `true` です。頂点の向きは問いません。辺上に頂点が並ぶだけなら `true` です。次の場合は `false` を返します。
+
+- 頂点数が $3$ 未満
+- 連続する $2$ 頂点が一致する（長さ $0$ の辺がある）
+- 頂点で折り返して隣り合う辺が重なる
+- 同じ点を $2$ 回通る、または頂点が他の辺上にある
+
+全ての辺の組を調べるため、デバッグ時に他の関数の前提を確かめる用途を想定しています。
+
+**制約**
+
+- $0 \le N \le 10^4$
+
+**計算量**
+
+- $\Theta(N^2)$ 時間（交差が見つかれば打ち切る）
 
 ## 使用例
 
@@ -54,5 +77,6 @@ int main() {
     using namespace geometry;
     Polygon<Integer> p{ {0, 0}, {4, 0}, {0, 3}};
     assert(area(p) == 6 && contains(p, Point<Integer>{1, 1}) == 1);
+    assert(is_simple(p) && !is_simple(Polygon<Integer>{ {0, 0}, {2, 2}, {2, 0}, {0, 2}}));
 }
 ```

@@ -1,7 +1,7 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
-#include "Segment.hpp"
+#include "Intersection.hpp"
 
 /**
  * @brief Polygon
@@ -58,6 +58,23 @@ inline bool is_convex(const Polygon<T>& p) {
         if (!d) continue;
         if (direction && d != direction) return false;
         direction = d;
+    }
+    return true;
+}
+
+// 3 頂点以上で、隣り合う辺が共有する頂点だけで接し、隣り合わない辺が交わらないか。O(N^2)
+template <class T>
+inline bool is_simple(const Polygon<T>& p) {
+    int n = p.size();
+    if (n < 3) return false;
+    for (int i = 0; i < n; ++i) {
+        Point<T> a = p[i], b = p[(i + 1) % n], c = p[(i + 2) % n];
+        if (equal(a, b)) return false;
+        // 共有する頂点で折り返すと、隣り合う辺が重なる。
+        if (ccw(a, b, c) == 0 && sign(dot(a - b, c - b)) > 0) return false;
+        // 辺 i と辺 j (i + 2 <= j) は、辺 0 と辺 n - 1 を除いて隣り合わない。
+        for (int j = i + 2; j < n - (i == 0); ++j)
+            if (intersects(Segment<T>{a, b}, Segment<T>{p[j], p[(j + 1) % n]})) return false;
     }
     return true;
 }
