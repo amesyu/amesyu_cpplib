@@ -3,19 +3,22 @@ title: "RandomGenerator"
 documentation_of: //src/random/RandomGenerator.hpp
 ---
 
-同じシードから再現可能な乱数列を生成します。
+乱数列やランダムな順列を生成します。シードを指定すると、同じ乱数列を再現できます。
 
 ## コンストラクタ
 
 ```cpp
-RandomGenerator gen(std::uint64_t seed = 88172645463325252ULL)
+RandomGenerator gen{}
+RandomGenerator gen(std::uint64_t seed)
 ```
 
-指定したシードで初期化します。
+`seed` を省略すると、現在時刻と生成回数からシードを決めます。同じ `seed` を指定すると、同じ乱数列が先頭から始まります。
+
+複数のテストケースで乱数列の続きを使うには、ループの外で生成器を $1$ 回だけ作ります。
 
 **制約**
 
-- $1 \le \mathrm{seed}$
+- `seed` を指定する場合は $1 \le \mathrm{seed}$
 
 ## gen(), uniform(l, r)
 
@@ -57,7 +60,7 @@ $0$ から $N-1$ までのランダムな順列を返します。
 #include "src/random/RandomGenerator.hpp"
 
 int main() {
-    RandomGenerator rng(42);
+    RandomGenerator rng;
     int x = rng.uniform(1, 7);
     assert(1 <= x && x <= 6);
     auto p = rng.permutation(10);

@@ -12,7 +12,9 @@
 struct TreeGenerator {
     using Edges = std::vector<std::pair<int, int>>;
 
-    explicit TreeGenerator(std::uint64_t seed = 88172645463325252ULL) : rng(seed) {}
+    TreeGenerator() = default;
+
+    explicit TreeGenerator(std::uint64_t seed) : rng(seed) {}
 
     Edges path(int n) { return caterpillar(n, n); }
 

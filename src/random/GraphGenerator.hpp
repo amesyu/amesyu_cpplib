@@ -12,7 +12,9 @@
 struct GraphGenerator {
     using Edges = TreeGenerator::Edges;
 
-    explicit GraphGenerator(std::uint64_t seed = 88172645463325252ULL) : rng(seed) {}
+    GraphGenerator() = default;
+
+    explicit GraphGenerator(std::uint64_t seed) : rng(seed) {}
 
     Edges random(int n, int m) {
         assert(n >= 0);

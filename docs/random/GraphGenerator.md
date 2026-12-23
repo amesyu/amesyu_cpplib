@@ -10,14 +10,15 @@ documentation_of: //src/random/GraphGenerator.hpp
 ## コンストラクタ
 
 ```cpp
-GraphGenerator gen(std::uint64_t seed = 88172645463325252ULL)
+GraphGenerator gen{}
+GraphGenerator gen(std::uint64_t seed)
 ```
 
-指定したシードで初期化します。
+`seed` を省略すると、[RandomGenerator](RandomGenerator.hpp.html) が現在時刻と生成回数からシードを決めます。同じ `seed` で同じ操作を行うと、同じグラフを再現できます。
 
 **制約**
 
-- $1 \le \mathrm{seed}$
+- `seed` を指定する場合は $1 \le \mathrm{seed}$
 
 ## random(N, M), dag(N, M)
 

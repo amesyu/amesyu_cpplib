@@ -80,6 +80,14 @@ void test() {
     assert(inclusion_exclusion(2, [](auto mask) { return mask == 3 ? 2 : 5; }) == 8);
     Doubling<monoid::Sum<int>> d({1, 2, 0}, {1, 2, 3}, 8);
     assert((d.jump(0, 8) == pair{2, 15}));
+    // 比較するのは範囲を絞る前の値。uniform(0, 100) の結果は偶然一致し得る。
+    RandomGenerator first, second;
+    assert(first() != second());
+    assert(TreeGenerator{}.random(10).size() == 9);
+    assert(GraphGenerator{}.random(10, 15).size() == 15);
+    assert(TreeGenerator(42).random(10) == TreeGenerator(42).random(10));
+    assert(GraphGenerator(23).random(10, 15) == GraphGenerator(23).random(10, 15));
+
     GraphGenerator g(23);
     TreeGenerator t(42);
     for (int n = 3; n < 50; ++n) {
@@ -100,6 +108,16 @@ void test() {
         check(t.complete(n), n - 1);
         check(t.caterpillar(n, n / 2), n - 1);
     }
+    // 小さいシードで初期化した直後の値が区間の下限に偏らないことを確認する。
+    bitset<100> first_values;
+    for (int seed = 1; seed <= 10000; ++seed) {
+        RandomGenerator a(seed), b(seed);
+        int x = a.uniform(0, 100);
+        assert(x == b.uniform(0, 100));
+        first_values.set(x);
+    }
+    assert(first_values.all());
+
     RandomGenerator rng(7);
     array<int, 3> seen_char{}, seen_bool{};
     for (int i = 0; i < 300; ++i) {

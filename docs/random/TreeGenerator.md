@@ -10,14 +10,15 @@ documentation_of: //src/random/TreeGenerator.hpp
 ## コンストラクタ
 
 ```cpp
-TreeGenerator gen(std::uint64_t seed = 88172645463325252ULL)
+TreeGenerator gen{}
+TreeGenerator gen(std::uint64_t seed)
 ```
 
-指定したシードで初期化します。
+`seed` を省略すると、[RandomGenerator](RandomGenerator.hpp.html) が現在時刻と生成回数からシードを決めます。同じ `seed` で同じ操作を行うと、同じ木を再現できます。
 
 **制約**
 
-- $1 \le \mathrm{seed}$
+- `seed` を指定する場合は $1 \le \mathrm{seed}$
 
 ## random(N)
 
