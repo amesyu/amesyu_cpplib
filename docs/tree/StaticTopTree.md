@@ -55,8 +55,6 @@ const Path& t.all_prod()
 
 ## 使用例
 
-例では全頂点の和を管理します。
-
 ```cpp
 #include "src/tree/StaticTopTree.hpp"
 
@@ -83,3 +81,5 @@ int main() {
     assert(t.all_prod() == 15);
 }
 ```
+
+例では全頂点の和を管理します。

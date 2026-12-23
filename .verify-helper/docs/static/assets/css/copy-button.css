@@ -1,0 +1,39 @@
+.code-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin-bottom: 5px;
+}
+
+.code-heading > :is(h2, h3, p) {
+    margin: 0;
+    min-width: 0;
+}
+
+.code-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.code-btn {
+    height: 30px;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #fff;
+    color: #333;
+    font: 12px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    cursor: pointer;
+}
+
+.code-btn:hover {
+    background: #337ab7;
+    border-color: #2e6da4;
+    color: #fff;
+}
+
+.code-btn:focus-visible {
+    outline: 2px solid #205988;
+    outline-offset: 2px;
+}

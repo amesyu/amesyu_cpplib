@@ -27,8 +27,6 @@ $1$ 回の操作中に `M::mapping(f, x)` が $K$ 回失敗すると、その操
 
 ## 使用例
 
-非負整数列の各要素に区間 chmin を適用し、区間和を求めます。
-
 ```cpp
 #include "src/segment-tree/SegmentTreeBeats.hpp"
 
@@ -75,3 +73,5 @@ int main() {
     assert(seg.prod(1, 3).sum == 6);
 }
 ```
+
+非負整数列の各要素に区間 chmin を適用し、区間和を求めます。

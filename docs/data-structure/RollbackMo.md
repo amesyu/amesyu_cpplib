@@ -67,8 +67,6 @@ void mo.run(AL add_left, AR add_right, Reset reset, Snapshot snapshot, Rollback 
 
 ## 使用例
 
-区間内の (値 × 出現回数) の最大値を求めます。
-
 ```cpp
 #include "src/data-structure/RollbackMo.hpp"
 
@@ -92,3 +90,5 @@ int main() {
     assert(ans[0] == 3 && ans[1] == 3);
 }
 ```
+
+区間内の (値 × 出現回数) の最大値を求めます。

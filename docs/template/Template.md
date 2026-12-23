@@ -7,8 +7,6 @@ documentation_of: //src/template/Template.hpp
 
 ## 使用例
 
-配列の最小値を出力します。
-
 ```cpp
 #include "src/template/Template.hpp"
 
@@ -19,6 +17,8 @@ int main() {
     out(best);
 }
 ```
+
+配列の最小値を出力します。
 
 **出力例**
 

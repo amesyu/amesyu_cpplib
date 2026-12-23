@@ -21,8 +21,6 @@ documentation_of: //src/interactive/InteractiveJudge.hpp
 
 ## 使用例
 
-ジャッジは配列の長さ $n$ を送り、`query i` に対して $i$ 番目（1-indexed）の値を返します。質問は $n$ 回までで、解答側は `answer s` で配列の合計を答えます。
-
 ```cpp
 #include "src/interactive/InteractiveJudge.hpp"
 using namespace std;
@@ -74,6 +72,8 @@ int main() {
 }
 ```
 
+ジャッジは配列の長さ $n$ を送り、`query i` に対して $i$ 番目（1-indexed）の値を返します。質問は $n$ 回までで、解答側は `answer s` で配列の合計を答えます。
+
 **入力例**
 
 ```text
@@ -88,8 +88,6 @@ AC
 ```
 
 ## 使用例(ランダムテスト)
-
-上と同じ問題で、配列の長さと各要素を $1$ 以上 $9$ 以下から選び、$100$ ケースをテストします。すべて正解なら通過件数を、失敗したら最初に失敗した回の番号・判定・入力を出力します。
 
 ```cpp
 #include "src/interactive/InteractiveJudge.hpp"
@@ -166,6 +164,8 @@ int main() {
     cout << "Passed " << interation << " test cases.\n";
 }
 ```
+
+上と同じ問題で、配列の長さと各要素を $1$ 以上 $9$ 以下から選び、$100$ ケースをテストします。すべて正解なら通過件数を、失敗したら最初に失敗した回の番号・判定・入力を出力します。
 
 **出力例**
 

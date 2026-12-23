@@ -68,8 +68,6 @@ S t.prod(int u, int v, bool vertex = true)
 
 ## 使用例
 
-経路上の文字列を始点から終点の順に連結します。
-
 ```cpp
 #include "src/tree/PathMonoidProduct.hpp"
 
@@ -89,3 +87,5 @@ int main() {
     assert(path.prod(3, 2) == "dbc");
 }
 ```
+
+経路上の文字列を始点から終点の順に連結します。
