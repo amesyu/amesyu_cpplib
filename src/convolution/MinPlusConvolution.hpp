@@ -1,7 +1,7 @@
 #pragma once
 #include <cassert>
 #include <bits/stdc++.h>
-#include "../data-structure/MonotoneMinima.hpp"
+#include "../technique/MonotoneMinima.hpp"
 
 /**
  * @brief MinPlusConvolution

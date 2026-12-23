@@ -1,10 +1,10 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/aplusb"
-#include "../../src/data-structure/RangeMexQuery.hpp"
+#include "../../src/typical/RangeMexQuery.hpp"
 #include "../../src/data-structure/WaveletMatrix.hpp"
-#include "../../src/data-structure/MoAlgorithm.hpp"
+#include "../../src/technique/MoAlgorithm.hpp"
 #include "../../src/data-structure/CumulativeSum2D.hpp"
-#include "../../src/data-structure/MonotonicStack.hpp"
-#include "../../src/data-structure/LiChaoTree.hpp"
+#include "../../src/technique/MonotonicStack.hpp"
+#include "../../src/segment-tree/LiChaoTree.hpp"
 #include "../../src/data-structure/ConvexHullTrick.hpp"
 using namespace std;
 

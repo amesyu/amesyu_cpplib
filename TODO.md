@@ -12,6 +12,7 @@
 - [v]: DisjointSparseTable — `DisjointSparseTable.hpp`
 - [x]: SqrtTree — `SqrtTree.hpp`
 - [x]: BinaryTrie — `BinaryTrie.hpp`
+- [x]: LiChaoTree — `LiChaoTree.hpp`
 
 ## Graph (`src/graph/`)
 - [x]: OnlineDynamicConnectivity, OfflineDynamicConnectivity — `OnlineDynamicConnectivity.hpp`, `OfflineDynamicConnectivity.hpp`
@@ -21,6 +22,7 @@
 - [x]: DifferenceConstraints (牛ゲー) — `DifferenceConstraints.hpp`
 - [x]: BipartiteMatching — `BipartiteMatching.hpp`
 - [x]: PRandR — `PRandR.hpp`
+- [x]: Doubling — `Doubling.hpp`
 
 ## Tree (`src/tree/`)
 - [v]: LowestCommonAncestor — `LowestCommonAncestor.hpp`
@@ -33,8 +35,6 @@
 - [x]: PathSum — `PathSum.hpp`
 - [x]: PathMonoidProduct — `PathMonoidProduct.hpp`
 - [x]: SubtreeProduct — `SubtreeProduct.hpp`
-
-- [v]: FrequencyTableOfTreeDistance — `FrequencyTableOfTreeDistance.hpp`
 
 ## Fenwick Tree (BIT) (`src/fenwick-tree/`)
 - [v]: CompressedFenwickTree — `CompressedFenwickTree.hpp` (ランダムテストのみ)
@@ -91,25 +91,15 @@
 
 ## Other Data Structures / Algorithms (`src/data-structure/`)
 - [v]: HashMap (`HashMapInt`, `HashMapll`) — `HashMap.hpp`
-- [x]: AreaOfUnionOfRectangles — `AreaOfUnionOfRectangles.hpp`
-- [v]: RectangleSum — `RectangleSum.hpp`
-- [v]: StaticRectangleAddRectangleSum — `StaticRectangleAddRectangleSum.hpp`
 - [x]: ConvexHullTrick — `ConvexHullTrick.hpp`
 - [x]: IntervalSet — `IntervalSet.hpp`
 - [v]: PrefixSumMultiset — `PrefixSumMultiset.hpp` (ランダムテストのみ. モノイド一般化は TODO)
-- [x]: MonotonicStack — `MonotonicStack.hpp`
-- [x]: MonotoneMinima — `MonotoneMinima.hpp`
-- [x]: LiChaoTree — `LiChaoTree.hpp`
 - [v]: CompressHelper — `CompressHelper.hpp` (ランダムテストのみ)
 - [x]: WaveletMatrix, BitVector — `WaveletMatrix.hpp`, `BitVector.hpp`
-- [x]: RangeMexQuery — `RangeMexQuery.hpp`
 - [v]: CumulativeSum — `CumulativeSum.hpp`
 - [x]: CumulativeSum2D — `CumulativeSum2D.hpp`
-- [x]: MoAlgorithm — `MoAlgorithm.hpp`
-- [x]: RollbackMo — `RollbackMo.hpp`
 - [v]: UnionFind — `UnionFind.hpp`
 - [x]: WeightedUnionFind — `WeightedUnionFind.hpp`
-- [v]: SubsetSum — `SubsetSum.hpp` (ランダムテストのみ)
 - [v]: ExtPriorityQueue — `ExtPriorityQueue.hpp` (ランダムテストのみ)
 
 ## Binary Search (`src/binary-search/`)
@@ -142,12 +132,24 @@
 - [x]: Polygon, Circle, Line, Segment, Point — `Polygon.hpp`, `Circle.hpp`, `Line.hpp`, `Segment.hpp`, `Point.hpp`
 - [x]: Intersection — `Intersection.hpp`
 
+## Typical Problems (`src/typical/`)
+- [x]: AreaOfUnionOfRectangles — `AreaOfUnionOfRectangles.hpp`
+- [v]: RectangleSum — `RectangleSum.hpp`
+- [v]: StaticRectangleAddRectangleSum — `StaticRectangleAddRectangleSum.hpp`
+- [x]: RangeMexQuery — `RangeMexQuery.hpp`
+- [v]: SubsetSum — `SubsetSum.hpp` (ランダムテストのみ)
+- [v]: FrequencyTableOfTreeDistance — `FrequencyTableOfTreeDistance.hpp`
+- [x]: Inversion — `Inversion.hpp`
+- [v]: LIS — `LIS.hpp`
+
 ## Techniques (`src/technique/`)
-- [x]: Inversion, LIS — `Inversion.hpp`, `LIS.hpp`
 - [x]: TwoPointers — `TwoPointers.hpp`
 - [x]: SlidingWindow — `SlidingWindow.hpp`
 - [x]: InclusionExclusion — `InclusionExclusion.hpp`
-- [x]: Doubling — `Doubling.hpp`
+- [x]: MoAlgorithm — `MoAlgorithm.hpp`
+- [x]: RollbackMo — `RollbackMo.hpp`
+- [x]: MonotoneMinima — `MonotoneMinima.hpp`
+- [x]: MonotonicStack — `MonotonicStack.hpp`
 
 ## Template (`src/template/`)
 - [v]: Template — `Template.hpp`

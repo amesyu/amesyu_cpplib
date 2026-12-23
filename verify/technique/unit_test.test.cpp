@@ -3,13 +3,13 @@
 #include "../../src/binary-search/GoldenSectionSearch.hpp"
 #include "../../src/binary-search/LowerUpperBound.hpp"
 #include "../../src/binary-search/TernarySearch.hpp"
-#include "../../src/technique/Doubling.hpp"
+#include "../../src/graph/Doubling.hpp"
 #include "../../src/monoid/Sum.hpp"
 #include "../../src/technique/TwoPointers.hpp"
 #include "../../src/technique/SlidingWindow.hpp"
 #include "../../src/technique/InclusionExclusion.hpp"
-#include "../../src/technique/Inversion.hpp"
-#include "../../src/technique/LIS.hpp"
+#include "../../src/typical/Inversion.hpp"
+#include "../../src/typical/LIS.hpp"
 #include "../../src/random/GraphGenerator.hpp"
 using namespace std;
 

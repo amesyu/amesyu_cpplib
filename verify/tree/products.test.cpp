@@ -5,7 +5,7 @@
 #include "../../src/tree/SubtreeProduct.hpp"
 #include "../../src/tree/PathMonoidProduct.hpp"
 #include "../../src/tree/PathSum.hpp"
-#include "../../src/tree/FrequencyTableOfTreeDistance.hpp"
+#include "../../src/typical/FrequencyTableOfTreeDistance.hpp"
 #include "../../src/tree/AuxiliaryTree.hpp"
 #include "../../src/tree/LowestCommonAncestor.hpp"
 #include "../../src/tree/HeavyLightDecomposition.hpp"

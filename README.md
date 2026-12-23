@@ -15,6 +15,18 @@
 - [TODO.md](TODO.md) : 実装予定と進捗
 - [HISTORY.md](HISTORY.md) : 各機能の最終更新日時と commit 履歴 (CI が自動生成)
 
+`<category>` は次の基準で分けています。
+
+| カテゴリ | 入れるもの |
+| --- | --- |
+| `data-structure` | 特定の問題に依存しない汎用のデータ構造 |
+| `segment-tree`、`fenwick-tree` | 区間を木で管理するデータ構造 |
+| `typical` | データ構造などを組み合わせて、決まった形の典型問題をそのまま解くもの |
+| `technique` | 判定や更新の関数を渡して使う、汎用の計算の枠組み |
+| `binary-search` | 境界や極値の探索 |
+| `graph`、`tree`、`flow` | グラフ（`Doubling` のような遷移を含む）、木、フロー |
+| その他 | `math`、`string`、`geometry` など分野ごと。典型問題でも、分野がはっきりしているものはそのカテゴリに入れる |
+
 CI が各ヘッダの `@brief` の直下に、GitHub 上のファイルへの `@link`、最終更新日時の `@date`、更新時の `@commit` を順に書き込みます。
 
 ## 制約と計算量の読み方
