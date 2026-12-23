@@ -10,18 +10,20 @@
  * @commit 2171c7a
  */
 namespace geometry {
+template <class T = Integer>
 struct Segment {
-    Point a, b;
+    Point<T> a, b;
 
-    bool contains(Point p) const {
+    bool contains(Point<T> p) const {
         if (equal(a, b)) return equal(a, p);
         return ccw(a, b, p) == 0 && sign(dot(a - p, b - p)) <= 0;
     }
 };
 
-inline Real distance(Segment s, Point p) {
+template <class T>
+inline Real distance(Segment<T> s, std::type_identity_t<Point<T>> p) {
     if (dot(p - s.a, s.b - s.a) <= 0) return distance(s.a, p);
     if (dot(p - s.b, s.a - s.b) <= 0) return distance(s.b, p);
-    return distance(Line(s.a, s.b), p);
+    return distance(Line<T>(s.a, s.b), p);
 }
 } // namespace geometry

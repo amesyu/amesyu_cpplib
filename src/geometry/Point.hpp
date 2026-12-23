@@ -9,23 +9,42 @@
  * @commit 2171c7a
  */
 namespace geometry {
+using Integer = long long;
 using Real = long double;
 inline constexpr Real eps = 1e-12L;
 
-inline int sign(Real x) {
-    return (x > eps) - (x < -eps);
+// 積を取る前に広げる。整数の符号判定には eps を使わない。
+template <class T>
+using Wide = std::conditional_t<std::is_floating_point_v<T>, Real, __int128_t>;
+
+template <class T>
+inline int sign(T x) {
+    if constexpr (std::is_floating_point_v<T>) return (x > eps) - (x < -eps);
+    return (x > 0) - (x < 0);
 }
 
+template <class T = Integer>
 struct Point {
-    Real x = 0, y = 0;
+    T x = 0, y = 0;
 
-    Point operator+(Point p) const { return {x + p.x, y + p.y}; }
+    Point() = default;
+    Point(std::type_identity_t<T> x, std::type_identity_t<T> y) : x(x), y(y) {}
 
-    Point operator-(Point p) const { return {x - p.x, y - p.y}; }
+    template <class U>
+        requires ((std::is_integral_v<U> || std::is_same_v<U, __int128_t>) && std::is_same_v<T, Real>)
+    Point(Point<U> p) : x(p.x), y(p.y) {}
 
-    Point operator*(Real k) const { return {x * k, y * k}; }
+    friend Point operator+(Point a, Point b) { return {a.x + b.x, a.y + b.y}; }
 
-    Point operator/(Real k) const {
+    friend Point operator-(Point a, Point b) { return {a.x - b.x, a.y - b.y}; }
+
+    Point operator*(T k) const { return {x * k, y * k}; }
+
+    template <std::floating_point F>
+        requires std::is_integral_v<T>
+    Point<Real> operator*(F k) const { return Point<Real>(*this) * Real(k); }
+
+    Point<Real> operator/(Real k) const {
         assert(k != 0);
         return {x / k, y / k};
     }
@@ -35,44 +54,58 @@ struct Point {
     bool operator<(Point p) const { return std::tie(x, y) < std::tie(p.x, p.y); }
 };
 
-inline Real dot(Point a, Point b) {
-    return a.x * b.x + a.y * b.y;
+template <class X, class Y>
+Point(X, Y) -> Point<std::conditional_t<std::is_integral_v<std::common_type_t<X, Y>>, Integer, Real>>;
+
+template <class T>
+inline Wide<T> dot(Point<T> a, Point<T> b) {
+    return Wide<T>(a.x) * b.x + Wide<T>(a.y) * b.y;
 }
 
-inline Real cross(Point a, Point b) {
-    return a.x * b.y - a.y * b.x;
+template <class T>
+inline Wide<T> cross(Point<T> a, Point<T> b) {
+    return Wide<T>(a.x) * b.y - Wide<T>(a.y) * b.x;
 }
 
-inline Real cross(Point a, Point b, Point c) {
+template <class T>
+inline Wide<T> cross(Point<T> a, Point<T> b, Point<T> c) {
     return cross(b - a, c - a);
 }
 
-inline Real norm2(Point a) {
+template <class T>
+inline Wide<T> norm2(Point<T> a) {
     return dot(a, a);
 }
 
-inline Real length(Point a) {
-    return std::hypot(a.x, a.y);
+template <class T>
+inline Real length(Point<T> a) {
+    return std::hypot(Real(a.x), Real(a.y));
 }
 
-inline Real distance(Point a, Point b) {
+template <class T>
+inline Real distance(Point<T> a, Point<T> b) {
     return length(a - b);
 }
 
-inline bool equal(Point a, Point b) {
+template <class T>
+inline bool equal(Point<T> a, Point<T> b) {
+    if constexpr (std::is_integral_v<T>) return a == b;
     return distance(a, b) <= eps;
 }
 
-inline Point perpendicular(Point a) {
+template <class T>
+inline Point<T> perpendicular(Point<T> a) {
     return {-a.y, a.x};
 }
 
-inline Point rotate(Point a, Real rad) {
+template <class T>
+inline Point<Real> rotate(Point<T> a, Real rad) {
     return a * std::cos(rad) + perpendicular(a) * std::sin(rad);
 }
 
 // 反時計回り +1, 時計回り -1, 同一直線 0
-inline int ccw(Point a, Point b, Point c) {
+template <class T>
+inline int ccw(Point<T> a, Point<T> b, Point<T> c) {
     return sign(cross(a, b, c));
 }
 } // namespace geometry

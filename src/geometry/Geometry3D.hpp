@@ -10,16 +10,32 @@
  * @commit 2171c7a
  */
 namespace geometry {
+template <class T = Integer>
 struct Point3D {
-    Real x = 0, y = 0, z = 0;
+    T x = 0, y = 0, z = 0;
 
-    Point3D operator+(Point3D p) const { return {x + p.x, y + p.y, z + p.z}; }
+    Point3D() = default;
+    Point3D(std::type_identity_t<T> x, std::type_identity_t<T> y, std::type_identity_t<T> z) : x(x), y(y), z(z) {}
 
-    Point3D operator-(Point3D p) const { return {x - p.x, y - p.y, z - p.z}; }
+    template <class U>
+        requires ((std::is_integral_v<U> || std::is_same_v<U, __int128_t>) && std::is_same_v<T, Real>)
+    Point3D(Point3D<U> p) : x(p.x), y(p.y), z(p.z) {}
 
-    Point3D operator*(Real k) const { return {x * k, y * k, z * k}; }
+    friend Point3D operator+(Point3D a, Point3D b) {
+        return {a.x + b.x, a.y + b.y, a.z + b.z};
+    }
 
-    Point3D operator/(Real k) const {
+    friend Point3D operator-(Point3D a, Point3D b) {
+        return {a.x - b.x, a.y - b.y, a.z - b.z};
+    }
+
+    Point3D operator*(T k) const { return {x * k, y * k, z * k}; }
+
+    template <std::floating_point F>
+        requires (!std::is_floating_point_v<T>)
+    Point3D<Real> operator*(F k) const { return Point3D<Real>(*this) * Real(k); }
+
+    Point3D<Real> operator/(Real k) const {
         assert(k != 0);
         return {x / k, y / k, z / k};
     }
@@ -27,40 +43,67 @@ struct Point3D {
     bool operator==(const Point3D&) const = default;
 };
 
-inline Real dot(Point3D a, Point3D b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
+template <class X, class Y, class Z>
+Point3D(X, Y, Z) -> Point3D<std::conditional_t<std::is_integral_v<std::common_type_t<X, Y, Z>>, Integer, Real>>;
+
+template <class T, class U = T>
+inline auto dot(Point3D<T> a, Point3D<U> b) {
+    using W = Wide<std::common_type_t<T, U>>;
+    return W(a.x) * b.x + W(a.y) * b.y + W(a.z) * b.z;
 }
 
-inline Point3D cross(Point3D a, Point3D b) {
-    return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
+template <class T>
+inline Point3D<Wide<T>> cross(Point3D<T> a, Point3D<T> b) {
+    using W = Wide<T>;
+    return {W(a.y) * b.z - W(a.z) * b.y, W(a.z) * b.x - W(a.x) * b.z,
+            W(a.x) * b.y - W(a.y) * b.x};
 }
 
-inline Real norm2(Point3D a) {
+template <class T>
+inline Wide<T> norm2(Point3D<T> a) {
     return dot(a, a);
 }
 
-inline Real length(Point3D a) {
-    return std::sqrt(norm2(a));
+template <class T>
+inline Real length(Point3D<T> a) {
+    return std::hypot(Real(a.x), Real(a.y), Real(a.z));
 }
 
-inline Real distance(Point3D a, Point3D b) {
+template <class T>
+inline Real distance(Point3D<T> a, Point3D<T> b) {
     return length(a - b);
 }
 
-inline Real signed_volume(Point3D a, Point3D b, Point3D c, Point3D d) {
-    return dot(cross(b - a, c - a), d - a) / 6;
+template <class T>
+inline Wide<T> signed_volume6(Point3D<T> a, Point3D<T> b, Point3D<T> c, Point3D<T> d) {
+    return dot(cross(b - a, c - a), d - a);
 }
 
-struct Plane {
-    Point3D point, normal;
+template <class T>
+inline Real signed_volume(Point3D<T> a, Point3D<T> b, Point3D<T> c, Point3D<T> d) {
+    return Real(signed_volume6(a, b, c, d)) / 6;
+}
 
-    Plane(Point3D a, Point3D b, Point3D c) : point(a), normal(cross(b - a, c - a)) {
-        assert(length(normal) > eps);
-        normal = normal / length(normal);
+template <class T = Integer>
+struct Plane {
+    Point3D<T> point;
+    Point3D<Wide<T>> normal;
+
+    Plane(Point3D<T> a, Point3D<T> b, Point3D<T> c) : point(a), normal(cross(b - a, c - a)) {
+        if constexpr (std::is_integral_v<T>) {
+            assert(normal != Point3D<Wide<T>>{});
+        } else {
+            assert(length(normal) > eps);
+            normal = normal / length(normal);
+        }
     }
 
-    Real signed_distance(Point3D p) const { return dot(p - point, normal); }
+    Real signed_distance(Point3D<T> p) const {
+        return dot(normal, p - point) / length(normal);
+    }
 
-    Point3D projection(Point3D p) const { return p - normal * signed_distance(p); }
+    Point3D<Real> projection(Point3D<T> p) const {
+        return p - normal * (Real(dot(normal, p - point)) / norm2(normal));
+    }
 };
 } // namespace geometry

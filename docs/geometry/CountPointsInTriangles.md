@@ -8,7 +8,7 @@ documentation_of: //src/geometry/CountPointsInTriangles.hpp
 ## コンストラクタ
 
 ```cpp
-CountPointsInTriangles counter(const std::vector<Point>& a, std::vector<Point> b)
+CountPointsInTriangles<T> counter(const std::vector<Point<T>>& a, std::vector<Point<T>> b)
 ```
 
 頂点候補 `a` と、数える点の列 `b` を登録します。
@@ -53,9 +53,9 @@ int counter.query(int i, int j, int k, bool include_boundary = false)
 
 int main() {
     using namespace geometry;
-    std::vector<Point> a{ {0, 0}, {4, 0}, {0, 4} };
-    std::vector<Point> b{ {1, 1}, {2, 2}, {0, 0}, {3, 3} };
-    CountPointsInTriangles counter(a, b);
+    std::vector<Point<Integer>> a{ {0, 0}, {4, 0}, {0, 4} };
+    std::vector<Point<Integer>> b{ {1, 1}, {2, 2}, {0, 0}, {3, 3} };
+    CountPointsInTriangles<Integer> counter(a, b);
     assert(counter.query(0, 1, 2) == 1);
     assert(counter.query(0, 1, 2, true) == 3);
 }

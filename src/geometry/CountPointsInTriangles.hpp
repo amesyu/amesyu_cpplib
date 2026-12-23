@@ -11,19 +11,21 @@
  * @commit 2171c7a
  */
 namespace geometry {
+template <class T = Integer>
 class CountPointsInTriangles {
     // a[i] < p < a[j] (辞書順) のうち、辺 ij より下 / 辺上を含めて下にある点数。
     struct Edge {
         int below = 0, below_or_on = 0;
     };
-    std::vector<Point> a;
+    std::vector<Point<T>> a;
     std::vector<int> at;
     std::vector<std::vector<Edge>> edges;
 
 public:
-    CountPointsInTriangles(const std::vector<Point>& vertices, std::vector<Point> points)
+    CountPointsInTriangles(const std::vector<Point<T>>& vertices, std::vector<Point<T>> points)
         : a(vertices), at(a.size()), edges(a.size(), std::vector<Edge>(a.size())) {
         int n = a.size();
+        assert(n <= 10000);
         std::vector<int> order(n);
         std::iota(order.begin(), order.end(), 0);
         std::sort(order.begin(), order.end(), [&](int i, int j) { return a[i] < a[j]; });
@@ -32,8 +34,8 @@ public:
             auto [first, right] = std::equal_range(points.begin(), points.end(), a[i]);
             at[i] = right - first;
             // 辞書順で右側の点だけなら、外積の符号だけで偏角を比較できる。
-            std::vector<Point> angles(right, points.end());
-            auto less = [&](Point p, Point q) { return cross(a[i], p, q) > 0; };
+            std::vector<Point<T>> angles(right, points.end());
+            auto less = [&](Point<T> p, Point<T> q) { return cross(a[i], p, q) > 0; };
             std::sort(angles.begin(), angles.end(), less);
             FenwickTree<int> bit(angles.size());
             for (int j : order) {
@@ -57,7 +59,7 @@ public:
         if (a[j] < a[i]) std::swap(i, j);
 
         Edge ij = edges[i][j], jk = edges[j][k], ik = edges[i][k];
-        Real d = cross(a[i], a[j], a[k]);
+        auto d = cross(a[i], a[j], a[k]);
         if (d == 0) {
             if (!include_boundary) return 0;
             if (a[i] == a[k]) return at[i];

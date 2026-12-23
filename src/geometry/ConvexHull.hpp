@@ -12,18 +12,19 @@
  */
 namespace geometry {
 // Monotone Chain. keep_collinear=true で辺上の点を残す.
-inline Polygon convex_hull(Polygon p, bool keep_collinear = false) {
+template <class T = Integer>
+inline Polygon<T> convex_hull(Polygon<T> p, bool keep_collinear = false) {
     std::sort(p.begin(), p.end());
     p.erase(std::unique(p.begin(), p.end()), p.end());
     int n = p.size();
     if (n <= 2) return p;
     if (keep_collinear &&
-        std::all_of(p.begin(), p.end(), [&](Point x) { return !ccw(p.front(), p.back(), x); }))
+        std::all_of(p.begin(), p.end(), [&](Point<T> x) { return !ccw(p.front(), p.back(), x); }))
         return p;
-    Polygon hull;
+    Polygon<T> hull;
     for (int pass = 0; pass < 2; ++pass) {
         int start = hull.size();
-        for (Point x : p) {
+        for (Point<T> x : p) {
             while (int(hull.size()) >= start + 2) {
                 int d = ccw(hull[hull.size() - 2], hull.back(), x);
                 if (d > 0 || (keep_collinear && !d)) break;
@@ -37,14 +38,15 @@ inline Polygon convex_hull(Polygon p, bool keep_collinear = false) {
     return hull;
 }
 
-inline Polygon graham_scan(Polygon p) {
+template <class T = Integer>
+inline Polygon<T> graham_scan(Polygon<T> p) {
     if (p.empty()) return p;
-    auto first = std::min_element(p.begin(), p.end(), [](Point a, Point b) {
+    auto first = std::min_element(p.begin(), p.end(), [](Point<T> a, Point<T> b) {
         return std::tie(a.y, a.x) < std::tie(b.y, b.x);
     });
     arg_sort(p, *first);
     p.erase(std::unique(p.begin(), p.end()), p.end());
-    Polygon h;
+    Polygon<T> h;
     for (auto x : p) {
         while (h.size() >= 2 && ccw(h[h.size() - 2], h.back(), x) <= 0) h.pop_back();
         h.push_back(x);

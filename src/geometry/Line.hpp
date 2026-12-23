@@ -10,38 +10,45 @@
  * @commit 2171c7a
  */
 namespace geometry {
+template <class T = Integer>
 struct Line {
-    Point a, b;
+    Point<T> a, b;
 
-    Line(Point a, Point b) : a(a), b(b) { assert(!equal(a, b)); }
+    Line(Point<T> a, Point<T> b) : a(a), b(b) { assert(!equal(a, b)); }
 
-    Point dir() const { return b - a; }
+    Point<T> dir() const { return b - a; }
 
-    bool contains(Point p) const { return ccw(a, b, p) == 0; }
+    bool contains(Point<T> p) const { return ccw(a, b, p) == 0; }
 };
 
-inline bool parallel(Line a, Line b) {
+template <class T>
+inline bool parallel(Line<T> a, Line<T> b) {
     return sign(cross(a.dir(), b.dir())) == 0;
 }
 
-inline bool orthogonal(Line a, Line b) {
+template <class T>
+inline bool orthogonal(Line<T> a, Line<T> b) {
     return sign(dot(a.dir(), b.dir())) == 0;
 }
 
-inline Point projection(Line l, Point p) {
-    Point v = l.dir();
-    return l.a + v * (dot(p - l.a, v) / norm2(v));
+template <class T>
+inline Point<Real> projection(Line<T> l, std::type_identity_t<Point<T>> p) {
+    Point<T> v = l.dir();
+    return l.a + v * (Real(dot(p - l.a, v)) / norm2(v));
 }
 
-inline Point reflection(Line l, Point p) {
+template <class T>
+inline Point<Real> reflection(Line<T> l, std::type_identity_t<Point<T>> p) {
     return projection(l, p) * 2 - p;
 }
 
-inline Real distance(Line l, Point p) {
-    return std::abs(cross(l.dir(), p - l.a)) / length(l.dir());
+template <class T>
+inline Real distance(Line<T> l, std::type_identity_t<Point<T>> p) {
+    return std::abs(Real(cross(l.dir(), p - l.a))) / length(l.dir());
 }
 
-inline Real distance(Line a, Line b) {
+template <class T>
+inline Real distance(Line<T> a, Line<T> b) {
     return parallel(a, b) ? distance(a, b.a) : 0;
 }
 } // namespace geometry

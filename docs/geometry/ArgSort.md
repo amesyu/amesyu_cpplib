@@ -6,7 +6,7 @@ documentation_of: //src/geometry/ArgSort.hpp
 ## arg_sort(p, origin)
 
 ```cpp
-void arg_sort(std::vector<Point>& p, Point origin = {})
+void arg_sort(std::vector<Point<T>>& p, Point<T> origin = {})
 ```
 
 `arg_sort(p, origin = {})` は点列 `p` を基準点 `origin` から見た偏角の昇順にその場で並べ替えます。基準点の既定値は原点です。
@@ -29,9 +29,9 @@ void arg_sort(std::vector<Point>& p, Point origin = {})
 
 int main() {
     using namespace geometry;
-    std::vector<Point> p{ {-1, 0}, {2, 0}, {0, -1}, {0, 0}, {0, 1} };
+    std::vector<Point<Integer>> p{ {-1, 0}, {2, 0}, {0, -1}, {0, 0}, {0, 1} };
     arg_sort(p);
-    assert((p == std::vector<Point>{ {0, -1}, {0, 0}, {2, 0}, {0, 1}, {-1, 0} }));
+    assert((p == std::vector<Point<Integer>>{ {0, -1}, {0, 0}, {2, 0}, {0, 1}, {-1, 0} }));
 }
 ```
 

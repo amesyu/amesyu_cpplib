@@ -3,15 +3,15 @@ title: "Circle"
 documentation_of: //src/geometry/Circle.hpp
 ---
 
-`geometry::Circle` は中心と半径で円を表し、面積の計算や点の内外判定を行います。
+`geometry::Circle<T>` は中心と半径で円を表し、面積の計算や点の内外判定を行います。
 
 ## コンストラクタ
 
 ```cpp
-Circle c(Point center, Real radius)
+Circle<T> c(Point<T> center, T radius)
 ```
 
-中心 `center`、半径 `radius` の円を作ります。
+中心 `center`、半径 `radius` の円を作ります。中心座標と半径の型は共通です。
 
 **制約**
 
@@ -21,10 +21,10 @@ Circle c(Point center, Real radius)
 
 ```cpp
 Real c.area()
-int c.contains(Point p)
+int c.contains(Point<T> p)
 ```
 
-`area()` は面積を返します。`contains(p)` は点 $p$ が内部なら $1$、円周上なら $0$、外部なら $-1$ を返します。
+`area()` は面積を返します。`contains(p)` は点 $p$ が内部なら $1$、円周上なら $0$、外部なら $-1$ を返します。整数入力では距離の二乗と半径の二乗を比較します。
 
 ## 使用例
 
@@ -33,7 +33,7 @@ int c.contains(Point p)
 
 int main() {
     using namespace geometry;
-    Circle c({1, 1}, 2);
+    Circle<Integer> c({1, 1}, 2);
     assert(c.contains({1, 1}) == 1);
     assert(c.contains({1, 3}) == 0);
 }

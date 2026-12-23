@@ -10,32 +10,48 @@
  * @commit 2171c7a
  */
 namespace geometry {
-using Polygon = std::vector<Point>;
+template <class T = Integer>
+using Polygon = std::vector<Point<T>>;
 
-inline Real signed_area(const Polygon& p) {
-    Real s = 0;
+template <class T>
+inline Wide<T> signed_area2(const Polygon<T>& p) {
+    Wide<T> s = 0;
     for (int i = 1; i + 1 < int(p.size()); ++i) s += cross(p[0], p[i], p[i + 1]);
-    return s / 2;
+    return s;
 }
 
-inline Real area(const Polygon& p) {
+template <class T>
+inline Wide<T> area2(const Polygon<T>& p) {
+    auto s = signed_area2(p);
+    return s < 0 ? -s : s;
+}
+
+template <class T>
+inline Real signed_area(const Polygon<T>& p) {
+    return Real(signed_area2(p)) / 2;
+}
+
+template <class T>
+inline Real area(const Polygon<T>& p) {
     return std::abs(signed_area(p));
 }
 
 // 内部 1, 境界 0, 外部 -1
-inline int contains(const Polygon& p, Point q) {
+template <class T>
+inline int contains(const Polygon<T>& p, Point<T> q) {
     bool inside = false;
     int n = p.size();
     for (int i = 0; i < n; ++i) {
-        Point a = p[i], b = p[(i + 1) % n];
-        if (Segment{a, b}.contains(q)) return 0;
+        Point<T> a = p[i], b = p[(i + 1) % n];
+        if (Segment<T>{a, b}.contains(q)) return 0;
         if (a.y > b.y) std::swap(a, b);
         if (a.y <= q.y && q.y < b.y && cross(a, b, q) > 0) inside = !inside;
     }
     return inside ? 1 : -1;
 }
 
-inline bool is_convex(const Polygon& p) {
+template <class T>
+inline bool is_convex(const Polygon<T>& p) {
     int n = p.size(), direction = 0;
     for (int i = 0; i < n; ++i) {
         int d = ccw(p[i], p[(i + 1) % n], p[(i + 2) % n]);

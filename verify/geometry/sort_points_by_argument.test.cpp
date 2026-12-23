@@ -6,8 +6,8 @@ int main() {
     std::cin.tie(nullptr);
     int n;
     std::cin >> n;
-    std::vector<geometry::Point> p(n);
+    std::vector<geometry::Point<geometry::Integer>> p(n);
     for (auto& v : p) std::cin >> v.x >> v.y;
     geometry::arg_sort(p);
-    for (auto v : p) std::cout << (long long)v.x << ' ' << (long long)v.y << '\n';
+    for (auto v : p) std::cout << v.x << ' ' << v.y << '\n';
 }

@@ -8,8 +8,8 @@ documentation_of: //src/geometry/RotatingCalipers.hpp
 ## rotating_calipers(H), convex_diameter(H)
 
 ```cpp
-std::pair<int, int> rotating_calipers(const Polygon& H)
-Real convex_diameter(const Polygon& H)
+std::pair<int, int> rotating_calipers(const Polygon<T>& H)
+Real convex_diameter(const Polygon<T>& H)
 ```
 
 `rotating_calipers(H)` は凸包の最遠点対の添字、`convex_diameter(H)` はその距離を返します。`convex_diameter(H)` は空の凸包では $0$ を返します。
@@ -32,7 +32,7 @@ Real convex_diameter(const Polygon& H)
 
 int main() {
     using namespace geometry;
-    Polygon h = convex_hull({ {0, 0}, {3, 0}, {0, 4}});
+    Polygon<Integer> h = convex_hull<Integer>({ {0, 0}, {3, 0}, {0, 4}});
     auto [i, j] = rotating_calipers(h);
     assert(distance(h[i], h[j]) == 5);
 }

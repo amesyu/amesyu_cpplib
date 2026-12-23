@@ -6,8 +6,8 @@ documentation_of: //src/geometry/ConvexHull.hpp
 ## convex_hull(p, keep_collinear), graham_scan(p)
 
 ```cpp
-Polygon convex_hull(Polygon p, bool keep_collinear = false)
-Polygon graham_scan(Polygon p)
+Polygon<T> convex_hull(Polygon<T> p, bool keep_collinear = false)
+Polygon<T> graham_scan(Polygon<T> p)
 ```
 
 `convex_hull(p)` は重複と辺上の中間点を除いた凸包の頂点を反時計回りに返します。`keep_collinear = true` を指定すると辺上の点も残します。`graham_scan(p)` でも凸包を求められます。
@@ -28,7 +28,7 @@ Polygon graham_scan(Polygon p)
 
 int main() {
     using namespace geometry;
-    Polygon p{ {0, 0}, {1, 0}, {2, 0}, {0, 1}};
+    Polygon<Integer> p{ {0, 0}, {1, 0}, {2, 0}, {0, 1}};
     assert(convex_hull(p).size() == 3);
     assert(convex_hull(p, true).size() == 4);
 }
