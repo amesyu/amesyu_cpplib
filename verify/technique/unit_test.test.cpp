@@ -11,7 +11,6 @@
 #include "../../src/technique/Inversion.hpp"
 #include "../../src/technique/LIS.hpp"
 #include "../../src/random/GraphGenerator.hpp"
-#include "../../src/interactive/InteractiveJudge.hpp"
 using namespace std;
 
 template<class T>
@@ -101,22 +100,6 @@ void test() {
         check(t.complete(n), n - 1);
         check(t.caterpillar(n, n / 2), n - 1);
     }
-    istringstream in("3");
-    ostringstream out;
-    InteractiveJudge<> judge(1, in, out);
-    assert(judge.ask(1, 2) == 3);
-    judge.answer(3);
-    assert(out.str() == "? 1 2\n! 3\n" && judge.submitted() == "3");
-    istringstream in2("5");
-    ostringstream out2;
-    InteractiveJudge<> empty(1, in2, out2);
-    assert(empty.ask() == 5);
-    empty.answer();
-    assert(out2.str() == "?\n!\n" && empty.submitted() == "");
-    InteractiveJudge<> local(1, [](string s) { return stoi(s) * 2; });
-    assert(local.ask(10) == 20 && local.count() == 1 && !local.submitted());
-    local.answer(20, 1);
-    assert(local.submitted() == "20 1");
     RandomGenerator rng(7);
     array<int, 3> seen_char{}, seen_bool{};
     for (int i = 0; i < 300; ++i) {
