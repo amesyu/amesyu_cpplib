@@ -93,9 +93,9 @@
 | RangeSum | [src/monoid/RangeSum.hpp](src/monoid/RangeSum.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Sum | [src/monoid/Sum.hpp](src/monoid/Sum.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | Xor | [src/monoid/Xor.hpp](src/monoid/Xor.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| GraphGenerator | [src/random/GraphGenerator.hpp](src/random/GraphGenerator.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| RandomGenerator | [src/random/RandomGenerator.hpp](src/random/RandomGenerator.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| TreeGenerator | [src/random/TreeGenerator.hpp](src/random/TreeGenerator.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| GraphGenerator | [src/random/GraphGenerator.hpp](src/random/GraphGenerator.hpp) | 2026-12-23 16:40 | [`3a0fb6f`](https://github.com/amesyu/amesyu_cpplib/commit/3a0fb6fb1fe66fba96f8d3809c2d30540175f2ab) |
+| RandomGenerator | [src/random/RandomGenerator.hpp](src/random/RandomGenerator.hpp) | 2026-12-23 16:40 | [`3a0fb6f`](https://github.com/amesyu/amesyu_cpplib/commit/3a0fb6fb1fe66fba96f8d3809c2d30540175f2ab) |
+| TreeGenerator | [src/random/TreeGenerator.hpp](src/random/TreeGenerator.hpp) | 2026-12-23 16:40 | [`3a0fb6f`](https://github.com/amesyu/amesyu_cpplib/commit/3a0fb6fb1fe66fba96f8d3809c2d30540175f2ab) |
 | BinaryTrie | [src/segment-tree/BinaryTrie.hpp](src/segment-tree/BinaryTrie.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | DisjointSparseTable | [src/segment-tree/DisjointSparseTable.hpp](src/segment-tree/DisjointSparseTable.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | DynamicSegmentTree | [src/segment-tree/DynamicSegmentTree.hpp](src/segment-tree/DynamicSegmentTree.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
@@ -1412,10 +1412,11 @@
 
 `src/random/GraphGenerator.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 16:40 | [`3a0fb6f`](https://github.com/amesyu/amesyu_cpplib/commit/3a0fb6fb1fe66fba96f8d3809c2d30540175f2ab) | Mix small seeds before the first draw and seed random generators from the clock by default |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
@@ -1427,10 +1428,11 @@
 
 `src/random/RandomGenerator.hpp`
 
-<details><summary>commit 履歴 (5)</summary>
+<details><summary>commit 履歴 (6)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 16:40 | [`3a0fb6f`](https://github.com/amesyu/amesyu_cpplib/commit/3a0fb6fb1fe66fba96f8d3809c2d30540175f2ab) | Mix small seeds before the first draw and seed random generators from the clock by default |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 17:43 | [`26fa13f`](https://github.com/amesyu/amesyu_cpplib/commit/26fa13fad26f504cc01efef0c37ccfaebbd25bb1) | Allow argument-less interactive I/O and any integer type in RandomGenerator::uniform |
@@ -1443,10 +1445,11 @@
 
 `src/random/TreeGenerator.hpp`
 
-<details><summary>commit 履歴 (4)</summary>
+<details><summary>commit 履歴 (5)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 16:40 | [`3a0fb6f`](https://github.com/amesyu/amesyu_cpplib/commit/3a0fb6fb1fe66fba96f8d3809c2d30540175f2ab) | Mix small seeds before the first draw and seed random generators from the clock by default |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |
 | 2026-12-17 16:11 | [`b06e13f`](https://github.com/amesyu/amesyu_cpplib/commit/b06e13f7440c9873a9e0c9749b2b9c354f3a0aee) | Implement competitive programming library headers and add verification tests |
