@@ -106,6 +106,7 @@
 - [x]: RollbackMo — `RollbackMo.hpp`
 - [v]: UnionFind — `UnionFind.hpp`
 - [x]: WeightedUnionFind — `WeightedUnionFind.hpp`
+- [v]: SubsetSum — `SubsetSum.hpp` (ランダムテストのみ)
 - [v]: ExtPriorityQueue — `ExtPriorityQueue.hpp` (ランダムテストのみ)
 
 ## Binary Search (`src/binary-search/`)
