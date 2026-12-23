@@ -56,7 +56,7 @@
 | Line | [src/geometry/Line.hpp](src/geometry/Line.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
 | MinimumEnclosingCircle | [src/geometry/MinimumEnclosingCircle.hpp](src/geometry/MinimumEnclosingCircle.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
 | Point | [src/geometry/Point.hpp](src/geometry/Point.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
-| Polygon | [src/geometry/Polygon.hpp](src/geometry/Polygon.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
+| Polygon | [src/geometry/Polygon.hpp](src/geometry/Polygon.hpp) | 2026-12-23 17:28 | [`4830287`](https://github.com/amesyu/amesyu_cpplib/commit/4830287a7a7109fe0e4fc63e0f9cda85210b80f9) |
 | RotatingCalipers | [src/geometry/RotatingCalipers.hpp](src/geometry/RotatingCalipers.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
 | Segment | [src/geometry/Segment.hpp](src/geometry/Segment.hpp) | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) |
 | BipartiteMatching | [src/graph/BipartiteMatching.hpp](src/graph/BipartiteMatching.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
@@ -899,10 +899,11 @@
 
 `src/geometry/Polygon.hpp`
 
-<details><summary>commit 履歴 (5)</summary>
+<details><summary>commit 履歴 (6)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 17:28 | [`4830287`](https://github.com/amesyu/amesyu_cpplib/commit/4830287a7a7109fe0e4fc63e0f9cda85210b80f9) | Add an O(N^2) is_simple check for polygons |
 | 2026-12-23 17:22 | [`abe1915`](https://github.com/amesyu/amesyu_cpplib/commit/abe19156e2e47ba9286f93b75f3b2dbdd26a3ebe) | Make geometry generic over integer and real coordinates and assert checkable constraints |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-18 22:56 | [`7dfb513`](https://github.com/amesyu/amesyu_cpplib/commit/7dfb5131835e392c4dc6089fa19cfbcdb7c07c16) | Keep cassert in oj-bundle output on GCC 16 and check generated Pages sources |

@@ -6,8 +6,8 @@
 /**
  * @brief Polygon
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/geometry/Polygon.hpp
- * @date 2026-12-23 17:22 (JST)
- * @commit abe1915
+ * @date 2026-12-23 17:28 (JST)
+ * @commit 4830287
  */
 namespace geometry {
 template <class T = Integer>
