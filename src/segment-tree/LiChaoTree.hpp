@@ -6,8 +6,8 @@
 /**
  * @brief LiChaoTree
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/segment-tree/LiChaoTree.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-23 22:52 (JST)
+ * @commit fab4c02
  */
 template <class T = long long> struct LiChaoTree {
     explicit LiChaoTree(std::vector<T> x) : xs(std::move(x)), tree(4 * xs.size()) {}

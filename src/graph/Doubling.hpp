@@ -6,8 +6,8 @@
 /**
  * @brief Doubling
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/graph/Doubling.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-23 22:52 (JST)
+ * @commit fab4c02
  */
 template <monoid::Monoid M> struct Doubling {
     using S = typename M::S;

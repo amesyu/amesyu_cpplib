@@ -5,8 +5,8 @@
 /**
  * @brief LIS
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/typical/LIS.hpp
- * @date 2026-12-22 22:51 (JST)
- * @commit ed64c9c
+ * @date 2026-12-23 22:52 (JST)
+ * @commit fab4c02
  */
 template<class S>
     requires requires(const S& values) { values.size(); values[0]; }

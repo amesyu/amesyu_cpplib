@@ -7,8 +7,8 @@
 /**
  * @brief RectangleSum
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/typical/RectangleSum.hpp
- * @date 2026-12-21 19:02 (JST)
- * @commit 21abdb4
+ * @date 2026-12-23 22:52 (JST)
+ * @commit fab4c02
  */
 namespace rectangle_sum_detail {
 template <class C, class T> struct Sweep {

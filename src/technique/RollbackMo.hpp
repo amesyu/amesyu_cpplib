@@ -5,8 +5,8 @@
 /**
  * @brief RollbackMo
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/technique/RollbackMo.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-23 22:52 (JST)
+ * @commit fab4c02
  */
 // 空区間から追加だけで答えを作り, snapshot() で保存した状態へ rollback() で戻す. O(n√q) 回の追加.
 struct RollbackMo {
