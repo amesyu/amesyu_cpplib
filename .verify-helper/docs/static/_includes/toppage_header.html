@@ -1,4 +1,9 @@
-<h1>{{ site.title }}</h1>
-<!-- oj-verify の既定は workflows/verify/badge.svg (verify という名前のワークフロー) を参照するため上書きする -->
-<a href="{{ site.github.repository_url }}/actions/workflows/update.yml"><img src="{{ site.github.repository_url }}/actions/workflows/update.yml/badge.svg?branch=main" alt="library-update" /></a>
-<a href="{{ site.github.repository_url }}"><img src="https://img.shields.io/github/last-commit/{{ site.github.owner_name }}/{{ site.github.repository_name }}" alt="last commit" /></a>
+<link rel="stylesheet" href="{{ '/assets/css/toppage.css' | relative_url }}">
+<div class="project-heading">
+    <h1>{{ site.title }}</h1>
+    <!-- oj-verify の既定は workflows/verify/badge.svg (verify という名前のワークフロー) を参照するため上書きする -->
+    <a href="{{ site.github.repository_url }}/actions/workflows/update.yml"><img src="{{ site.github.repository_url }}/actions/workflows/update.yml/badge.svg?branch=main" alt="library-update" /></a>
+    <a href="{{ site.github.repository_url }}"><img src="https://img.shields.io/github/last-commit/{{ site.github.owner_name }}/{{ site.github.repository_name }}" alt="last commit" /></a>
+    <a href="{{ site.github.repository_url }}/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0" /></a>
+    <a href="https://atcoder.jp/users/amesyu"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fatcoder-badges.now.sh%2Fapi%2Fatcoder%2Fjson%2Famesyu" alt="amesyu" /></a>
+</div>

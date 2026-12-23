@@ -1,0 +1,47 @@
+{% if include.categories.size > 0 %}
+<div class="file-group" id="{{ include.id }}">
+    <div class="index-heading">
+        <h2>{{ include.title }}</h2>
+        {% if include.id == 'library' and page.data.verificationCategories.size > 0 %}
+            <a href="#verification">検証ファイルへ ↓</a>
+        {% elsif include.id == 'verification' and page.data.libraryCategories.size > 0 %}
+            <a href="#library">ライブラリへ ↑</a>
+        {% endif %}
+    </div>
+
+    <nav class="category-index" aria-label="{{ include.title }} のカテゴリ索引">
+        {% for category in include.categories %}
+        <a href="#{{ category.name | slugify }}">
+            {{ category.name | split: '/' | last | escape }}
+            <span>{{ category.pages.size }}</span>
+        </a>
+        {% endfor %}
+    </nav>
+
+    {% for category in include.categories %}
+    {% assign folder = category.name | split: '/' | last %}
+    <div class="file-category" id="{{ category.name | slugify }}">
+        <div class="index-heading">
+            <h3>{{ category.name | escape }}</h3>
+            <a href="#{{ include.id }}">索引へ ↑</a>
+        </div>
+        <ul>
+            {% for item in category.pages %}
+            {% assign keywords = '' %}
+            {% if include.id == 'library' %}
+                {% comment %}各ヘッダの説明と関数名を検索対象にし、使用例のコードは除く。{% endcomment %}
+                {% assign source = item.path | append: '.md' %}
+                {% assign doc = site.pages | where: 'path', source | first %}
+                {% assign keywords = doc.content | split: '<h2 id="使用例">' | first | split: '## 使用例' | first | strip_html | normalize_whitespace %}
+            {% endif %}
+            <li data-search="{{ site.category_aliases[folder] | escape }} {{ keywords | escape_once }}">
+                <a href="{{ item.path | append: '.html' | relative_url }}">{{ item.icon }} {{ item.title | escape }}
+                    {% if item.title != item.path %}<small>({{ item.path | escape }})</small>{% endif %}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

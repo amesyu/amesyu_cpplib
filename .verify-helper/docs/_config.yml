@@ -12,3 +12,22 @@ timezone: Asia/Tokyo
 
 author:
   name: amesyu
+
+# 目次のディレクトリ名に加えて、日本語や略称でも検索できるようにする。
+category_aliases:
+  binary-search: 二分探索
+  convolution: 畳み込み
+  data-structure: データ構造
+  fenwick-tree: フェニック木 BIT
+  flow: フロー
+  geometry: 幾何
+  graph: グラフ
+  interactive: インタラクティブ 対話
+  math: 数学
+  monoid: モノイド
+  random: 乱数 ランダム
+  segment-tree: セグメント木 セグ木
+  string: 文字列
+  technique: テクニック
+  template: テンプレート
+  tree: 木

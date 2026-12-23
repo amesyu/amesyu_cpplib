@@ -25,8 +25,17 @@ layout: page
         {% assign heading = parts.first | prepend: '<h2' | append: '</h2>' %}
         {% assign title = heading | strip_html %}
         {% assign body = parts.last %}
-        {% if title == '使用例' %}
-            {% assign example = section | prepend: '<h2' %}
+        {% if title == '使用例' or title == '使用例(ランダムテスト)' %}
+            {% capture example %}{{ example }}
+                <div class="usage-example">
+                    {{ heading }}{{ body }}
+                    {% for bundled in page.data.exampleBundles[title] %}
+                        <template>
+                            {% include highlight.html extension="cpp" content=bundled %}
+                        </template>
+                    {% endfor %}
+                </div>
+            {% endcapture %}
         {% elsif body contains '<pre' or body contains complexity or body contains constraints %}
             {% assign id = heading | split: 'id="' | last | split: '"' | first %}
             {% assign paragraphs = body | split: '<p>' %}

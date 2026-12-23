@@ -1,0 +1,13 @@
+<script defer src="{{ '/assets/js/toppage.js' | relative_url }}"></script>
+
+<div class="file-search" role="search" hidden>
+    <div class="index-heading">
+        <label for="library-search">ライブラリを検索</label>
+        <span id="search-status" role="status"></span>
+    </div>
+    <input type="search" id="library-search" autocomplete="off" aria-controls="library verification"
+           placeholder="名前・ファイル名・関数名・概要">
+</div>
+
+{% include toppage_files.html id="library" title="Library Files" categories=page.data.libraryCategories %}
+{% include toppage_files.html id="verification" title="Verification Files" categories=page.data.verificationCategories %}

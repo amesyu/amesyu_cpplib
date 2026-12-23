@@ -1,14 +1,11 @@
 <link rel="stylesheet" href="{{ '/assets/css/copy-button.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/document.css' | relative_url }}">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/jquery-balloon-js@1.1.2/jquery.balloon.min.js" integrity="sha256-ZEYs9VrgAeNuPvs15E39OsyOJaIkXEEt10fzxJ20+2I=" crossorigin="anonymous"></script>
 <script defer src="{{ '/assets/js/copy-button.js' | relative_url }}"></script>
 
 <div class="source-code">
     <h2 id="code">Code</h2>
-    <span><a id="unbundled"></a></span>
     {% include highlight.html extension=page.data._pathExtension content=page.data.code %}
-
-    <span class="bundle-anchor"><a id="bundled"></a></span>
-    {% include highlight.html extension=page.data._pathExtension content=page.data.bundledCode %}
+    <template>
+        {% include highlight.html extension=page.data._pathExtension content=page.data.bundledCode %}
+    </template>
 </div>

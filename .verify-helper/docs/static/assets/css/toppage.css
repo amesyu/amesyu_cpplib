@@ -1,0 +1,121 @@
+.project-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.project-heading h1 {
+    margin: 0 10px 0 0;
+}
+
+.project-heading img {
+    display: block;
+}
+
+.index-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-bottom: 10px;
+}
+
+.index-heading h2,
+.index-heading h3 {
+    margin: 0;
+}
+
+.index-heading a,
+#search-status {
+    font-size: 13px;
+}
+
+.file-search {
+    margin: 24px 0;
+}
+
+.file-search label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #393939;
+}
+
+#library-search {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #b6c6d2;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 16px;
+    color: #222;
+}
+
+#library-search:focus {
+    outline: 2px solid #267cb9;
+    outline-offset: 1px;
+}
+
+.category-index {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 14px 0 24px;
+}
+
+.category-index a:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 8px 10px;
+    background: #f4f8fb;
+    border-radius: 4px;
+    color: #176a9e;
+    overflow-wrap: anywhere;
+}
+
+.category-index span {
+    flex: none;
+    font-size: 12px;
+    color: #596d7a;
+    font-variant-numeric: tabular-nums;
+}
+
+.category-index a:hover,
+.category-index a:focus-visible {
+    background: #e2eff8;
+}
+
+.file-group,
+.file-category {
+    scroll-margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+
+.file-category:target h3 {
+    color: #176a9e;
+}
+
+/* スマホではテーマのタイトルが本文のすぐ上に表示される。 */
+@media (max-width: 960px) {
+    .wrapper > header + section .project-heading h1 {
+        display: none;
+    }
+}
+
+@media (max-width: 740px) {
+    .category-index {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 360px) {
+    .category-index a:not([hidden]) {
+        padding: 9px 6px;
+        font-size: 13px;
+    }
+}

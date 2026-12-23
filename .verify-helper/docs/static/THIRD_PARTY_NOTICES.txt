@@ -2,7 +2,7 @@ online-judge-tools/verification-helper
 https://github.com/online-judge-tools/verification-helper
 
 The documentation site uses templates, stylesheets and JavaScript from
-verification-helper, including a modified top page header and document templates.
+verification-helper, including modified top page and document templates.
 
 MIT License
 
