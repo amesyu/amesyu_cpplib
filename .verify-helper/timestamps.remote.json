@@ -12,6 +12,7 @@
   "verify/data-structure/rollback_mo.test.cpp": "2026-12-20 16:57:45 +0000",
   "verify/data-structure/static_range_sum.test.cpp": "2026-12-20 16:57:45 +0000",
   "verify/data-structure/static_rectangle_add_rectangle_sum.test.cpp": "2026-12-22 13:52:16 +0000",
+  "verify/data-structure/subset_sum.test.cpp": "2026-12-23 08:41:14 +0000",
   "verify/data-structure/unionfind.test.cpp": "2026-12-20 16:57:45 +0000",
   "verify/data-structure/unit_test.test.cpp": "2026-12-22 13:52:16 +0000",
   "verify/data-structure/weighted_union_find.test.cpp": "2026-12-20 16:57:45 +0000",
