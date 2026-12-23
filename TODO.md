@@ -4,9 +4,11 @@
 
 ## Segment Tree (`src/segment-tree/`)
 - [v]: SegmentTree, LazySegmentTree — `SegmentTree.hpp`, `LazySegmentTree.hpp`
+- [v]: CompressedSegmentTree, CompressedLazySegmentTree — `CompressedSegmentTree.hpp`, `CompressedLazySegmentTree.hpp`
 - [v]: SegmentTreeBeats — `SegmentTreeBeats.hpp`
 - [x]: DynamicSegmentTree — `DynamicSegmentTree.hpp`
 - [x]: PersistentArray, PersistentSegmentTree, PersistentLazySegmentTree — `PersistentArray.hpp`, `PersistentSegmentTree.hpp`, `PersistentLazySegmentTree.hpp`
+- [v]: DynamicLazySegmentTree — `DynamicLazySegmentTree.hpp`
 - [v]: DisjointSparseTable — `DisjointSparseTable.hpp`
 - [x]: SqrtTree — `SqrtTree.hpp`
 - [x]: BinaryTrie — `BinaryTrie.hpp`
@@ -35,6 +37,7 @@
 - [v]: FrequencyTableOfTreeDistance — `FrequencyTableOfTreeDistance.hpp`
 
 ## Fenwick Tree (BIT) (`src/fenwick-tree/`)
+- [v]: CompressedFenwickTree — `CompressedFenwickTree.hpp` (ランダムテストのみ)
 - [v]: DynamicFenwickTree — `DynamicFenwickTree.hpp`
 - [v]: FenwickTree — `FenwickTree.hpp` (`FenwickTree`, `ExFenwickTree`)
 
