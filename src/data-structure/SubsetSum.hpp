@@ -5,6 +5,8 @@
 /**
  * @brief SubsetSum
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/data-structure/SubsetSum.hpp
+ * @date 2026-12-23 17:40 (JST)
+ * @commit ab1949e
  * @see https://codeforces.com/blog/entry/160077
  */
 struct SubsetSum {

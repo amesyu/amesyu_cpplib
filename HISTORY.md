@@ -36,6 +36,7 @@
 | RectangleSum | [src/data-structure/RectangleSum.hpp](src/data-structure/RectangleSum.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
 | RollbackMo | [src/data-structure/RollbackMo.hpp](src/data-structure/RollbackMo.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | StaticRectangleAddRectangleSum | [src/data-structure/StaticRectangleAddRectangleSum.hpp](src/data-structure/StaticRectangleAddRectangleSum.hpp) | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) |
+| SubsetSum | [src/data-structure/SubsetSum.hpp](src/data-structure/SubsetSum.hpp) | 2026-12-23 17:40 | [`ab1949e`](https://github.com/amesyu/amesyu_cpplib/commit/ab1949e0cdf2498d91d4ffd522f4e64eb031d0ff) |
 | UnionFind | [src/data-structure/UnionFind.hpp](src/data-structure/UnionFind.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | WaveletMatrix | [src/data-structure/WaveletMatrix.hpp](src/data-structure/WaveletMatrix.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | WeightedUnionFind | [src/data-structure/WeightedUnionFind.hpp](src/data-structure/WeightedUnionFind.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
@@ -588,6 +589,18 @@
 | --- | --- | --- |
 | 2026-12-21 19:02 | [`21abdb4`](https://github.com/amesyu/amesyu_cpplib/commit/21abdb4327cc34d6606651314e27e7a087d08e40) | Use C, Key and S for coordinate, sparse key and sequence template parameters |
 | 2026-12-21 18:07 | [`5a5c418`](https://github.com/amesyu/amesyu_cpplib/commit/5a5c4181374a33d6ccb4f2472eef540e053687e4) | Add RectangleSum and StaticRectangleAddRectangleSum with docs and verification |
+
+</details>
+
+## SubsetSum
+
+`src/data-structure/SubsetSum.hpp`
+
+<details><summary>commit 履歴 (1)</summary>
+
+| 日時 | commit | message |
+| --- | --- | --- |
+| 2026-12-23 17:40 | [`ab1949e`](https://github.com/amesyu/amesyu_cpplib/commit/ab1949e0cdf2498d91d4ffd522f4e64eb031d0ff) | Add SubsetSum for online integer subset sums in O(N + S) |
 
 </details>
 
