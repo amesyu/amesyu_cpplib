@@ -5,13 +5,13 @@ documentation_of: //src/string/AhoCorasick.hpp
 
 `AhoCorasick ac` で複数パターンの文字列検索を行います。文字の種類数を固定し、パターン数を $P$、合計長を $L$、最長パターン長を $H$、Trie の節点数を $V$ とします。
 
-## add
+## add(s)
 
 ```cpp
 int ac.add(std::string_view s)
 ```
 
-パターンを登録し、0 始まりの登録番号を返します。同じ文字列も複数回登録できます。
+パターンを登録し、0-indexed の登録番号を返します。同じ文字列も複数回登録できます。
 
 **制約**
 
@@ -24,7 +24,7 @@ int ac.add(std::string_view s)
 
 - 全登録の合計で $\Theta(L+P)$ 時間
 
-## build
+## build()
 
 ```cpp
 void ac.build()
@@ -36,7 +36,7 @@ void ac.build()
 
 - $O(L)$ 時間
 
-## move
+## move(v, c)
 
 ```cpp
 int ac.move(int v, char c)
@@ -47,14 +47,14 @@ int ac.move(int v, char c)
 **制約**
 
 - $0 \le v < V$
-- 根は 0
+- 根は $0$
 - `build()` を実行済み
 
 **計算量**
 
-- 単発では $O(H)$ 時間。根から順に文字列を読む場合は 1 文字あたり amortized $\Theta(1)$ 時間
+- 単発では $O(H)$ 時間。根から順に文字列を読む場合は $1$ 文字あたり amortized $\Theta(1)$ 時間
 
-## count
+## count(text)
 
 ```cpp
 std::vector<int> ac.count(std::string_view text)

@@ -3,7 +3,7 @@ title: "SparseFPSPow"
 documentation_of: //src/convolution/SparseFPSPow.hpp
 ---
 
-## sparse_fps_pow
+## sparse_fps_pow(f, k, N)
 
 ```cpp
 std::vector<Mint> sparse_fps_pow(const std::vector<Mint>& f, long long k, int N)
@@ -20,8 +20,7 @@ std::vector<Mint> sparse_fps_pow(const std::vector<Mint>& f, long long k, int N)
 
 **計算量**
 
-- 法 $P$ を固定し、非零項の数を $S$ とすると、$1 \le k$ で $O(M+N+NS+\log k)$ 時間
-- $k=0$ の場合は $\Theta(N)$ 時間
+- 法 $P$ を固定し、非零項の数を $S$ とすると、$O(M+N+NS+\log k)$ 時間
 - 出力を含めて $\Theta(N)$ 空間
 
 ## 使用例

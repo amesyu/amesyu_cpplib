@@ -1,0 +1,87 @@
+---
+layout: page
+---
+
+{% include document_header.html %}
+
+{% comment %}
+  docs の ## 見出しごとに分け、Jekyll が付けた ID を一覧からのリンクに使う。
+  冒頭の最初の段落を概要とし、型の表や共通の制約は詳細に残す。
+{% endcomment %}
+{% assign sections = content | split: '<h2' %}
+{% assign intro = sections.first | strip %}
+{% if intro contains '</p>' %}
+    {% assign overview = intro | split: '</p>' | first | append: '</p>' %}
+    {% assign notes = intro | remove_first: overview | strip %}
+{% else %}
+    {% assign notes = intro %}
+{% endif %}
+
+{% assign complexity = '<p><strong>計算量</strong></p>' %}
+{% assign constraints = '<p><strong>制約</strong></p>' %}
+{% capture details %}
+    {% for section in sections offset:1 %}
+        {% assign parts = section | split: '</h2>' %}
+        {% assign heading = parts.first | prepend: '<h2' | append: '</h2>' %}
+        {% assign title = heading | strip_html %}
+        {% assign body = parts.last %}
+        {% if title == '使用例' %}
+            {% assign example = section | prepend: '<h2' %}
+        {% elsif body contains '<pre' or body contains complexity or body contains constraints %}
+            {% assign id = heading | split: 'id="' | last | split: '"' | first %}
+            {% assign paragraphs = body | split: '<p>' %}
+            {% assign description = paragraphs[1] | split: '</p>' | first %}
+            {% comment %}引数のカンマと、関数同士の区切りを区別する。{% endcomment %}
+            {% unless title contains '), ' or title contains '、' %}
+                {% if description contains '。' %}
+                    {% assign description = description | split: '。' | first | append: '。' %}
+                {% endif %}
+            {% endunless %}
+            {% unless overview %}
+                {% capture overview %}<p>{{ description }}</p>{% endcapture %}
+            {% endunless %}
+            {% capture label %}<span>{{ title | replace: '), ', '),</span> <span>' }}</span>{% endcapture %}
+            {% capture rows %}{{ rows }}
+                <tr>
+                    <th scope="row"><a href="#{{ id }}">{{ label }}</a></th>
+                    <td>{{ description }}</td>
+                </tr>
+            {% endcapture %}
+
+            <h3 class="function-title" id="{{ id }}">{{ label }}</h3>
+            {% include document_detail.html text=body %}
+        {% else %}
+            {{ heading }}{{ body }}
+        {% endif %}
+    {% endfor %}
+{% endcapture %}
+
+{% if overview %}
+    <h2 id="overview">概要</h2>
+    {{ overview }}
+{% endif %}
+
+{% include document_code.html %}
+
+{{ example }}
+
+{% if rows %}
+    <h2 id="functions">関数一覧</h2>
+    <table class="function-list">
+        <thead><tr><th>関数</th><th>概要</th></tr></thead>
+        <tbody>{{ rows }}</tbody>
+    </table>
+    <h2 id="details">関数の詳細</h2>
+{% endif %}
+
+{% if notes != '' %}
+    {% if rows %}<h3>共通事項</h3>{% else %}<h2>共通事項</h2>{% endif %}
+    {% include document_detail.html text=notes %}
+{% endif %}
+{{ details }}
+
+{% include document_links.html title="Depends on" items=page.data._extendedDependsOn %}
+{% include document_links.html title="Required by" items=page.data._extendedRequiredBy %}
+{% include document_links.html title="Verified with" items=page.data._extendedVerifiedWith %}
+
+{% include document_footer.html %}

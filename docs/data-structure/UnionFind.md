@@ -21,14 +21,14 @@ UnionFind uf(int N)
 
 - 時間・空間ともに $\Theta(N)$
 
-## unite
+## unite(x, y), unite(x, y, f)
 
 ```cpp
 bool uf.unite(int x, int y)
 bool uf.unite(int x, int y, const F& f)
 ```
 
-集合を併合します。新しく連結した場合に限り `true` を返します。第 3 引数があれば、併合に成功したときに `f(残る代表元, 吸収される代表元)` を呼びます。
+集合を併合します。新しく連結した場合に限り `true` を返します。第 $3$ 引数があれば、併合に成功したときに `f(残る代表元, 吸収される代表元)` を呼びます。
 
 **制約**
 
@@ -36,9 +36,9 @@ bool uf.unite(int x, int y, const F& f)
 
 **計算量**
 
-- amortized $O(\alpha(N))$ 時間。併合に成功した場合は `f` 1 回の実行時間が加わる
+- amortized $O(\alpha(N))$ 時間。併合に成功した場合は `f(残る代表元, 吸収される代表元)` $1$ 回の実行時間が加わる
 
-## find, same, size
+## find(v), same(x, y), size(v)
 
 ```cpp
 int uf.find(int v)
@@ -46,7 +46,7 @@ bool uf.same(int x, int y)
 int uf.size(int v)
 ```
 
-`find` は代表元、`same` は 2 頂点が同じ集合に属するか、`size` は所属する集合の要素数を返します。
+`find(v)` は代表元、`same(x, y)` は $2$ 頂点が同じ集合に属するか、`size(v)` は所属する集合の要素数を返します。
 
 **制約**
 

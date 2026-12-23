@@ -3,7 +3,7 @@ title: "PrefixSumMultiset"
 documentation_of: //src/data-structure/PrefixSumMultiset.hpp
 ---
 
-要素を順序付きで管理し、重複を許します。要素数を $N$、比較 1 回の時間の上限を $C$ とします。
+要素を順序付きで管理し、重複を許します。要素数を $N$、比較 $1$ 回の時間の上限を $C$ とします。
 
 ## コンストラクタ
 
@@ -16,7 +16,7 @@ PrefixSumMultiset<T, Compare> s(const PrefixSumMultiset<T, Compare>& other)
 
 **制約**
 
-- コピー元の要素数は $0 \le N \le 10^8$
+- 要素数は $0 \le N \le 10^8$
 - `Compare` は狭義弱順序を定める
 - 部分和が和の型に収まる
 
@@ -24,20 +24,20 @@ PrefixSumMultiset<T, Compare> s(const PrefixSumMultiset<T, Compare>& other)
 
 - コピーは時間・追加空間ともに $\Theta(N)$
 
-## insert, erase
+## insert(x), erase(x)
 
 ```cpp
 void s.insert(T x)
 bool s.erase(T x)
 ```
 
-`insert` は $x$ を 1 個追加します。`erase` は $x$ を 1 個削除し、削除できたかを返します。
+`insert(x)` は $x$ を $1$ 個追加します。`erase(x)` は $x$ を $1$ 個削除し、削除できたかを返します。
 
 **計算量**
 
 - expected $O(C\log N)$ 時間
 
-## lower_bound, upper_bound
+## lower_bound(x), upper_bound(x)
 
 ```cpp
 int s.lower_bound(T x)
@@ -50,25 +50,25 @@ int s.upper_bound(T x)
 
 - expected $O(C\log N)$ 時間
 
-## get, prefix_sum
+## get(k), prefix_sum(k)
 
 ```cpp
 T s.get(int k)
 T s.prefix_sum(int k)
 ```
 
-`get` は 0 始まりで $k$ 番目の値を、`prefix_sum` は先頭 $k$ 個の和を返します。
+`get(k)` は $k$ 番目（0-indexed）の値を、`prefix_sum(k)` は先頭 $k$ 個の和を返します。
 
 **制約**
 
-- `get` では $0 \le k < N$
-- `prefix_sum` では $0 \le k \le N$
+- `get(k)` では $0 \le k < N$
+- `prefix_sum(k)` では $0 \le k \le N$
 
 **計算量**
 
 - expected $O(\log N)$ 時間
 
-## lower_bound_prefix_sum
+## lower_bound_prefix_sum(target)
 
 ```cpp
 int s.lower_bound_prefix_sum(T target)
@@ -78,7 +78,7 @@ int s.lower_bound_prefix_sum(T target)
 
 **制約**
 
-- `lower_bound_prefix_sum` を使う場合は全要素が非負
+- `lower_bound_prefix_sum(target)` を使う場合は全要素が非負
 
 **計算量**
 

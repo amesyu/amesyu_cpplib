@@ -3,7 +3,11 @@ title: "Doubling"
 documentation_of: //src/technique/Doubling.hpp
 ---
 
-遷移を繰り返したときの到達先と重みの積を求めます。`U` は `unsigned long long` です。頂点数を $N$、`op` 1 回の時間の上限を $C$ とします。値のコピーと `e()` は定数時間とします。
+遷移を繰り返したときの到達先と、重みの積を求めます。
+
+頂点数を $N$ とします。`U` は `unsigned long long` です。[`monoid::Monoid`](../monoid/Monoid.hpp.html) を満たす型 `M` に、値の型 `M::S`、値を順に結合する `M::op(a, b)`、単位元を返す `M::e()` を定義します。
+
+計算量は、これら $2$ 種類のオラクルと値のコピーが定数時間で動くと仮定して示します。各オラクルに $O(f(n))$ 時間かかる場合は、記載した時間計算量の上界に $O(f(n))$ を掛けてください。
 
 ## コンストラクタ
 
@@ -15,26 +19,26 @@ Doubling<M> d(const std::vector<int>& next, const std::vector<S>& value, U max_s
 
 **制約**
 
-- $0 \le N \le 10^8$
-- $0 \le K$
+- $0 \le N \le 2\times 10^6$
+- $0 \le K \le 2^{64}-1$
 - `next` と `value` の長さはともに $N$
 - $0 \le i < N$ に対して $0 \le \mathrm{next}[i] < N$
-- `op` は結合則を満たす
+- `M::op(a, b)` は結合則を満たす
+- `M::e()` はその単位元
 - 途中の積が `M::S` に収まる
 
 **計算量**
 
-- $O(CN\log K)$ 時間、$\Theta(N\log K)$ 空間。演算が定数時間の場合は $\Theta(N\log K)$ 時間
-- $K \le 1$ の場合は時間・空間ともに $\Theta(N)$
+- $O(N\log K)$ 時間、$\Theta(N\log K)$ 空間
 
-## jump, prod
+## jump(v, k), prod(v, k)
 
 ```cpp
 std::pair<int, S> d.jump(int v, U k)
 S d.prod(int v, U k)
 ```
 
-`jump` は $v$ から $k$ 回遷移した後の頂点と重みの積を、`prod` は積のみを返します。
+`jump(v, k)` は $v$ から $k$ 回遷移した後の頂点と重みの積を、`prod(v, k)` は積のみを返します。
 
 **制約**
 
@@ -43,8 +47,7 @@ S d.prod(int v, U k)
 
 **計算量**
 
-- $O(\log k+C\cdot\operatorname{popcount}(k))$ 時間。演算が定数時間の場合は $\Theta(\log k)$ 時間
-- $k=0$ の場合は $\Theta(1)$ 時間
+- どちらも $O(\log k)$ 時間
 
 ## 使用例
 

@@ -3,7 +3,7 @@ title: "PrefixFunction"
 documentation_of: //src/string/PrefixFunction.hpp
 ---
 
-## prefix_function
+## prefix_function(s)
 
 ```cpp
 std::vector<int> prefix_function(const S& s)
@@ -23,7 +23,7 @@ KMP 法で使う prefix function を返します。戻り値の `pi[i]` は、�
 
 **計算量**
 
-- 要素の比較 1 回の時間の上限を $C$ として $O(CN)$ 時間
+- 要素の比較 $1$ 回の時間の上限を $C$ として $O(CN)$ 時間
 - 比較が定数時間の場合は $\Theta(N)$ 時間
 - 出力を含めて $\Theta(N)$ 空間
 

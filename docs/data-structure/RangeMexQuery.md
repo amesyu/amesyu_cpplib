@@ -21,23 +21,24 @@ RangeMexQuery rmq(const std::vector<int>& a)
 
 - 時間・空間ともに $\Theta(N)$
 
-## add
+## add(l, r)
 
 ```cpp
 int rmq.add(int l, int r)
 ```
 
-区間 $[l,r)$ を登録し、0 始まりのクエリ番号を返します。
+区間 $[l,r)$ を登録し、0-indexed のクエリ番号を返します。
 
 **制約**
 
 - $0 \le l \le r \le N$
+- 登録後のクエリ数は $1 \le Q \le 10^8$
 
 **計算量**
 
 - amortized $\Theta(1)$ 時間
 
-## run
+## run()
 
 ```cpp
 std::vector<int> rmq.run()

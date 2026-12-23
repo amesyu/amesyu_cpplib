@@ -3,7 +3,7 @@ title: "ZAlgorithm"
 documentation_of: //src/string/ZAlgorithm.hpp
 ---
 
-## z_algorithm
+## z_algorithm(s)
 
 ```cpp
 std::vector<int> z_algorithm(const S& s)
@@ -19,7 +19,7 @@ std::vector<int> z_algorithm(const S& s)
 
 **計算量**
 
-- 要素の比較 1 回の時間の上限を $C$ として $O(CN)$ 時間
+- 要素の比較 $1$ 回の時間の上限を $C$ として $O(CN)$ 時間
 - 比較が定数時間の場合は $\Theta(N)$ 時間
 - 出力を含めて $\Theta(N)$ 空間
 

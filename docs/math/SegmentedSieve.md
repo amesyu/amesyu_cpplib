@@ -11,11 +11,11 @@ documentation_of: //src/math/SegmentedSieve.hpp
 SegmentedSieve sieve(long long L, long long R)
 ```
 
-[エラトステネスの篩](Eratosthenes.hpp.html) で $\sqrt{R-1}$ 以下の素数を列挙し、各素数 $p$ について $\max(p^2,\lceil L/p\rceil p)$ から順に $p$ の倍数を除きます。0 と 1 は素数に含めません。$L=R$ なら空列を作ります。
+[エラトステネスの篩](Eratosthenes.hpp.html) で $\sqrt{R-1}$ 以下の素数を列挙し、各素数 $p$ について $\max(p^2,\lceil L/p\rceil p)$ から順に $p$ の倍数を除きます。$0$ と $1$ は素数に含めません。$L=R$ なら空列を作ります。
 
 **制約**
 
-- $0 \le L \le R \le (2^{31}-1)^2+1$
+- $0 \le L \le R \le 10^{16}$
 - $R-L \le 10^8$
 
 **計算量**
@@ -25,18 +25,18 @@ SegmentedSieve sieve(long long L, long long R)
 - $O((\sqrt R+W)\log\log R)$ 時間
 - $O(\sqrt R+W)$ 空間
 
-## isPrime, primes
+## isPrime(x), primes()
 
 ```cpp
 bool sieve.isPrime(long long x) const
 const std::vector<long long>& sieve.primes() const
 ```
 
-`isPrime` は整数 $x$ が素数かどうかを返します。`primes` は区間内の素数を昇順に並べた列を const 参照で返します。
+`isPrime(x)` は整数 $x$ が素数かどうかを返します。`primes()` は区間内の素数を昇順に並べた列を const 参照で返します。
 
 **制約**
 
-- `isPrime` では $L \le x < R$
+- `isPrime(x)` では $L \le x < R$
 
 **計算量**
 

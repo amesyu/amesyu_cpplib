@@ -3,7 +3,7 @@ title: "CumulativeSum2D"
 documentation_of: //src/data-structure/CumulativeSum2D.hpp
 ---
 
-2 次元の累積和を扱います。
+$2$ 次元の累積和を扱います。
 
 ## コンストラクタ
 
@@ -23,11 +23,9 @@ CumulativeSum2D<T> s(const std::vector<std::vector<U>>& a)
 
 **計算量**
 
-- $1 \le W$ の場合は時間・空間ともに $\Theta(HW)$
-- $1 \le H$ かつ $W=0$ の場合は時間・空間ともに $\Theta(H)$
-- $H=0$ の場合は時間・空間ともに $\Theta(1)$
+- 時間・空間ともに $\Theta(HW)$
 
-## prod
+## prod(x1, y1, x2, y2)
 
 ```cpp
 T s.prod(int x1, int y1, int x2, int y2)

@@ -5,7 +5,7 @@ documentation_of: //src/string/CharTransitions.hpp
 
 [Trie](Trie.hpp.html) と [Eertree](Eertree.hpp.html) で使う、文字から遷移先の節点番号への対応表です。登録済みの組だけを `char` の昇順に並べて保持します。登録数を $D$ とすると、空間は $O(D)$ です。
 
-## insert
+## insert(symbol, target)
 
 ```cpp
 std::pair<int, bool> edges.insert(char symbol, int target)
@@ -17,7 +17,7 @@ std::pair<int, bool> edges.insert(char symbol, int target)
 
 - $O(D)$ 時間
 
-## 検索・列挙
+## at(symbol), contains(symbol), count(symbol), find(symbol), lower_bound(symbol)
 
 ```cpp
 const int& edges.at(char symbol) const
@@ -27,14 +27,14 @@ auto edges.find(char symbol) const
 auto edges.lower_bound(char symbol) const
 ```
 
-`at` は遷移先を返します。未登録なら `std::out_of_range` を投げます。`contains` は登録の有無を、`count` は 0 または 1 を返します。
+`at(symbol)` は遷移先を返します。未登録なら `std::out_of_range` を投げます。`contains(symbol)` は登録の有無を、`count(symbol)` は $0$ または $1$ を返します。
 
-`find` は指定した文字、`lower_bound` は指定した文字以上で最小の文字を指すイテレータを返します。該当する文字がなければ `end()` を返します。範囲 for 文で `{文字, 遷移先}` を順に参照できます。
+`find(symbol)` は指定した文字、`lower_bound(symbol)` は指定した文字以上で最小の文字を指すイテレータを返します。該当する文字がなければ `end()` を返します。範囲 for 文で `{文字, 遷移先}` を順に参照できます。
 
 **計算量**
 
 - 検索は $O(\log D)$ 時間
-- `size`、`empty`、`begin`、`end` は $\Theta(1)$ 時間
+- `size()`、`empty()`、`begin()`、`end()` は $\Theta(1)$ 時間
 
 ## 使用例
 

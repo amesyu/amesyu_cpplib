@@ -26,14 +26,14 @@ RollingHash rh(std::string_view s)
 
 - 時間・空間ともに $\Theta(N)$
 
-## get, size
+## get(l, r), size()
 
 ```cpp
 long long rh.get(int l, int r) const
 int rh.size() const
 ```
 
-`get` は半開区間 $[l,r)$ のハッシュ値を $0$ 以上 $2^{61}-1$ 未満の整数で返します。空区間の値は 0 です。各文字は `unsigned char` に変換して 1 を足し、左から順に「現在の値に基数を掛けて文字の値を足す」ことで計算します。`size` は文字列長を返します。
+`get(l, r)` は半開区間 $[l,r)$ のハッシュ値を $0$ 以上 $2^{61}-1$ 未満の整数で返します。空区間の値は $0$ です。各文字は `unsigned char` に変換して $1$ を足し、左から順に「現在の値に基数を掛けて文字の値を足す」ことで計算します。`size()` は文字列長を返します。
 
 **制約**
 

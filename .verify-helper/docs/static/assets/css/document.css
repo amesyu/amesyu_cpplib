@@ -1,0 +1,84 @@
+.code-btn {
+    height: 30px;
+}
+
+.source-code h2 {
+    line-height: 30px;
+    margin-bottom: 10px;
+}
+
+.source-code figure {
+    margin: 0;
+}
+
+/* copy-button.js の読み込み前も通常版だけを表示する。 */
+.bundle-anchor + figure {
+    display: none;
+}
+
+.source-code pre {
+    max-height: min(50vh, 36rem);
+}
+
+/* ソースのボタンは見出しと同じ行に置き、コードやスクロールバーと重ねない。 */
+.source-code .code-btn {
+    top: auto;
+    bottom: calc(100% + 10px);
+}
+
+.source-code .code-bundle-btn {
+    border-radius: 5px 0 0 5px;
+}
+
+.source-code .code-copy-btn {
+    border-radius: 0 5px 5px 0;
+    border-left: 0;
+}
+
+.highlighter-rouge pre:has(+ .code-btn) {
+    padding-top: 36px;
+}
+
+.function-list {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+}
+
+.function-list th:first-child {
+    width: 32%;
+}
+
+/* 収まる限り、引数の途中よりも関数と関数の間で折り返す。 */
+.function-list th a > span,
+.function-title > span {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.function-list th,
+.function-list td {
+    vertical-align: top;
+}
+
+section :not(pre) > code {
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 560px) {
+    .function-list thead {
+        display: none;
+    }
+
+    .function-list th:first-child {
+        display: block;
+        width: auto;
+        padding-bottom: 0;
+        border: 0;
+    }
+
+    .function-list td {
+        display: block;
+    }
+}

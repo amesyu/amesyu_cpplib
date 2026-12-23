@@ -3,33 +3,34 @@ title: "ExtPriorityQueue"
 documentation_of: //src/data-structure/ExtPriorityQueue.hpp
 ---
 
-`ExtPriorityQueue<T> q` は任意の値を削除できる優先度付きキューです。従来の名前 `ExPriorityQueue<T>` でも使えます。挿入回数を $N$、比較 1 回の時間の上限を $C$ とします。
+`ExtPriorityQueue<T> q` は任意の値を削除できる優先度付きキューです。従来の名前 `ExPriorityQueue<T>` でも使えます。挿入回数を $N$、比較 $1$ 回の時間の上限を $C$ とします。
 
-## push, erase
+## push(x), erase(x)
 
 ```cpp
 void q.push(const T& x)
 void q.erase(const T& x)
 ```
 
-`push` は $x$ を 1 個追加し、`erase` は $x$ を 1 個削除します。
+`push(x)` は $x$ を $1$ 個追加し、`erase(x)` は $x$ を $1$ 個削除します。
 
 **制約**
 
-- `erase(x)` では `x` が 1 個以上存在する
+- 挿入回数は $0 \le N \le 10^8$
+- `erase(x)` では `x` が $1$ 個以上存在する
 
 **計算量**
 
 - amortized $O(C\log N)$ 時間
 
-## top, pop
+## top(), pop()
 
 ```cpp
 T q.top()
 void q.pop()
 ```
 
-`top` は最優先の値を返し、`pop` はそれを 1 個削除します。既定では最大値が対象です。
+`top()` は最優先の値を返し、`pop()` はそれを $1$ 個削除します。既定では最大値が対象です。
 
 **制約**
 
@@ -37,7 +38,7 @@ void q.pop()
 
 **計算量**
 
-- amortized $O(C\log N)$ 時間。1 回の操作では $O(CN\log N)$ 時間
+- amortized $O(C\log N)$ 時間。$1$ 回の操作では $O(CN\log N)$ 時間
 
 ## 使用例
 

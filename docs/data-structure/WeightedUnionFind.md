@@ -3,7 +3,9 @@ title: "WeightedUnionFind"
 documentation_of: //src/data-structure/WeightedUnionFind.hpp
 ---
 
-群の要素を重みとする素集合データ構造です。既定では整数の加法を使います。群演算・等値判定の時間の上限を $C$ とします。$\alpha$ は逆アッカーマン関数です。
+群の要素を重みとする素集合データ構造です。既定では整数の加法を使います。
+
+`WeightedUnionFind<T, op, e, inv>` には、群の積 `op(a, b)`、単位元を返す `e()`、逆元を返す `inv(x)` を関数として渡します。これらの演算と等値判定は定数時間と仮定します。各演算に $O(f(n))$ 時間かかる場合は、記載した時間計算量の上界に $O(f(n))$ を掛けてください。$\alpha$ は逆アッカーマン関数です。
 
 ## コンストラクタ
 
@@ -16,22 +18,22 @@ WeightedUnionFind<T, op, e, inv> uf(int N = 0)
 **制約**
 
 - $0 \le N \le 10^8$
-- `op` は群の積
+- `op(a, b)` は群の積
 - `e()` は単位元
 - `inv(x)` は $x$ の逆元
 
 **計算量**
 
-- $O(N+C)$ 時間、$\Theta(N)$ 空間
+- $O(N)$ 時間、$\Theta(N)$ 空間
 
-## merge, unite
+## merge(x, y, w), unite(x, y, w)
 
 ```cpp
 int uf.merge(int x, int y, T w)
 bool uf.unite(int x, int y, T w)
 ```
 
-`merge(x, y, w)` は `diff(x, y) == w` という条件を課し、成功時に代表元、矛盾時に `-1` を返します。`unite` は新しく連結した場合に限り `true` を返します。
+`merge(x, y, w)` は `diff(x, y) == w` という条件を課し、成功時に代表元、矛盾時に $-1$ を返します。`unite(x, y, w)` は新しく連結した場合に限り `true` を返します。
 
 **制約**
 
@@ -39,9 +41,9 @@ bool uf.unite(int x, int y, T w)
 
 **計算量**
 
-- amortized $O(C\alpha(N))$ 時間
+- amortized $O(\alpha(N))$ 時間
 
-## leader, find, same, size
+## leader(v), find(v), same(x, y), size(v)
 
 ```cpp
 int uf.leader(int v)
@@ -50,7 +52,7 @@ bool uf.same(int x, int y)
 int uf.size(int v)
 ```
 
-`find` は代表元、`same` は 2 頂点が同じ集合に属するか、`size` は所属する集合の要素数を返します。`leader` は `find` と同じです。
+`find(v)` は代表元、`same(x, y)` は $2$ 頂点が同じ集合に属するか、`size(v)` は所属する集合の要素数を返します。`leader(v)` は `find(v)` と同じです。
 
 **制約**
 
@@ -58,16 +60,16 @@ int uf.size(int v)
 
 **計算量**
 
-- amortized $O(C\alpha(N))$ 時間
+- amortized $O(\alpha(N))$ 時間
 
-## weight, diff
+## weight(v), diff(x, y)
 
 ```cpp
 T uf.weight(int v)
 T uf.diff(int x, int y)
 ```
 
-`weight` は代表元を基準とした重みを、`diff` は `op(inv(weight(x)), weight(y))` を返します。
+`weight(v)` は代表元を基準とした重みを、`diff(x, y)` は `op(inv(weight(x)), weight(y))` を返します。
 
 **制約**
 
@@ -76,9 +78,9 @@ T uf.diff(int x, int y)
 
 **計算量**
 
-- amortized $O(C\alpha(N))$ 時間
+- amortized $O(\alpha(N))$ 時間
 
-## groups
+## groups()
 
 ```cpp
 std::vector<std::vector<int>> uf.groups()
@@ -88,7 +90,7 @@ std::vector<std::vector<int>> uf.groups()
 
 **計算量**
 
-- $O(CN)$ 時間。演算が定数時間の場合は $\Theta(N)$ 時間
+- $O(N)$ 時間
 
 ## 使用例
 

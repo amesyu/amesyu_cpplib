@@ -15,9 +15,9 @@ PathSum<T> ps(const Tree& g, const std::vector<T>& a, int root = 0)
 
 **制約**
 
-- $1 \le N$
+- $1 \le N \le 5\times 10^6$
 - $0 \le \mathrm{root} < N$
-- 入力は頂点番号が $0$ から $N-1$ までの木
+- 入力は頂点番号が 0-indexed の木
 - 初期値 `a` は頂点番号順で長さ $N$
 - 和と差が `T` に収まる
 
@@ -25,7 +25,7 @@ PathSum<T> ps(const Tree& g, const std::vector<T>& a, int root = 0)
 
 - 時間・空間ともに $\Theta(N\log N)$
 
-## add, set, get
+## add(v, x), set(v, x), get(v)
 
 ```cpp
 void ps.add(int v, T x)
@@ -33,7 +33,7 @@ void ps.set(int v, T x)
 T ps.get(int v)
 ```
 
-`add` は頂点 $v$ に $x$ を加算し、`set` は $x$ を代入します。`get` は現在の値を返します。
+`add(v, x)` は頂点 $v$ に $x$ を加算し、`set(v, x)` は $x$ を代入します。`get(v)` は現在の値を返します。
 
 **制約**
 
@@ -41,17 +41,17 @@ T ps.get(int v)
 
 **計算量**
 
-- `add` と `set` は $\Theta(\log N)$ 時間
-- `get` は $\Theta(1)$ 時間
+- `add(v, x)` と `set(v, x)` は $\Theta(\log N)$ 時間
+- `get(v)` は $\Theta(1)$ 時間
 
-## root_sum, sum
+## root_sum(v), sum(u, v)
 
 ```cpp
 T ps.root_sum(int v)
 T ps.sum(int u, int v)
 ```
 
-`root_sum` は根から $v$、`sum` は $u$ から $v$ までのパス上の頂点和を返します。両端を含みます。
+`root_sum(v)` は根から $v$、`sum(u, v)` は $u$ から $v$ までのパス上の頂点和を返します。両端を含みます。
 
 **制約**
 

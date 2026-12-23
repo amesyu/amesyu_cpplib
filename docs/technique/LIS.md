@@ -3,14 +3,14 @@ title: "LIS"
 documentation_of: //src/technique/LIS.hpp
 ---
 
-## lis
+## lis(a, strict)
 
 ```cpp
 std::vector<int> lis(const S& a, bool strict = true)
 std::vector<int> lis(const char* a, bool strict = true)
 ```
 
-最長増加部分列を 1 つ復元し、元の列における 0 始まりの添字を昇順に並べて返します。
+最長増加部分列を $1$ つ復元し、元の列における 0-indexed の添字を昇順に並べて返します。
 `strict = true` なら狭義増加、`false` なら広義増加 (非減少) の部分列を求めます。空列に対しては空列を返します。
 
 **制約**
@@ -22,9 +22,9 @@ std::vector<int> lis(const char* a, bool strict = true)
 
 **計算量**
 
-答えの長さを $K$ とします。$K \le 1$ の場合は、各要素の処理に必要な比較は高々 1 回です。
+答えの長さを $K$ とします。$K \le 1$ の場合は、各要素の処理に必要な比較は高々 $1$ 回です。
 
-- 要素の比較 1 回の時間の上限を $C$ として $O(CN\log K)$ 時間
+- 要素の比較 $1$ 回の時間の上限を $C$ として $O(CN\log K)$ 時間
 - 比較が定数時間の場合は $O(N\log K)$ 時間
 - $O(N)$ 追加空間
 

@@ -23,14 +23,14 @@ $N$ までの階乗と逆階乗を前計算します。
 
 - $\Theta(N+\log P)$ 時間、$\Theta(N)$ 空間
 
-## factorial, inv_factorial
+## factorial(i), inv_factorial(i)
 
 ```cpp
 long long b.factorial(int i)
 long long b.inv_factorial(int i)
 ```
 
-$i!$ とその乗法逆元をそれぞれ返します。$i < 0$ の場合はどちらも 0 を返します。
+$i!$ とその乗法逆元をそれぞれ返します。$i < 0$ の場合はどちらも $0$ を返します。
 
 **制約**
 
@@ -40,14 +40,14 @@ $i!$ とその乗法逆元をそれぞれ返します。$i < 0$ の場合はど�
 
 - $\Theta(1)$ 時間
 
-## get, perm
+## get(i, k), perm(i, k)
 
 ```cpp
 long long b.get(int i, int k)
 long long b.perm(int i, int k)
 ```
 
-`get` は組合せの個数 $\binom{i}{k}$、`perm` は順列の個数 $i!/(i-k)!$ を返します。$i < 0$、$k < 0$、$i < k$ のいずれかを満たす場合はどちらも 0 を返します。
+`get(i, k)` は組合せの個数 $\binom{i}{k}$、`perm(i, k)` は順列の個数 $i!/(i-k)!$ を返します。$i < 0$、$k < 0$、$i < k$ のいずれかを満たす場合はどちらも $0$ を返します。
 
 **制約**
 

@@ -3,7 +3,7 @@ title: "ArgSort"
 documentation_of: //src/geometry/ArgSort.hpp
 ---
 
-## arg_sort
+## arg_sort(p, origin)
 
 ```cpp
 void arg_sort(std::vector<Point>& p, Point origin = {})
@@ -11,11 +11,11 @@ void arg_sort(std::vector<Point>& p, Point origin = {})
 
 `arg_sort(p, origin = {})` は点列 `p` を基準点 `origin` から見た偏角の昇順にその場で並べ替えます。基準点の既定値は原点です。
 
-偏角の範囲は $(-\pi, \pi]$ で、負の $x$ 軸上の点が最後に来ます。基準点自身の偏角は 0 とし、同じ偏角の点は基準点に近い順に並べます。
+偏角の範囲は $(-\pi, \pi]$ で、負の $x$ 軸上の点が最後に来ます。基準点自身の偏角は $0$ とし、同じ偏角の点は基準点に近い順に並べます。
 
 **制約**
 
-- 点数は $0 \le N$
+- 点数は $0 \le N \le 10^8$
 - 空の点列や重複点を許す
 
 **計算量**

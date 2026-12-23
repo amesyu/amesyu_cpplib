@@ -3,7 +3,7 @@ title: "CumulativeSum"
 documentation_of: //src/data-structure/CumulativeSum.hpp
 ---
 
-1 次元の累積和を扱います。
+$1$ 次元の累積和を扱います。
 
 ## コンストラクタ
 
@@ -23,31 +23,31 @@ CumulativeSum<T> s(const std::vector<U>& a)
 
 - 時間・空間ともに $\Theta(N)$
 
-## prefixsum, prod
+## prefixsum(r), prod(l, r)
 
 ```cpp
 T s.prefixsum(int r)
 T s.prod(int l, int r)
 ```
 
-`prefixsum` は $[0,r)$、`prod` は $[l,r)$ の和を返します。
+`prefixsum(r)` は $[0,r)$、`prod(l, r)` は $[l,r)$ の和を返します。
 
 **制約**
 
 - `prefixsum(r)` では $0 \le r \le N$
-- `prod` では $0 \le l \le r \le N$
+- `prod(l, r)` では $0 \le l \le r \le N$
 
 **計算量**
 
 - $\Theta(1)$ 時間
 
-## ring_prod
+## ring_prod(l, r)
 
 ```cpp
 T s.ring_prod(int l, int r)
 ```
 
-配列を環状とみなした区間和を返します。$l>r$ の場合は $[l,N)$ と $[0,r)$ の和を返します。$l=r$ の場合は 0 を返します。
+配列を環状とみなした区間和を返します。$l>r$ の場合は $[l,N)$ と $[0,r)$ の和を返します。$l=r$ の場合は $0$ を返します。
 
 **制約**
 

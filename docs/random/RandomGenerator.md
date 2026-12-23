@@ -17,31 +17,31 @@ RandomGenerator gen(std::uint64_t seed = 88172645463325252ULL)
 
 - $1 \le \mathrm{seed}$
 
-## operator(), uniform
+## gen(), uniform(l, r)
 
 ```cpp
 std::uint64_t gen()
 T gen.uniform(T l, T r)
 ```
 
-`gen()` は 0 以外の 64 ビット符号なし整数、`uniform` は半開区間 $[l,r)$ 内の整数を返します。
+`gen()` は $0$ 以外の $64$ ビット符号なし整数、`uniform(l, r)` は半開区間 $[l,r)$ 内の整数を返します。
 
 **制約**
 
-- `uniform` では $l < r$
+- `uniform(l, r)` では $l < r$
 - `T` は `char` や `bool` を含む整数型
 
 **計算量**
 
-- `gen()` は $\Theta(1)$ 時間、`uniform` は expected $\Theta(1)$ 時間
+- `gen()` は $\Theta(1)$ 時間、`uniform(l, r)` は expected $\Theta(1)$ 時間
 
-## permutation
+## permutation(N)
 
 ```cpp
 std::vector<int> gen.permutation(int N)
 ```
 
-0 から $N-1$ までのランダムな順列を返します。
+$0$ から $N-1$ までのランダムな順列を返します。
 
 **制約**
 

@@ -3,7 +3,7 @@ title: "RunLengthEncoding"
 documentation_of: //src/string/RunLengthEncoding.hpp
 ---
 
-## rle, RunLengthEncoding
+## rle(s), RunLengthEncoding(s)
 
 ```cpp
 std::vector<std::pair<T, int>> rle(const S& s)
@@ -21,7 +21,7 @@ std::vector<std::pair<T, int>> RunLengthEncoding(const S& s)
 
 **計算量**
 
-- 要素の比較・コピー 1 回の時間の上限を $C$ として $O(CN)$ 時間
+- 要素の比較・コピー $1$ 回の時間の上限を $C$ として $O(CN)$ 時間
 - 比較・コピーが定数時間の場合は $\Theta(N)$ 時間
 - 出力する区間数を $K$ として、出力を含めて $\Theta(K)$ 空間
 

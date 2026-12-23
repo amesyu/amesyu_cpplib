@@ -3,9 +3,9 @@ title: "Geometry3D"
 documentation_of: //src/geometry/Geometry3D.hpp
 ---
 
-`geometry::Point3D` で 3 次元の点とベクトルを表します。
+`geometry::Point3D` で $3$ 次元の点とベクトルを表します。
 
-## dot, cross
+## dot(a, b), cross(a, b)
 
 ```cpp
 Real dot(Point3D a, Point3D b)
@@ -14,7 +14,7 @@ Point3D cross(Point3D a, Point3D b)
 
 内積と外積をそれぞれ返します。
 
-## norm2, length, distance
+## norm2(a), length(a), distance(a, b)
 
 ```cpp
 Real norm2(Point3D a)
@@ -22,29 +22,29 @@ Real length(Point3D a)
 Real distance(Point3D a, Point3D b)
 ```
 
-ベクトルの長さの二乗、長さ、2 点間の距離をそれぞれ返します。
+ベクトルの長さの二乗、長さ、$2$ 点間の距離をそれぞれ返します。
 
-## signed_volume
+## signed_volume(a, b, c, d)
 
 ```cpp
 Real signed_volume(Point3D a, Point3D b, Point3D c, Point3D d)
 ```
 
-4 点からなる四面体の符号付き体積を返します。
+$4$ 点からなる四面体の符号付き体積を返します。
 
-## Plane
+## Plane(a, b, c)
 
 ```cpp
 Plane plane(Point3D a, Point3D b, Point3D c)
 ```
 
-3 点を通る平面を作ります。法線は `cross(b - a, c - a)` の向きです。
+$3$ 点を通る平面を作ります。法線は `cross(b - a, c - a)` の向きです。
 
 **制約**
 
-- `Plane(a, b, c)` は `length(cross(b - a, c - a)) > eps` を満たす 3 点で構築する
+- `Plane(a, b, c)` は `length(cross(b - a, c - a)) > eps` を満たす $3$ 点で構築する
 
-## signed_distance, projection
+## signed_distance(p), projection(p)
 
 ```cpp
 Real plane.signed_distance(Point3D p)

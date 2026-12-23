@@ -3,7 +3,7 @@ title: "OrConvolution"
 documentation_of: //src/convolution/OrConvolution.hpp
 ---
 
-## or_convolution
+## or_convolution(a, b)
 
 ```cpp
 std::vector<T> or_convolution(std::vector<T> a, std::vector<T> b)
@@ -14,7 +14,7 @@ std::vector<T> or_convolution(std::vector<T> a, std::vector<T> b)
 **制約**
 
 - `a` と `b` の長さはともに $N$
-- $N=0$ または $N=2^k$（整数 $0 \le k$）
+- $N=0$ または $N=2^k \le 10^8$（整数 $0 \le k$）
 - `T` で加減算と乗算ができる
 
 **計算量**

@@ -3,7 +3,7 @@ title: "ChineseRemainderTheorem"
 documentation_of: //src/math/ChineseRemainderTheorem.hpp
 ---
 
-## ChineseRem
+## ChineseRem(b, m)
 
 ```cpp
 std::pair<long long, long long> ChineseRem(const std::vector<long long>& b,
@@ -21,8 +21,7 @@ std::pair<long long, long long> ChineseRem(const std::vector<long long>& b,
 
 **計算量**
 
-- 法の最大値を $M$ とすると $2 \le M$ の場合は $O(N\log M)$ 時間
-- すべての法が 1 の場合は $\Theta(N)$ 時間
+- 法の最大値を $M$ として $O(N\log M)$ 時間
 
 ## 使用例
 

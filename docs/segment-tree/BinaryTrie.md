@@ -5,6 +5,8 @@ documentation_of: //src/segment-tree/BinaryTrie.hpp
 
 非負整数の多重集合を管理します。`Bits` を $B$、`std::numeric_limits<T>::digits` を $D$ とします。
 
+同時に保持する異なる値の個数の最大値を $K$ とすると、空間は $O(BK)$ です。
+
 ## コンストラクタ
 
 ```cpp
@@ -16,8 +18,9 @@ BinaryTrie<T, Bits> t
 **制約**
 
 - $1 \le B \le D$
+- $BK \le 10^8$
 
-## insert, erase
+## insert(x, N), erase(x, N)
 
 ```cpp
 void t.insert(T x, int N = 1)
@@ -29,14 +32,14 @@ $x$ を $N$ 個追加または削除します。
 **制約**
 
 - $0 \le x < 2^B$
-- `insert` では $1 \le N \le (2^{31}-1)-\mathrm{size}()$
-- `erase` では $1 \le N \le \mathrm{count}(x)$
+- `insert(x, N)` では $1 \le N \le (2^{31}-1)-\mathrm{size}()$
+- `erase(x, N)` では $1 \le N \le \mathrm{count}(x)$
 
 **計算量**
 
 - amortized $\Theta(B)$ 時間
 
-## count, contains
+## count(x), contains(x)
 
 ```cpp
 int t.count(T x)
@@ -49,7 +52,7 @@ $x$ の個数と、$x$ が含まれるかをそれぞれ返します。
 
 - $\Theta(B)$ 時間
 
-## xor_all
+## xor_all(x)
 
 ```cpp
 void t.xor_all(T x)
@@ -65,14 +68,14 @@ void t.xor_all(T x)
 
 - $\Theta(1)$ 時間
 
-## kth_smallest, kth_largest
+## kth_smallest(k, bias), kth_largest(k, bias)
 
 ```cpp
 T t.kth_smallest(int k, T bias = 0)
 T t.kth_largest(int k, T bias = 0)
 ```
 
-各要素と `bias` の XOR を、小さい方または大きい方から 0 始まりで数えた $k$ 番目の値を返します。
+各要素と `bias` の XOR のうち、小さい方または大きい方から $k$ 番目（0-indexed）の値を返します。
 
 **制約**
 
@@ -83,7 +86,7 @@ T t.kth_largest(int k, T bias = 0)
 
 - $\Theta(B)$ 時間
 
-## min_xor, max_xor
+## min_xor(x), max_xor(x)
 
 ```cpp
 T t.min_xor(T x = 0)
@@ -101,7 +104,7 @@ T t.max_xor(T x = 0)
 
 - $\Theta(B)$ 時間
 
-## lower_bound, upper_bound
+## lower_bound(x, bias), upper_bound(x, bias)
 
 ```cpp
 int t.lower_bound(T x, T bias = 0)

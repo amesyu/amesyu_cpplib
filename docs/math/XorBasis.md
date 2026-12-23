@@ -5,14 +5,14 @@ documentation_of: //src/math/XorBasis.hpp
 
 `XorBasis<T> b` は非負整数をビットベクトルとみなし、XOR で生成できる値の基底を管理します。ビット幅を $B$ とします。
 
-## insert, contains
+## insert(x), contains(x)
 
 ```cpp
 bool b.insert(T x)
 bool b.contains(T x)
 ```
 
-`insert` は $x$ を追加して次元が増えたかを、`contains` は $x$ が生成可能かを返します。
+`insert(x)` は $x$ を追加して次元が増えたかを、`contains(x)` は $x$ が生成可能かを返します。
 
 **制約**
 
@@ -23,7 +23,7 @@ bool b.contains(T x)
 
 - $\Theta(B)$ 時間
 
-## min_xor, max_xor
+## min_xor(x), max_xor(x)
 
 ```cpp
 T b.min_xor(T x)
@@ -41,13 +41,13 @@ $x$ と生成可能な値との XOR の最小値、最大値をそれぞれ返�
 
 - $\Theta(B)$ 時間
 
-## merge
+## merge(other)
 
 ```cpp
 void b.merge(const XorBasis<T>& other)
 ```
 
-相手の基底を 1 本ずつ追加します。
+相手の基底を $1$ 本ずつ追加します。
 
 **計算量**
 

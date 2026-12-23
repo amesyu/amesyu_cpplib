@@ -3,7 +3,7 @@ title: "Convolution998244353"
 documentation_of: //src/convolution/Convolution998244353.hpp
 ---
 
-## convolution998244353
+## convolution998244353(a, b)
 
 ```cpp
 std::vector<T> convolution998244353(const std::vector<T>& a, const std::vector<T>& b)
@@ -24,10 +24,8 @@ std::vector<T> convolution998244353(const std::vector<T>& a, const std::vector<T
 
 **計算量**
 
-- どちらかが空の場合は $\Theta(1)$ 時間・空間
-- $1 \le \min(N,M) \le 32$ の場合は $\Theta(NM)$ 時間
-- $33 \le \min(N,M)$ の場合は $\Theta(L\log L)$ 時間
-- 両方とも空でない場合は出力を含めて $\Theta(L)$ 空間
+- $\Theta(L\log L)$ 時間
+- 出力を含めて $\Theta(L)$ 空間
 
 ## 使用例
 

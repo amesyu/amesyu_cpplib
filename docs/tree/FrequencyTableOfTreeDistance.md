@@ -3,20 +3,20 @@ title: "FrequencyTableOfTreeDistance"
 documentation_of: //src/tree/FrequencyTableOfTreeDistance.hpp
 ---
 
-## frequency_table_of_tree_distance
+## frequency_table_of_tree_distance(g)
 
 ```cpp
 std::vector<long long> frequency_table_of_tree_distance(const G& g)
 ```
 
-無向木の各距離 $d$ について、距離が $d$ の異なる 2 頂点の組数を `ans[d]` に格納します。順序は区別せず、`ans[0]` は 0 です。空の木には空の配列を返します。
+無向木の各距離 $d$ について、距離が $d$ の異なる $2$ 頂点の組数を `ans[d]` に格納します。順序は区別せず、`ans[0]` は $0$ です。空の木には空の配列を返します。
 
 **制約**
 
 - $0 \le N \le \lfloor (2^{25}+2)/3 \rfloor$（木の形によらず利用できる範囲）
 - $N$ 頂点の無向木または空グラフ
 - $0 \le v < N$
-- 各辺を両方向に 1 回ずつ登録する
+- 各辺を両方向に $1$ 回ずつ登録する
 
 **計算量**
 

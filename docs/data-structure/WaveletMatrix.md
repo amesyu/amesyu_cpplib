@@ -15,14 +15,15 @@ WaveletMatrix<T> wm(const std::vector<T>& a)
 
 **制約**
 
-- $0 \le N$
+- $0 \le N \le 5\times 10^6$
 - 要素の大小と等値を比較できる
 
 **計算量**
 
 - $\Theta(N\log N)$ 時間
+- 圧縮用の配列に $O(N)$ 空間、各段のビット列と補助表に合計 $O(N\log \sigma)$ ビット
 
-## get
+## get(p)
 
 ```cpp
 T wm.get(int p)
@@ -36,16 +37,16 @@ T wm.get(int p)
 
 **計算量**
 
-- $\Theta(\log \sigma)$ 時間。$\sigma \le 1$ の場合は $\Theta(1)$ 時間
+- $\Theta(\log \sigma)$ 時間
 
-## kth_smallest, kth_largest
+## kth_smallest(l, r, k), kth_largest(l, r, k)
 
 ```cpp
 T wm.kth_smallest(int l, int r, int k)
 T wm.kth_largest(int l, int r, int k)
 ```
 
-区間 $[l,r)$ の要素のうち、小さい方または大きい方から 0 始まりで $k$ 番目の値を返します。
+区間 $[l,r)$ の要素のうち、小さい方または大きい方から $k$ 番目（0-indexed）の値を返します。
 
 **制約**
 
@@ -54,16 +55,16 @@ T wm.kth_largest(int l, int r, int k)
 
 **計算量**
 
-- $\Theta(\log \sigma)$ 時間。$\sigma \le 1$ の場合は $\Theta(1)$ 時間
+- $\Theta(\log \sigma)$ 時間
 
-## range_freq
+## range_freq(l, r, b), range_freq(l, r, a, b)
 
 ```cpp
 int wm.range_freq(int l, int r, const T& b)
 int wm.range_freq(int l, int r, const T& a, const T& b)
 ```
 
-区間 $[l,r)$ の要素のうち、3 引数では値が $b$ 未満のものの個数を、4 引数では値が $[a,b)$ に入るものの個数を返します。
+区間 $[l,r)$ の要素のうち、$3$ 引数では値が $b$ 未満のものの個数を、$4$ 引数では値が $[a,b)$ に入るものの個数を返します。
 
 **制約**
 
@@ -72,7 +73,7 @@ int wm.range_freq(int l, int r, const T& a, const T& b)
 
 **計算量**
 
-- $\Theta(\log \sigma)$ 時間。$\sigma \le 1$ の場合は $\Theta(1)$ 時間
+- $\Theta(\log \sigma)$ 時間
 
 ## 使用例
 

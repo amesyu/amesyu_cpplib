@@ -3,9 +3,9 @@ title: "TreeGenerator"
 documentation_of: //src/random/TreeGenerator.hpp
 ---
 
-`Edges` は頂点番号の組の列です。各メソッドは 0 始まりの頂点番号で $N-1$ 本の辺を返し、出力を含めて $\Theta(N)$ 空間を使います。
+`Edges` は頂点番号の組の列です。各メソッドは 0-indexed の頂点番号で $N-1$ 本の辺を返し、出力を含めて $\Theta(N)$ 空間を使います。
 
-計算量は一様乱数の生成 1 回を定数時間として示します。
+計算量は一様乱数の生成 $1$ 回を定数時間として示します。
 
 ## コンストラクタ
 
@@ -19,7 +19,7 @@ TreeGenerator gen(std::uint64_t seed = 88172645463325252ULL)
 
 - $1 \le \mathrm{seed}$
 
-## random
+## random(N)
 
 ```cpp
 Edges gen.random(int N)
@@ -35,7 +35,7 @@ Edges gen.random(int N)
 
 - $\Theta(N\log N)$ 時間
 
-## path, star, caterpillar, complete
+## path(N), star(N), caterpillar(N, spine), complete(N, arity)
 
 ```cpp
 Edges gen.path(int N)
@@ -49,8 +49,8 @@ Edges gen.complete(int N, int arity = 2)
 **制約**
 
 - $1 \le N \le 10^8$
-- `caterpillar` では $1 \le \mathrm{spine} \le N$
-- `complete` では $1 \le \mathrm{arity}$
+- `caterpillar(N, spine)` では $1 \le \mathrm{spine} \le N$
+- `complete(N, arity)` では $1 \le \mathrm{arity}$
 
 **計算量**
 

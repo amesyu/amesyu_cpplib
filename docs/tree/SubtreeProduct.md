@@ -3,7 +3,11 @@ title: "SubtreeProduct"
 documentation_of: //src/tree/SubtreeProduct.hpp
 ---
 
-頂点数を $N$、モノイド演算 1 回の時間の上限を $C$ とします。
+木の各頂点の値を更新しながら、指定した部分木の積を DFS の訪問順に求めます。
+
+頂点数を $N$ とします。[`monoid::Monoid`](../monoid/Monoid.hpp.html) を満たす型 `M` に、値の型 `M::S`、値を順に結合する `M::op(a, b)`、単位元を返す `M::e()` を定義します。
+
+計算量は、これら $2$ 種類のオラクルと値のコピーが定数時間で動くと仮定して示します。各オラクルに $O(f(n))$ 時間かかる場合は、記載した時間計算量の上界に $O(f(n))$ を掛けてください。
 
 ## コンストラクタ
 
@@ -17,23 +21,23 @@ DFS の訪問順で各頂点の値を並べます。
 
 - $1 \le N \le 10^8$
 - $0 \le \mathrm{root} < N$
-- 入力は頂点番号が $0$ から $N-1$ までの木
+- 入力は頂点番号が 0-indexed の木
 - 初期値 `a` は頂点番号順で長さ $N$
-- `op` は結合則を満たす
-- `e()` はその単位元
+- `M::op(a, b)` は結合則を満たす
+- `M::e()` はその単位元
 
 **計算量**
 
-- $O(CN)$ 時間。演算が定数時間の場合は $\Theta(N)$ 時間
+- $O(N)$ 時間
 
-## set, get
+## set(v, x), get(v)
 
 ```cpp
 void t.set(int v, S x)
 S t.get(int v)
 ```
 
-`set` は頂点 $v$ に $x$ を代入し、`get` は現在の値を返します。
+`set(v, x)` は頂点 $v$ に $x$ を代入し、`get(v)` は現在の値を返します。
 
 **制約**
 
@@ -41,10 +45,10 @@ S t.get(int v)
 
 **計算量**
 
-- `set` は $O(C\log N)$ 時間。演算が定数時間の場合は $\Theta(\log N)$ 時間
-- `get` は $\Theta(1)$ 時間
+- `set(v, x)` は $O(\log N)$ 時間
+- `get(v)` は $O(1)$ 時間
 
-## prod
+## prod(v)
 
 ```cpp
 S t.prod(int v)
@@ -58,7 +62,7 @@ S t.prod(int v)
 
 **計算量**
 
-- $O(C\log N)$ 時間。演算が定数時間の場合は $\Theta(\log N)$ 時間
+- $O(\log N)$ 時間
 
 ## 使用例
 

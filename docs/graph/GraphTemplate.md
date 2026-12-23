@@ -12,13 +12,13 @@ Graph g(int N)
 WeightedGraph<T> wg(int N)
 ```
 
-頂点番号 0 から $N-1$ の隣接リストを作ります。`wg[u]` の要素は `{行き先, 重み}` です。
+頂点数 $N$ の隣接リストを作ります。頂点番号は 0-indexed です。`wg[u]` の要素は `{行き先, 重み}` です。
 
 **制約**
 
 - $0 \le N \le 10^8$
 
-## add_directed_edge, add_undirected_edge
+## add_directed_edge(u, v), add_undirected_edge(u, v), add_directed_edge(u, v, w), add_undirected_edge(u, v, w)
 
 ```cpp
 void g.add_directed_edge(int u, int v)
@@ -27,11 +27,12 @@ void wg.add_directed_edge(int u, int v, T w)
 void wg.add_undirected_edge(int u, int v, T w)
 ```
 
-`add_directed_edge` は $u$ から $v$ への辺を、`add_undirected_edge` は両方向の辺を追加します。
+`add_directed_edge(u, v)` は $u$ から $v$ への辺を、`add_undirected_edge(u, v)` は両方向の辺を追加します。重み付きグラフでは第 $3$ 引数に重み `w` を渡します。
 
 **制約**
 
 - $0 \le u,v < N$
+- 追加後の辺数は $10^8$ 以下
 - 自己ループと多重辺を許す
 
 ## 使用例

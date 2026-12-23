@@ -5,7 +5,7 @@ documentation_of: //src/string/SuffixArray.hpp
 
 入力長を $N$ とします。要素の比較は定数時間とします。
 
-## suffix_array
+## suffix_array(s), suffix_array(a, upper), suffix_array(a)
 
 ```cpp
 std::vector<int> suffix_array(const std::string& s)
@@ -28,7 +28,7 @@ std::vector<int> suffix_array(const std::vector<T>& a)
 - 上限を指定した整数列では $O(N+\mathrm{upper})$ 時間
 - 一般の列では $\Theta(N\log N)$ 時間
 
-## lcp_array
+## lcp_array(s, sa), lcp_array(a, sa)
 
 ```cpp
 std::vector<int> lcp_array(const std::string& s, const std::vector<int>& sa)

@@ -5,7 +5,7 @@ documentation_of: //src/math/EulerPhi.hpp
 
 オイラーの $\varphi$ 関数を計算します。
 
-## euler_phi
+## euler_phi(N)
 
 ```cpp
 long long euler_phi(long long N)
@@ -21,7 +21,7 @@ $1$ 以上 $N$ 以下で $N$ と互いに素な整数の個数を返します。
 
 - $\Theta(\sqrt N)$ 時間、$\Theta(1)$ 追加空間
 
-## euler_phi_table
+## euler_phi_table(N)
 
 ```cpp
 std::vector<int> euler_phi_table(int N)

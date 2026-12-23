@@ -3,7 +3,7 @@ title: "InclusionExclusion"
 documentation_of: //src/technique/InclusionExclusion.hpp
 ---
 
-## inclusion_exclusion
+## inclusion_exclusion(N, f)
 
 ```cpp
 auto inclusion_exclusion(int N, F f)
@@ -15,12 +15,12 @@ auto inclusion_exclusion(int N, F f)
 
 - $0 \le N < 64$
 - `f(mask)` はビットが立っている集合すべての共通部分の大きさを返す
-- 途中の加減算が `f` の戻り値の型に収まる
+- 途中の加減算が `f(mask)` の戻り値の型に収まる
 
 **計算量**
 
-- `f(mask)` 1 回の時間の上限を $F$ として $O(F\cdot 2^N)$ 時間
-- `f` が定数時間の場合は $\Theta(2^N)$ 時間
+- `f(mask)` $1$ 回の時間の上限を $F$ として $O(F\cdot 2^N)$ 時間
+- `f(mask)` が定数時間の場合は $\Theta(2^N)$ 時間
 
 ## 使用例
 

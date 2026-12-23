@@ -3,28 +3,28 @@ title: "HashMap"
 documentation_of: //src/data-structure/HashMap.hpp
 ---
 
-整数をキーにする連想配列です。キーと値を配列にまとめて格納し、衝突した場合は次の位置から順に探します。空き状態をキーと別に管理するため、負数、0、型の最小値・最大値も使えます。
+整数をキーにする連想配列です。キーと値を配列にまとめて格納し、衝突した場合は次の位置から順に探します。空き状態をキーと別に管理するため、負数、$0$、型の最小値・最大値も使えます。
 
 | 型 | キーの型 | 値の型 |
 | --- | --- | --- |
 | `HashMapInt<T>` | `int` | `T`（既定値は `int`） |
 | `HashMapll<T>` | `long long` | `T`（既定値は `long long`） |
-| `HashMap<Key, T>` | 64 bit 以下の整数型 `Key` | `T` |
+| `HashMap<Key, T>` | $64$ bit 以下の整数型 `Key` | `T` |
 
 実行ごとにシードを変え、キーに加えてから SplitMix64 の混合処理を行います。あらかじめ用意された入力で衝突が特定の位置に集中しにくくなります。最悪計算量の保証が必要な場合は `std::map` を使ってください。
 
 以下では要素数を $N$、表のスロット数を $B$ とします。値の構築、コピー、移動、破棄は定数時間とし、期待計算量はハッシュ値が独立かつ一様に分布すると仮定したものです。
 
-## コンストラクタ、reserve
+## コンストラクタ、reserve(count)
 
 ```cpp
 HashMap<Key, T> m(int count = 0)
 void m.reserve(int count)
 ```
 
-空の表を作ります。`count` は再配置せずに格納したいキーの個数です。個数の上限が分かるときは先に指定すると、途中の再配置を省けます。`reserve` は表を縮小しません。
+空の表を作ります。`count` は再配置せずに格納したいキーの個数です。個数の上限が分かるときは先に指定すると、途中の再配置を省けます。`reserve(count)` は表を縮小しません。
 
-スロット数は 8 以上の 2 のべき乗で、負荷率が 1/2 を超える前に表を拡張します。例えば 20 万要素を予約すると 524288 スロットを確保します。1 スロットは `std::optional<std::pair<const Key, T>>` です。値が大きいときは、表には添字だけを入れ、値を別の配列に持つとメモリを節約できます。
+スロット数は $8$ 以上の $2$ のべき乗で、負荷率が $1/2$ を超える前に表を拡張します。例えば $20$ 万要素を予約すると $524288$ スロットを確保します。$1$ スロットは `std::optional<std::pair<const Key, T>>` です。値が大きいときは、表には添字だけを入れ、値を別の配列に持つとメモリを節約できます。
 
 **制約**
 
@@ -34,9 +34,9 @@ void m.reserve(int count)
 **計算量**
 
 - 構築は $\Theta(B)$ 時間、$\Theta(B)$ 空間
-- `reserve` は拡張後のスロット数を $B'$ として expected $O(B')$ 時間。拡張しない場合は $\Theta(1)$ 時間
+- `reserve(count)` は拡張後のスロット数を $B'$ として expected $O(B')$ 時間。拡張しない場合は $\Theta(1)$ 時間
 
-## 検索
+## contains(key), count(key), find(key), get(key, fallback)
 
 ```cpp
 bool m.contains(Key key)
@@ -45,13 +45,15 @@ iterator m.find(Key key)
 T m.get(Key key, T fallback = T())
 ```
 
-いずれもキーを追加しません。`contains` はキーの有無、`count` は 0 または 1 を返します。`find` は該当要素のイテレータを返し、見つからなければ `end()` を返します。`get` は値のコピーを返し、見つからなければ `fallback` を返します。
+キーを追加せずに、キーの有無や対応する値を調べます。
+
+`contains(key)` はキーの有無、`count(key)` は $0$ または $1$ を返します。`find(key)` は該当要素のイテレータを返し、見つからなければ `end()` を返します。`get(key, fallback)` は値のコピーを返し、見つからなければ `fallback` を返します。
 
 **計算量**
 
 - expected $O(1)$ 時間、最悪 $O(N)$ 時間
 
-## 挿入、更新、削除
+## `m[key]`、insert(x), `try_emplace(key, args...)`, insert_or_assign(key, value), erase(key)
 
 ```cpp
 T& m[key]
@@ -61,22 +63,29 @@ std::pair<iterator, bool> m.insert_or_assign(Key key, T value)
 bool m.erase(Key key)
 ```
 
+キーを指定して要素を追加・更新・削除します。
+
 `m[key]` は値への参照を返します。キーがなければ値を `T()` で初期化して追加します。
 
-`insert({key, value})` と `try_emplace` はキーがないときだけ挿入します。`try_emplace` は引数から値を構築します。`insert_or_assign` は既存の値も上書きします。いずれも対象のイテレータと新規挿入かどうかを返します。
+`insert({key, value})` と `try_emplace(key, args...)` はキーがないときだけ挿入します。`try_emplace(key, args...)` は引数から値を構築します。`insert_or_assign(key, value)` は既存の値も上書きします。いずれも対象のイテレータと新規挿入かどうかを返します。
 
-`erase` はキーを削除できたときに `true` を返します。削除した場所を通って探索される要素を前に詰めます。
+`erase(key)` はキーを削除できたときに `true` を返します。削除した場所を通って探索される要素を前に詰めます。
 
 **計算量**
 
 - 挿入と更新は amortized expected $O(1)$ 時間
 - 削除は expected $O(1)$ 時間、最悪 $O(N)$ 時間
 
-## サイズ、全走査、初期化
+## size(), empty(), begin(), end(), clear()
 
-`size()` と `empty()` は $\Theta(1)$ 時間です。`begin()` と `end()` を使って全要素を走査できます。順序は実行ごとに変わり得ます。`clear()` は領域を保持したまま空にします。全走査と `clear()` は $\Theta(B)$ 時間です。
+`size()` は要素数、`empty()` は表が空かどうかを返します。`begin()` と `end()` で全要素を走査できます。`clear()` は領域を保持したまま表を空にします。
 
-表の拡張と `clear()` で全イテレータと参照が無効になります。`erase` では削除・移動した要素のイテレータと参照が無効になります。
+走査順は実行ごとに変わり得ます。表の拡張と `clear()` で全イテレータと参照が無効になります。`erase(key)` では削除・移動した要素のイテレータと参照が無効になります。
+
+**計算量**
+
+- `size()` と `empty()` は $\Theta(1)$ 時間
+- 全走査と `clear()` は $\Theta(B)$ 時間
 
 ## 使用例
 

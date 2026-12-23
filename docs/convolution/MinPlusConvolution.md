@@ -5,25 +5,25 @@ documentation_of: //src/convolution/MinPlusConvolution.hpp
 
 $c_k = \min_{i+j=k}(a_i+b_j)$ を返します。どちらかが空なら空列を返します。`a` と `b` の長さをそれぞれ $N,M$ とします。
 
-## min_plus_convolution
+## min_plus_convolution(a, b)
 
 ```cpp
 std::vector<T> min_plus_convolution(const std::vector<T>& a, const std::vector<T>& b)
 ```
 
-第 2 引数が凸である場合に使います。
+第 $2$ 引数が凸である場合に使います。
 
 **制約**
 
-- $0 \le N,M$
-- `min_plus_convolution` では $b$ の隣接差が広義単調増加
+- $0 \le N,M \le 10^8$
+- `min_plus_convolution(a, b)` では $b$ の隣接差が広義単調増加
 - 各和 $a_i+b_j$ が `T` に収まる
 
 **計算量**
 
-- 両方とも空でないとき $O((N+M)\log(N+M))$ 時間、出力を含めて $\Theta(N+M)$ 空間
+- $O((N+M)\log(N+M))$ 時間、出力を含めて $\Theta(N+M)$ 空間
 
-## min_plus_convolution_concave
+## min_plus_convolution_concave(a, b)
 
 ```cpp
 std::vector<T> min_plus_convolution_concave(const std::vector<T>& a, const std::vector<T>& b)
@@ -34,12 +34,12 @@ std::vector<T> min_plus_convolution_concave(const std::vector<T>& a, const std::
 **制約**
 
 - $0 \le N,M \le 10^8$
-- `min_plus_convolution_concave` では $a,b$ の隣接差がともに広義単調減少
+- `min_plus_convolution_concave(a, b)` では $a,b$ の隣接差がともに広義単調減少
 - 各和 $a_i+b_j$ が `T` に収まる
 
 **計算量**
 
-- 両方とも空でないとき、時間・空間ともに $\Theta(N+M)$
+- 時間・空間ともに $\Theta(N+M)$
 
 ## 使用例
 

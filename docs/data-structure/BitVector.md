@@ -11,7 +11,7 @@ documentation_of: //src/data-structure/BitVector.hpp
 BitVector bv(int N = 0)
 ```
 
-全ビットを 0 に初期化します。
+全ビットを $0$ に初期化します。
 
 **制約**
 
@@ -21,14 +21,14 @@ BitVector bv(int N = 0)
 
 - 時間・空間ともに $\Theta(N)$
 
-## set, get
+## set(i, b), get(i)
 
 ```cpp
 void bv.set(int i, bool b = true)
 bool bv.get(int i)
 ```
 
-`set` は位置 $i$ を $b$ に変更し、`get` は現在のビットを返します。
+`set(i, b)` は位置 $i$ を $b$ に変更し、`get(i)` は現在のビットを返します。
 
 **制約**
 
@@ -38,37 +38,39 @@ bool bv.get(int i)
 
 - $\Theta(1)$ 時間
 
-## build
+## build()
 
 ```cpp
 void bv.build()
 ```
 
-現在のビット列に対して `rank` と `select` を使えるようにします。
+現在のビット列に対して `rank(r, b)` と `select(k, b)` を使えるようにします。
 
 **計算量**
 
 - $\Theta(N)$ 時間
 
-## rank, select
+## rank(r, b), select(k, b)
 
 ```cpp
 int bv.rank(int r, bool b = true)
 int bv.select(int k, bool b = true)
 ```
 
-`rank` は $[0,r)$ で $b$ に等しいビットの個数を返します。`select` は左から 0 始まりで $k$ 番目の $b$ の位置を返し、存在しなければ $N$ を返します。
+`rank(r, b)` は $[0,r)$ で $b$ に等しいビットの個数を返します。`select(k, b)` は左から $k$ 番目（0-indexed）の $b$ の位置を返し、存在しなければ $N$ を返します。
+
+`rank(r)` と `select(k)` はそれぞれ `rank(r, true)`、`select(k, true)` と同じです。
 
 **制約**
 
-- `rank` では $0 \le r \le N$
-- `select` では $0 \le k$
+- `rank(r, b)` では $0 \le r \le N$
+- `select(k, b)` では $0 \le k$
 - 最後の更新後に `build()` を実行済み
 
 **計算量**
 
-- `rank` は $\Theta(1)$ 時間
-- `select` は $\Theta(\log N)$ 時間
+- `rank(r, b)` は $\Theta(1)$ 時間
+- `select(k, b)` は $\Theta(\log N)$ 時間
 
 ## 使用例
 

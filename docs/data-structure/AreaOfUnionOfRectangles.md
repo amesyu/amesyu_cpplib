@@ -5,13 +5,13 @@ documentation_of: //src/data-structure/AreaOfUnionOfRectangles.hpp
 
 `AreaOfUnionOfRectangles<T> a` で長方形の和集合の面積を求めます。
 
-## add
+## add(l, d, r, u)
 
 ```cpp
 void a.add(T l, T d, T r, T u)
 ```
 
-左下が $(l,d)$、右上が $(r,u)$ の長方形を登録します。幅または高さが 0 なら無視します。
+左下が $(l,d)$、右上が $(r,u)$ の長方形を登録します。幅または高さが $0$ なら無視します。
 
 **制約**
 
@@ -21,7 +21,7 @@ void a.add(T l, T d, T r, T u)
 
 - amortized $\Theta(1)$ 時間
 
-## run
+## run()
 
 ```cpp
 T a.run()
@@ -31,13 +31,14 @@ T a.run()
 
 **制約**
 
+- 長方形数は $0 \le N \le 10^8$
 - 長さ・面積とその計算途中の値が `T` に収まる
 
 **計算量**
 
 - 長方形数 $N$ に対して $\Theta(N\log N)$ 時間、$\Theta(N)$ 空間
 
-## IntervalUnion
+## IntervalUnion(x), add_interval(l, r), rem_interval(l, r), count_cover()
 
 ```cpp
 IntervalUnion<T> s(std::vector<T> x)
@@ -51,6 +52,7 @@ T s.count_cover()
 **制約**
 
 - $l \le r$
+- 端点数は $0 \le M \le 10^8$
 - 両端点が登録済み
 - 削除後も各地点の被覆数が非負
 
@@ -58,7 +60,7 @@ T s.count_cover()
 
 - 端点数を $M$ として、構築は $\Theta(M \log M)$ 時間
 - 区間の追加・削除は $\Theta(\log M)$ 時間
-- `count_cover` は $\Theta(1)$ 時間
+- `count_cover()` は $\Theta(1)$ 時間
 
 ## 使用例
 

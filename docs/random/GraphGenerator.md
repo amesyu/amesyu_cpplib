@@ -5,7 +5,7 @@ documentation_of: //src/random/GraphGenerator.hpp
 
 多重辺と自己ループのないグラフの辺リスト `Edges` を返します。頂点数を $N$、辺数を $M$ とします。
 
-計算量は一様乱数の生成 1 回を定数時間として示します。
+計算量は一様乱数の生成 $1$ 回を定数時間として示します。
 
 ## コンストラクタ
 
@@ -19,27 +19,27 @@ GraphGenerator gen(std::uint64_t seed = 88172645463325252ULL)
 
 - $1 \le \mathrm{seed}$
 
-## random, dag
+## random(N, M), dag(N, M)
 
 ```cpp
 Edges gen.random(int N, int M)
 Edges gen.dag(int N, int M)
 ```
 
-`random` は無向グラフ、`dag` は有向非巡回グラフを生成します。
+`random(N, M)` は無向グラフ、`dag(N, M)` は有向非巡回グラフを生成します。
 
 **制約**
 
-- `random` では $0 \le N$
-- `dag` では $0 \le N \le 10^8$
-- $0 \le M \le \frac{N(N-1)}{2}$
+- `random(N, M)` では $0 \le N$
+- `dag(N, M)` では $0 \le N \le 10^8$
+- $0 \le M \le \min(10^8,N(N-1)/2)$
 
 **計算量**
 
-- `random` は expected $\Theta(M\log N)$ 時間
-- `dag` は expected $\Theta(N+M\log N)$ 時間
+- `random(N, M)` は expected $\Theta(M\log N)$ 時間
+- `dag(N, M)` は expected $\Theta(N+M\log N)$ 時間
 
-## bipartite
+## bipartite(L, R, M)
 
 ```cpp
 Edges gen.bipartite(int L, int R, int M)
@@ -57,7 +57,7 @@ Edges gen.bipartite(int L, int R, int M)
 
 - expected $\Theta(M)$ 時間
 
-## planar
+## planar(N, M)
 
 ```cpp
 Edges gen.planar(int N, int M)
@@ -69,23 +69,23 @@ Edges gen.planar(int N, int M)
 
 - $0 \le N \le 10^8$
 - $0 \le M \le \frac{N(N-1)}{2}$（$0 \le N \le 2$）
-- $0 \le M \le 3N-6$（$3 \le N$）
+- $0 \le M \le \min(10^8,3N-6)$（$3 \le N$）
 
 **計算量**
 
 - $\Theta(N)$ 時間
 
-## tree
+## tree(N)
 
 ```cpp
 Edges gen.tree(int N)
 ```
 
-[TreeGenerator](TreeGenerator.hpp.html) の `random` でラベル付き木を生成します。
+[TreeGenerator](TreeGenerator.hpp.html) の `random(N)` でラベル付き木を生成します。
 
 **制約**
 
-- $1 \le N$
+- $1 \le N \le 10^8$
 
 **計算量**
 

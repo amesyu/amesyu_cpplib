@@ -3,7 +3,7 @@ title: "StaticTopTree"
 documentation_of: //src/tree/StaticTopTree.hpp
 ---
 
-木の構造を固定し、頂点の値を変更しながら木 DP を計算します。DP の各演算 1 回の時間の上限を $C$ とします。
+木の構造を固定し、頂点の値を変更しながら木 DP を計算します。DP の各演算 $1$ 回の時間の上限を $C$ とします。
 
 ## コンストラクタ
 
@@ -11,21 +11,21 @@ documentation_of: //src/tree/StaticTopTree.hpp
 StaticTopTree<DP> t(const G& g, DP dp, int root = 0)
 ```
 
-`vertex` と `add_vertex` で頂点を Path にし、`add_edge` で枝の情報 Point に変換します。`rake` は兄弟を可換かつ結合的に併合し、`compress` はパスを上から下の順に結合します。
+`vertex(v)` と `add_vertex(v, x)` で頂点を Path にし、`add_edge(p)` で枝の情報 Point に変換します。`rake(x, y)` は兄弟を可換かつ結合的に併合し、`compress(x, y)` はパスを上から下の順に結合します。
 
 **制約**
 
-- $1 \le N$
+- $1 \le N \le 10^8$
 - $0 \le \mathrm{root} < N$
-- 入力は頂点番号が $0$ から $N-1$ までの木
-- `rake` は結合則と交換則を満たす
-- `compress` は結合則を満たす
+- 入力は頂点番号が 0-indexed の木
+- `rake(x, y)` は結合則と交換則を満たす
+- `compress(x, y)` は結合則を満たす
 
 **計算量**
 
 - $O(N\log N+CN)$ 時間、$\Theta(N)$ 空間
 
-## update
+## update(v)
 
 ```cpp
 void t.update(int v)
@@ -41,7 +41,7 @@ void t.update(int v)
 
 - $O(C\log N)$ 時間
 
-## all_prod
+## all_prod()
 
 ```cpp
 const Path& t.all_prod()

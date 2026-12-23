@@ -17,20 +17,20 @@ EulerTour t(const G& g, int root = 0)
 
 - $1 \le N \le 10^8$
 - $0 \le \mathrm{root} < N$
-- 入力は頂点番号が $0$ から $N-1$ までの木
+- 入力は頂点番号が 0-indexed の木
 
 **計算量**
 
 - 時間・空間ともに $\Theta(N)$
 
-## idx, is_ancestor
+## idx(v), is_ancestor(u, v)
 
 ```cpp
 std::pair<int, int> t.idx(int v)
 bool t.is_ancestor(int u, int v)
 ```
 
-`idx` は部分木の半開区間 `[in[v], out[v])` を返します。$u$ が $v$ の祖先のとき `is_ancestor(u, v) = true` です。$u=v$ も含みます。
+`idx(v)` は部分木の半開区間 `[in[v], out[v])` を返します。$u$ が $v$ の祖先のとき `is_ancestor(u, v) = true` です。$u=v$ も含みます。
 
 **制約**
 

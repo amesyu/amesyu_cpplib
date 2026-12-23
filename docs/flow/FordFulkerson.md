@@ -11,7 +11,7 @@ documentation_of: //src/flow/FordFulkerson.hpp
 FordFulkerson<Cap> g(int V)
 ```
 
-頂点数 $V$、辺数 0 の有向グラフを作ります。
+頂点数 $V$、辺数 $0$ の有向グラフを作ります。
 
 **制約**
 
@@ -22,13 +22,13 @@ FordFulkerson<Cap> g(int V)
 
 - $\Theta(V)$ 時間
 
-## add_edge
+## add_edge(u, v, cap)
 
 ```cpp
 int g.add_edge(int u, int v, Cap cap)
 ```
 
-頂点 $u$ から $v$ に容量 `cap` の辺を追加し、0 始まりの辺番号を返します。
+頂点 $u$ から $v$ に容量 `cap` の辺を追加し、0-indexed の辺番号を返します。
 
 **制約**
 
@@ -40,7 +40,7 @@ int g.add_edge(int u, int v, Cap cap)
 
 - amortized $\Theta(1)$ 時間
 
-## flow
+## flow(s, t), flow(s, t, limit)
 
 ```cpp
 Cap g.flow(int s, int t)
@@ -60,24 +60,24 @@ Cap g.flow(int s, int t, Cap limit)
 
 - 追加流量 $F$ に対し $O(F(V+E))$ 時間
 
-## get_edge, edges
+## get_edge(i), edges()
 
 ```cpp
 edge g.get_edge(int i)
 std::vector<edge> g.edges()
 ```
 
-`get_edge` は辺番号 $i$ の情報を、`edges` は全辺の情報を追加順に返します。容量と現在の流量を参照できます。
+`get_edge(i)` は辺番号 $i$ の情報を、`edges()` は全辺の情報を追加順に返します。容量と現在の流量を参照できます。
 
 **制約**
 
-- `get_edge` では $0 \le i < E$
+- `get_edge(i)` では $0 \le i < E$
 
 **計算量**
 
-- `get_edge` は $\Theta(1)$ 時間、`edges` は $\Theta(E)$ 時間
+- `get_edge(i)` は $\Theta(1)$ 時間、`edges()` は $\Theta(E)$ 時間
 
-## change_edge
+## change_edge(i, cap, flow)
 
 ```cpp
 void g.change_edge(int i, Cap cap, Cap flow)
@@ -88,14 +88,14 @@ void g.change_edge(int i, Cap cap, Cap flow)
 **制約**
 
 - $0 \le i < E$
-- `change_edge` では $0 \le \mathrm{flow} \le \mathrm{cap}$
+- `change_edge(i, cap, flow)` では $0 \le \mathrm{flow} \le \mathrm{cap}$
 - 最大流計算を続ける場合は流量保存則を満たす
 
 **計算量**
 
 - $\Theta(1)$ 時間
 
-## min_cut
+## min_cut(s)
 
 ```cpp
 std::vector<bool> g.min_cut(int s)

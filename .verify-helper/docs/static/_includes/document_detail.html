@@ -1,0 +1,10 @@
+{% comment %}制約の後に計算量がある場合だけ、順序を入れ替える。{% endcomment %}
+{% assign blocks = include.text | split: constraints %}
+{% assign costs = blocks[1] | split: complexity %}
+{% if blocks.size == 2 and costs.size == 2 %}
+    {{ blocks.first }}
+    {{ complexity }}{{ costs.last }}
+    {{ constraints }}{{ costs.first }}
+{% else %}
+    {{ include.text }}
+{% endif %}

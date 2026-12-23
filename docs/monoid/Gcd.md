@@ -3,7 +3,9 @@ title: "Gcd"
 documentation_of: //src/monoid/Gcd.hpp
 ---
 
-`monoid::Gcd<T>` は区間の最大公約数を求めるモノイドです。型 `T` の既定値は `long long` です。非負整数を対象に `std::gcd` で最大公約数を求めます。単位元は 0 で、0 だけの区間でも結果は 0 です。
+`monoid::Gcd<T>` は区間の最大公約数を求めるモノイドです。型 `T` の既定値は `long long` です。
+
+`M = monoid::Gcd<T>` とします。`M::op(a, b)` は非負整数 $a,b$ の最大公約数を `std::gcd(a, b)` で求めます。`M::e()` は $0$ を返します。$0$ だけの区間でも結果は $0$ です。
 
 **制約**
 
@@ -12,7 +14,8 @@ documentation_of: //src/monoid/Gcd.hpp
 
 **計算量**
 
-- 入力値の上限を $M$ として `op` は $O(\log M)$ 時間
+- 入力値の上限を $V$ として `M::op(a, b)` は $O(\log V)$ 時間
+- `M::e()` は $O(1)$ 時間
 
 ## 使用例
 

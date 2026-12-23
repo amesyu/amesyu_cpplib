@@ -3,9 +3,9 @@ title: "Eratosthenes"
 documentation_of: //src/math/Eratosthenes.hpp
 ---
 
-エラトステネスの篩で素数を列挙します。最小素因数も必要なら `Eratosthenes`、素数列だけなら `enumerate_primes`、大きな整数の近くの狭い区間だけを調べるなら [SegmentedSieve](SegmentedSieve.hpp.html) を使えます。
+エラトステネスの篩で素数を列挙します。最小素因数も必要なら `Eratosthenes`、素数列だけなら `enumerate_primes(N)`、大きな整数の近くの狭い区間だけを調べるなら [SegmentedSieve](SegmentedSieve.hpp.html) を使えます。
 
-## enumerate_primes
+## enumerate_primes(N)
 
 ```cpp
 std::vector<int> enumerate_primes(int N)
@@ -15,7 +15,7 @@ $N$ 以下の素数を昇順に返します。$N < 2$ なら空列です。奇�
 
 **制約**
 
-- $0 \le N \le 2^{31}-1$
+- $0 \le N \le 10^8$
 
 **計算量**
 
@@ -37,7 +37,7 @@ $N$ 以下の最小素因数を前計算します。
 
 - $\Theta(N\log\log N)$ 時間、$\Theta(N)$ 空間
 
-## isPrime, min_factor, primes
+## isPrime(x), min_factor(x), primes()
 
 ```cpp
 bool sieve.isPrime(int x)
@@ -45,18 +45,18 @@ int sieve.min_factor(int x)
 const std::vector<int>& sieve.primes()
 ```
 
-`isPrime` は $x$ が素数かを、`min_factor` は $x$ の最小素因数を返します。`primes` は $N$ 以下の素数の昇順列を参照で返します。
+`isPrime(x)` は $x$ が素数かを、`min_factor(x)` は $x$ の最小素因数を返します。`primes()` は $N$ 以下の素数の昇順列を参照で返します。
 
 **制約**
 
-- `isPrime` では $0 \le x \le N$
-- `min_factor` では $2 \le x \le N$
+- `isPrime(x)` では $0 \le x \le N$
+- `min_factor(x)` では $2 \le x \le N$
 
 **計算量**
 
 - $\Theta(1)$ 時間
 
-## get
+## get(x)
 
 ```cpp
 std::vector<int> sieve.get(int x)

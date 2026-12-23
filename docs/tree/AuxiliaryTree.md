@@ -15,25 +15,25 @@ AuxiliaryTree t(const Tree& g, int root = 0)
 
 **制約**
 
-- $1 \le N$
+- $1 \le N \le 5\times 10^6$
 - $0 \le \mathrm{root} < N$
-- 入力は頂点番号が $0$ から $N-1$ までの木
+- 入力は頂点番号が 0-indexed の木
 
 **計算量**
 
 - 時間・空間ともに $\Theta(N\log N)$
 
-## build
+## build(vertices)
 
 ```cpp
 Result t.build(std::vector<int> vertices)
 ```
 
-`build(vertices)` は指定頂点と必要な最小共通祖先を含む補助木を作ります。`vertices[i]` は元の頂点番号、`parent[i]` は補助木での親の添字、`distance[i]` は親までの辺数です。根の親は -1 です。
+`build(vertices)` は指定頂点と必要な最小共通祖先を含む補助木を作ります。`vertices[i]` は元の頂点番号、`parent[i]` は補助木での親の添字、`distance[i]` は親までの辺数です。根の親は $-1$ です。
 
 **制約**
 
-- 指定する頂点数は $0 \le K$
+- 指定する頂点数は $0 \le K \le 10^8$
 - 各頂点番号は $0 \le v < N$
 
 **計算量**

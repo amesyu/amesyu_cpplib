@@ -3,7 +3,7 @@ title: "ConvexHull"
 documentation_of: //src/geometry/ConvexHull.hpp
 ---
 
-## convex_hull, graham_scan
+## convex_hull(p, keep_collinear), graham_scan(p)
 
 ```cpp
 Polygon convex_hull(Polygon p, bool keep_collinear = false)
@@ -14,12 +14,12 @@ Polygon graham_scan(Polygon p)
 
 **制約**
 
-- 点数は $0 \le N$
+- 点数は $0 \le N \le 10^8$
 - 空の点列や重複点を許す
 
 **計算量**
 
-- 点数を $N$ として、`convex_hull` と `graham_scan` はともに $\Theta(N \log N)$ 時間、$\Theta(N)$ 空間
+- 点数を $N$ として、`convex_hull(p, keep_collinear)` と `graham_scan(p)` はともに $\Theta(N \log N)$ 時間、$\Theta(N)$ 空間
 
 ## 使用例
 

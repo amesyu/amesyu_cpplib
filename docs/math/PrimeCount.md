@@ -3,17 +3,17 @@ title: "PrimeCount"
 documentation_of: //src/math/PrimeCount.hpp
 ---
 
-## prime_count
+## prime_count(N)
 
 ```cpp
 long long prime_count(long long N)
 ```
 
-$N$ 以下の素数の個数 $\pi(N)$ を返します。$N < 2$ の場合は 0 を返します。
+$N$ 以下の素数の個数 $\pi(N)$ を返します。$N < 2$ の場合は $0$ を返します。
 
 **制約**
 
-- $0 \le N$
+- $0 \le N \le 10^{16}$
 
 **計算量**
 

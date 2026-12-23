@@ -3,7 +3,7 @@ title: "CountPointsInTriangles"
 documentation_of: //src/geometry/CountPointsInTriangles.hpp
 ---
 
-頂点候補 `a` から選んだ 3 点が作る三角形に、点列 `b` の点がいくつ含まれるかを求めます。
+頂点候補 `a` から選んだ $3$ 点が作る三角形に、点列 `b` の点がいくつ含まれるかを求めます。
 
 ## コンストラクタ
 
@@ -15,27 +15,26 @@ CountPointsInTriangles counter(const std::vector<Point>& a, std::vector<Point> b
 
 **制約**
 
-- `a` と `b` の長さはそれぞれ $0 \le N,M$
+- 頂点候補 `a` の長さは $0 \le N \le 10^4$
+- 数える点の列 `b` の長さは $0 \le M \le 10^8$
 - 座標と外積を正確に表現できる
 
 **計算量**
 
-- $1 \le N$、$2 \le M$ の場合は $O(N(N+M)\log M)$ 時間
-- $1 \le N$、$M \le 1$ の場合は $\Theta(N^2)$ 時間
-- $N=0$ の場合は $\Theta(M\log M)$ 時間
+- $O(N(N+M)\log M)$ 時間
 - $\Theta(N^2+M)$ 空間
 
-## query
+## query(i, j, k, include_boundary)
 
 ```cpp
 int counter.query(int i, int j, int k, bool include_boundary = false)
 ```
 
-`counter.query(i, j, k, include_boundary = false)` は `a[i], a[j], a[k]` を頂点とする三角形に含まれる `b` の点数を返します。添字は 0 始まりで、頂点の順序は任意です。同じ座標に複数の点があれば、それぞれを数えます。
+`counter.query(i, j, k, include_boundary = false)` は `a[i], a[j], a[k]` を頂点とする三角形に含まれる `b` の点数を返します。添字は 0-indexed で、頂点の順序は任意です。同じ座標に複数の点があれば、それぞれを数えます。
 
-| 第 4 引数 | 三角形 | 3 頂点が一直線上 | 3 頂点がすべて同じ |
+| 第 $4$ 引数 | 三角形 | $3$ 頂点が一直線上 | $3$ 頂点がすべて同じ |
 | --- | --- | --- | --- |
-| `false`（既定） | 内部のみ | 0 | 0 |
+| `false`（既定） | 内部のみ | $0$ | $0$ |
 | `true` | 内部、辺上、頂点上 | 両端を含む線分上 | その座標と一致する点 |
 
 **制約**

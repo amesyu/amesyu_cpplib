@@ -3,7 +3,7 @@ title: "RangeMinMax"
 documentation_of: //src/monoid/RangeMinMax.hpp
 ---
 
-`lazy_segtree<M>` と `persistent_lazy_segtree<M>` の両方で使えます。名前空間は `monoid` で、`T` の既定値は `long long` です。
+区間更新と区間の最小値と最大値の取得に使うモノイドです。下表の型を `M` として、`lazy_segtree<M>` と `persistent_lazy_segtree<M>` の両方で使えます。名前空間は `monoid` で、`T` の既定値は `long long` です。
 
 | 型 | `apply(l, r, f)` による各要素 $x$ の更新 |
 | --- | --- |
@@ -18,6 +18,10 @@ documentation_of: //src/monoid/RangeMinMax.hpp
 共通の `RangeMinMax<T>::S` は `{min, max}` を保持します。`{x}` で最小値と最大値がともに $x$ の葉になります。`prod(l, r)` の結果は `.min`、`.max` で読み出します。空区間では `prod(l, r).empty() = true` です。ゼロ列を作るには `std::vector<M::S>(N, M::S{0})` を渡します。長さだけを渡すと各葉は空になります。
 
 chmin・chmax 後の区間和には、最大値の個数など追加の情報を使う Segment Tree Beats が必要になる場合があります。このヘッダで取得できるのは最小値と最大値です。
+
+**計算量**
+
+- `T` の演算とコピーが定数時間なら、[`monoid::LazyMonoid`](Monoid.hpp.html) の各オラクルは $O(1)$ 時間
 
 **制約**
 

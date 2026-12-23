@@ -3,7 +3,7 @@ title: "Inversion"
 documentation_of: //src/technique/Inversion.hpp
 ---
 
-## inversion
+## inversion(a)
 
 ```cpp
 long long inversion(const S& a)
@@ -21,7 +21,7 @@ long long inversion(const char* a)
 
 **計算量**
 
-- 座標圧縮と Fenwick Tree を使い、要素の比較・コピー・移動 1 回の時間の上限を $C$ として $O(CN\log N)$ 時間
+- 座標圧縮と Fenwick Tree を使い、要素の比較・コピー・移動 $1$ 回の時間の上限を $C$ として $O(CN\log N)$ 時間
 - 各操作が定数時間の場合は $O(N\log N)$ 時間
 - $O(N)$ 追加空間
 

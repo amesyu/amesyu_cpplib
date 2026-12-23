@@ -21,29 +21,30 @@ BipartiteMatching graph(int L, int R)
 
 - 時間・空間ともに $\Theta(L)$
 
-## add_edge
+## add_edge(left, right)
 
 ```cpp
 void graph.add_edge(int left, int right)
 ```
 
-左側の頂点 `left` と右側の頂点 `right` を結ぶ辺を 1 本追加します。頂点番号は左右それぞれ 0 始まりです。多重辺を許します。
+左側の頂点 `left` と右側の頂点 `right` を結ぶ辺を $1$ 本追加します。頂点番号は左右それぞれ 0-indexed です。多重辺を許します。
 
 **制約**
 
 - $0 \le \mathrm{left} < L$、$0 \le \mathrm{right} < R$
+- 追加後の辺数は $1 \le M \le 10^8$
 
 **計算量**
 
 - amortized $\Theta(1)$ 時間
 
-## solve
+## solve()
 
 ```cpp
 std::vector<std::pair<int, int>> graph.solve() const
 ```
 
-最大マッチングを 1 つ求め、選んだ辺 `{left, right}` を左側の頂点番号の昇順に並べて返します。辺を追加して再度呼び出すと、最初から計算します。
+最大マッチングを $1$ つ求め、選んだ辺 `{left, right}` を左側の頂点番号の昇順に並べて返します。辺を追加して再度呼び出すと、最初から計算します。
 
 **計算量**
 

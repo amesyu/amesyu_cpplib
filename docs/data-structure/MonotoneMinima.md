@@ -3,13 +3,13 @@ title: "MonotoneMinima"
 documentation_of: //src/data-structure/MonotoneMinima.hpp
 ---
 
-## monotone_minima
+## monotone_minima(H, W, better)
 
 ```cpp
 std::vector<int> monotone_minima(int H, int W, Better better)
 ```
 
-行列 $A$（$H$ 行 $W$ 列）について、各行で最小値を取る最も左の列番号を返します。$H=0$ では `better` を呼ばずに空列を返します。
+行列 $A$（$H$ 行 $W$ 列）について、各行で最小値を取る最も左の列番号を返します。$H=0$ では `better(i, j, k)` を呼ばずに空列を返します。
 
 **制約**
 
@@ -20,9 +20,7 @@ std::vector<int> monotone_minima(int H, int W, Better better)
 
 **計算量**
 
-- `better` 1 回の時間の上限を $C$ とすると、$2 \le H$ の場合は $O(H+CW\log H)$ 時間。比較が定数時間の場合は $\Theta(H+W\log H)$ 時間
-- $H=1$ の場合は比較が $W-1$ 回
-- $H=0$ の場合は $\Theta(1)$ 時間
+- `better(i, j, k)` $1$ 回の時間の上限を $C$ とすると $O(H+CW\log H)$ 時間。比較が定数時間の場合は $\Theta(H+W\log H)$ 時間
 
 ## 使用例
 

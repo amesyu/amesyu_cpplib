@@ -15,30 +15,30 @@ CompressHelper<T> c(std::vector<T> v)
 
 **制約**
 
-- 入力長は $0 \le N$
+- 入力長は $0 \le N \le 10^8$
 - 要素の大小と等値を比較できる
 
 **計算量**
 
 - $O(CN\log N)$ 時間。比較と等値判定が定数時間の場合は $\Theta(N\log N)$ 時間
 
-## get, teg
+## get(x), teg(k)
 
 ```cpp
 int c.get(const T& x)
 T c.teg(int k)
 ```
 
-`get` は $x$ 以上の最初の値の添字を、存在しなければ $M$ を返します。`teg` は添字 $k$ に対応する元の値を返します。
+`get(x)` は $x$ 以上の最初の値の添字を、存在しなければ $M$ を返します。`teg(k)` は添字 $k$ に対応する元の値を返します。
 
 **制約**
 
-- `teg` では $0 \le k < M$
+- `teg(k)` では $0 \le k < M$
 
 **計算量**
 
-- `get` は $O(C\log M)$ 時間。比較が定数時間の場合は $\Theta(\log M)$ 時間
-- `teg` は $\Theta(1)$ 時間
+- `get(x)` は $O(C\log M)$ 時間。比較が定数時間の場合は $\Theta(\log M)$ 時間
+- `teg(k)` は $\Theta(1)$ 時間
 
 ## 使用例
 

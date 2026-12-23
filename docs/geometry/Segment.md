@@ -5,14 +5,14 @@ documentation_of: //src/geometry/Segment.hpp
 
 `Segment{a, b}` は両端を含む線分です。
 
-## contains, distance
+## contains(p), distance(s, p)
 
 ```cpp
 bool s.contains(Point p)
 Real distance(Segment s, Point p)
 ```
 
-`contains` は点が線分上にあるかどうかを、`distance` は線分と点の最短距離を返します。線分どうしの最短距離を求める関数は [Intersection](Intersection.hpp.html) で定義しています。
+`contains(p)` は点が線分上にあるかどうかを、`distance(s, p)` は線分と点の最短距離を返します。線分どうしの最短距離を求める関数は [Intersection](Intersection.hpp.html) で定義しています。
 
 ## 使用例
 

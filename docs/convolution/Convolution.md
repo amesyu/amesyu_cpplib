@@ -3,7 +3,7 @@ title: "Convolution"
 documentation_of: //src/convolution/Convolution.hpp
 ---
 
-## convolution
+## convolution(a, b)
 
 ```cpp
 std::vector<Mint> convolution(std::vector<Mint> a, std::vector<Mint> b)
@@ -17,7 +17,8 @@ std::vector<Mint> convolution(std::vector<Mint> a, std::vector<Mint> b)
 
 **制約**
 
-- $0 \le N,M$
+- $0 \le N,M \le 10^8$
+- 両方とも空でない場合は $L \le 10^8$
 - `Mint` は法 $P$ の剰余型
 - $1 \le P$
 - $P$ は素数（$33 \le \min(N,M)$ の場合）
@@ -25,9 +26,8 @@ std::vector<Mint> convolution(std::vector<Mint> a, std::vector<Mint> b)
 
 **計算量**
 
-- $1 \le \min(N,M) \le 32$ の場合は $\Theta(NM)$ 時間
-- $33 \le \min(N,M)$ の場合は $\Theta(L\log L)$ 時間
-- 両方とも空でない場合は出力を含めて $\Theta(L)$ 空間
+- $\Theta(L\log L)$ 時間
+- 出力を含めて $\Theta(L)$ 空間
 
 ## 使用例
 

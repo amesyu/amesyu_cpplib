@@ -9,7 +9,7 @@ documentation_of: //src/tree/CartesianTree.hpp
 CartesianTree<T> t(const std::vector<T>& v)
 ```
 
-空でない配列から最小値を根とする二分木を作ります。通りがけ順の走査が元の配列順に一致します。`par`、`left`、`right` は親、左の子、右の子の添字で、存在しないときは -1 です。
+空でない配列から最小値を根とする二分木を作ります。通りがけ順の走査が元の配列順に一致します。`par`、`left`、`right` は親、左の子、右の子の添字で、存在しないときは $-1$ です。
 
 **制約**
 
@@ -18,7 +18,7 @@ CartesianTree<T> t(const std::vector<T>& v)
 
 **計算量**
 
-- 比較 1 回の時間の上限を $C$ として $O(CN)$ 時間
+- 比較 $1$ 回の時間の上限を $C$ として $O(CN)$ 時間
 - 比較が定数時間の場合は $\Theta(N)$ 時間
 - $\Theta(N)$ 空間
 

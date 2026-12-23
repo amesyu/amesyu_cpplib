@@ -3,13 +3,13 @@ title: "PrimitiveRoot"
 documentation_of: //src/math/PrimitiveRoot.hpp
 ---
 
-## primitive_root
+## primitive_root(P)
 
 ```cpp
 long long primitive_root(long long P)
 ```
 
-法 $P$ の原始根を 1 つ返します。
+法 $P$ の原始根を $1$ つ返します。
 
 **制約**
 

@@ -11,7 +11,7 @@ documentation_of: //src/flow/MinCostFlow.hpp
 mcf_graph<Cap, Cost> g(int V)
 ```
 
-頂点数 $V$、辺数 0 の有向グラフを作ります。
+頂点数 $V$、辺数 $0$ の有向グラフを作ります。
 
 **制約**
 
@@ -21,13 +21,13 @@ mcf_graph<Cap, Cost> g(int V)
 
 - $\Theta(V)$ 時間
 
-## add_edge
+## add_edge(u, v, cap, cost)
 
 ```cpp
 int g.add_edge(int u, int v, Cap cap, Cost cost)
 ```
 
-頂点 $u$ から $v$ に容量 `cap`、単価 `cost` の辺を追加し、0 始まりの辺番号を返します。
+頂点 $u$ から $v$ に容量 `cap`、単価 `cost` の辺を追加し、0-indexed の辺番号を返します。
 
 **制約**
 
@@ -40,7 +40,7 @@ int g.add_edge(int u, int v, Cap cap, Cost cost)
 
 - amortized $\Theta(1)$ 時間
 
-## flow, slope
+## flow(s, t), flow(s, t, limit), slope(s, t), slope(s, t, limit)
 
 ```cpp
 std::pair<Cap, Cost> g.flow(int s, int t)
@@ -49,7 +49,7 @@ std::vector<std::pair<Cap, Cost>> g.slope(int s, int t)
 std::vector<std::pair<Cap, Cost>> g.slope(int s, int t, Cap limit)
 ```
 
-`flow` は `limit` を上限に $s$ から $t$ へ流せる最大流量とその最小費用の組を返します。`slope` は流量と最小費用の折れ線の頂点列を $(0,0)$ から順に返します。上限は省略できます。
+`flow(s, t, limit)` は `limit` を上限に $s$ から $t$ へ流せる最大流量とその最小費用の組を返します。`slope(s, t, limit)` は流量と最小費用の折れ線の頂点列を $(0,0)$ から順に返します。上限は省略できます。
 
 **制約**
 
@@ -58,28 +58,28 @@ std::vector<std::pair<Cap, Cost>> g.slope(int s, int t, Cap limit)
 - 上限を指定する場合は $0 \le \mathrm{limit}$
 - 追加流量が `Cap` に収まる
 - 経路費用・ポテンシャル・総費用が `Cost` に収まる
-- 同一インスタンスで `flow` と `slope` を呼べるのは合わせて 1 回まで
+- 同一インスタンスで `flow(s, t, limit)` と `slope(s, t, limit)` を呼べるのは合わせて $1$ 回まで
 
 **計算量**
 
 - 流量を増やした回数を $K$ として $O(K(V+E\log E))$ 時間（整数容量の場合、$K$ は流量以下）
 
-## get_edge, edges
+## get_edge(i), edges()
 
 ```cpp
 edge g.get_edge(int i)
 std::vector<edge> g.edges()
 ```
 
-`get_edge` は辺番号 $i$ の情報を、`edges` は全辺の情報を追加順に返します。容量と現在の流量を参照できます。
+`get_edge(i)` は辺番号 $i$ の情報を、`edges()` は全辺の情報を追加順に返します。容量と現在の流量を参照できます。
 
 **制約**
 
-- `get_edge` では $0 \le i < E$
+- `get_edge(i)` では $0 \le i < E$
 
 **計算量**
 
-- `get_edge` は $\Theta(1)$ 時間、`edges` は $\Theta(E)$ 時間
+- `get_edge(i)` は $\Theta(1)$ 時間、`edges()` は $\Theta(E)$ 時間
 
 ## 使用例
 

@@ -3,13 +3,13 @@ title: "TernarySearch"
 documentation_of: //src/binary-search/TernarySearch.hpp
 ---
 
-## ternary_search
+## ternary_search(l, r, f, better, iterations)
 
 ```cpp
 T ternary_search(T l, T r, F f, Compare better = {}, int iterations = 100)
 ```
 
-閉区間 $[l,r]$ で `f` を最小にする点を返します。実数では近似値を返します。`std::greater<>` を渡すと最大点を探します。
+閉区間 $[l,r]$ で `f(x)` を最小にする点を返します。実数では近似値を返します。`std::greater<>` を渡すと最大点を探します。
 
 **制約**
 
@@ -20,10 +20,10 @@ T ternary_search(T l, T r, F f, Compare better = {}, int iterations = 100)
 
 **計算量**
 
-- `f` と `better` 1 回の時間の上限をそれぞれ $F,C$ とする
+- `f(x)` と `better(a, b)` $1$ 回の時間の上限をそれぞれ $F,C$ とする
 - 整数では $N=r-l+1$ として $O((F+C)\log N)$ 時間。評価と比較が定数時間の場合は $\Theta(\log N)$ 時間
 - 実数では $K=\mathrm{iterations}$ として $O((F+C)K)$ 時間。評価と比較が定数時間の場合は $\Theta(K)$ 時間
-- 1 反復あたり評価 2 回、比較 1 回
+- $1$ 反復あたり評価 $2$ 回、比較 $1$ 回
 
 ## 使用例
 

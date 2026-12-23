@@ -3,17 +3,18 @@ title: "SCC"
 documentation_of: //src/graph/SCC.hpp
 ---
 
-## StronglyConnectedComponents
+## StronglyConnectedComponents(g, comp, order)
 
 ```cpp
 int StronglyConnectedComponents(const Graph& g, std::vector<int>& comp, std::vector<int>& order)
 ```
 
-頂点数 $V$、辺数 $E$ の有向グラフを強連結成分分解します。戻り値は成分数、`comp[v]` は頂点 $v$ が属する成分番号です。成分番号は 0 始まりのトポロジカル順です。`order` は最初の DFS の帰りがけ順を逆に並べた列です。
+頂点数 $V$、辺数 $E$ の有向グラフを強連結成分分解します。戻り値は成分数、`comp[v]` は頂点 $v$ が属する成分番号です。成分番号はトポロジカル順に 0-indexed で付けます。`order` は最初の DFS の帰りがけ順を逆に並べた列です。
 
 **制約**
 
 - 頂点数は $0 \le V \le 10^8$
+- 辺数は $0 \le E \le 10^8$
 - 各辺の両端は $0 \le u,v < V$
 - `comp` と `order` には異なる配列を渡す
 

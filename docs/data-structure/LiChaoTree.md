@@ -15,21 +15,21 @@ LiChaoTree<T> tree(std::vector<T> x)
 
 **制約**
 
-- 入力座標数は $0 \le N$
+- 入力座標数は $0 \le N \le 10^8$
 - 重複を許す
 
 **計算量**
 
 - 入力座標数を $N$ として $\Theta(N\log N)$ 時間、$\Theta(N)$ 空間
 
-## add_line, add_segment
+## add_line(a, b), add_segment(l, r, a, b)
 
 ```cpp
 void tree.add_line(T a, T b)
 void tree.add_segment(T l, T r, T a, T b)
 ```
 
-直線 $y=ax+b$ を `add_line` は全域に、`add_segment` は $[l,r)$ に追加します。
+直線 $y=ax+b$ を `add_line(a, b)` は全域に、`add_segment(l, r, a, b)` は $[l,r)$ に追加します。
 
 **制約**
 
@@ -38,10 +38,10 @@ void tree.add_segment(T l, T r, T a, T b)
 
 **計算量**
 
-- `add_line` は $\Theta(\log M)$ 時間
-- `add_segment` は $O(\log^2 M)$ 時間
+- `add_line(a, b)` は $\Theta(\log M)$ 時間
+- `add_segment(l, r, a, b)` は $O(\log^2 M)$ 時間
 
-## query
+## query(x)
 
 ```cpp
 T tree.query(T x)

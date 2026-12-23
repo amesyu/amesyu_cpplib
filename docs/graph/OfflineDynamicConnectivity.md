@@ -12,7 +12,7 @@ OfflineDynamicConnectivity g(int N)
 OfflineDynamicConnectivity g(std::vector<long long> a)
 ```
 
-頂点数 $N$、辺数 0 の無向グラフを作ります。各頂点の値を第 1 形式では 0 で、第 2 形式では長さ $N$ の配列 `a` で初期化します。
+頂点数 $N$、辺数 $0$ の無向グラフを作ります。各頂点の値を第 $1$ 形式では $0$ で、第 $2$ 形式では長さ $N$ の配列 `a` で初期化します。
 
 **制約**
 
@@ -20,17 +20,17 @@ OfflineDynamicConnectivity g(std::vector<long long> a)
 
 **計算量**
 
-- 第 1 形式は時間・空間ともに $\Theta(1)$
-- 第 2 形式は $\Theta(N)$ 時間、$\Theta(N)$ 空間。配列をムーブする場合は $\Theta(1)$ 時間
+- 第 $1$ 形式は時間・空間ともに $\Theta(1)$
+- 第 $2$ 形式は $\Theta(N)$ 時間、$\Theta(N)$ 空間。配列をムーブする場合は $\Theta(1)$ 時間
 
-## link, cut
+## link(u, v), cut(u, v)
 
 ```cpp
 void g.link(int u, int v)
 void g.cut(int u, int v)
 ```
 
-`link` は辺 $(u,v)$ を 1 本追加し、`cut` は辺 $(u,v)$ を 1 本削除します。自己ループの追加と存在しない辺の削除は無視します。
+`link(u, v)` は辺 $(u,v)$ を $1$ 本追加し、`cut(u, v)` は辺 $(u,v)$ を $1$ 本削除します。自己ループの追加と存在しない辺の削除は無視します。
 
 **制約**
 
@@ -41,7 +41,7 @@ void g.cut(int u, int v)
 
 - amortized expected $O(1)$ 時間
 
-## add
+## add(v, delta)
 
 ```cpp
 void g.add(int v, long long delta)
@@ -57,7 +57,7 @@ void g.add(int v, long long delta)
 
 - amortized $\Theta(1)$ 時間
 
-## same, size, components, component_sum
+## same(u, v), size(v), components(), component_sum(v)
 
 ```cpp
 int g.same(int u, int v)
@@ -66,9 +66,9 @@ int g.components()
 int g.component_sum(int v)
 ```
 
-クエリを登録し、0 始まりのクエリ番号を返します。
+クエリを登録し、0-indexed のクエリ番号を返します。
 
-`same` の答えは $u,v$ が同じ連結成分に属するなら 1、そうでなければ 0 です。`size` と `component_sum` は $v$ の属する連結成分の頂点数と頂点和をそれぞれ求めます。`components` は連結成分の個数を求めます。
+`same(u, v)` の答えは $u,v$ が同じ連結成分に属するなら $1$、そうでなければ $0$ です。`size(v)` と `component_sum(v)` は $v$ の属する連結成分の頂点数と頂点和をそれぞれ求めます。`components()` は連結成分の個数を求めます。
 
 **制約**
 
@@ -78,7 +78,7 @@ int g.component_sum(int v)
 
 - amortized $\Theta(1)$ 時間
 
-## run
+## run()
 
 ```cpp
 std::vector<long long> g.run() const
@@ -90,7 +90,7 @@ std::vector<long long> g.run() const
 
 **制約**
 
-- 更新とクエリの合計を $Q$ として $0 \le Q \le 10^8$
+- 更新とクエリの合計を $Q$ として $0 \le Q \le 5\times 10^6$
 - セグメント木に格納する辺の延べ本数が `int` に収まる
 - 頂点の値と計算途中の和が `long long` に収まる
 

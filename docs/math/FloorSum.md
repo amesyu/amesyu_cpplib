@@ -3,7 +3,7 @@ title: "FloorSum"
 documentation_of: //src/math/FloorSum.hpp
 ---
 
-## floor_sum
+## floor_sum(N, M, a, b)
 
 ```cpp
 T floor_sum(T N, T M, T a, T b)
@@ -18,7 +18,7 @@ $\mathrm{max}(T)$ は `std::numeric_limits<T>::max()` を表します。
 - $0 \le N,a,b \le \mathrm{max}(T)$
 - $1 \le M \le \mathrm{max}(T)$
 - `T` は `bool` 以外の整数型で、最終結果が `T` に収まる
-- 64 ビット以下の整数型では、途中の $aN+b$ を符号なし 128 ビット整数で計算する。それより大きい型では、途中の積や和も `T` に収まること
+- $64$ ビット以下の整数型では、途中の $aN+b$ を符号なし $128$ ビット整数で計算する。それより大きい型では、途中の積や和も `T` に収まること
 
 **計算量**
 

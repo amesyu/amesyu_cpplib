@@ -3,9 +3,11 @@ title: "DisjointSparseTable"
 documentation_of: //src/segment-tree/DisjointSparseTable.hpp
 ---
 
-更新しない配列で `prod(l, r)` により `[l, r)` の積を取得します。結合則と単位元があれば、和のように冪等でない演算にも使えます。
+更新のない配列の区間積を前計算します。和のように冪等でない演算にも使えます。
 
-要素数を $N$、モノイド演算 1 回の時間の上限を $C$ とします。
+要素数を $N$ とします。[`monoid::Monoid`](../monoid/Monoid.hpp.html) を満たす型 `M` に、値の型 `M::S`、値を順に結合する `M::op(a, b)`、単位元を返す `M::e()` を定義します。
+
+計算量は、これら $2$ 種類のオラクルと値のコピーが定数時間で動くと仮定して示します。各オラクルに $O(f(n))$ 時間かかる場合は、記載した時間計算量の上界に $O(f(n))$ を掛けてください。
 
 ## コンストラクタ
 
@@ -18,32 +20,32 @@ DisjointSparseTable<M> t(int N)
 
 **制約**
 
-- $0 \le N$
-- `op` は結合則を満たす
-- `e()` はその単位元
+- $0 \le N \le 5\times 10^6$
+- `M::op(a, b)` は結合則を満たす
+- `M::e()` はその単位元
 
 **計算量**
 
-- $O(CN \log N)$ 時間。演算が定数時間の場合は $\Theta(N \log N)$ 時間
+- $O(N \log N)$ 時間
 - $\Theta(N \log N)$ 空間
 
-## get, prod
+## get(p), prod(l, r)
 
 ```cpp
 S t.get(int p)
 S t.prod(int l, int r)
 ```
 
-`get` は $a_p$ を、`prod` は $[l,r)$ の積を返します。空区間では `M::e()` を返します。
+`get(p)` は $a_p$ を、`prod(l, r)` は $[l,r)$ の積を返します。空区間では `M::e()` を返します。
 
 **制約**
 
-- `get` では $0 \le p < N$
-- `prod` では $0 \le l \le r \le N$
+- `get(p)` では $0 \le p < N$
+- `prod(l, r)` では $0 \le l \le r \le N$
 
 **計算量**
 
-- どちらも $O(C)$ 時間。演算が定数時間の場合は $\Theta(1)$ 時間
+- どちらも $O(1)$ 時間
 
 ## 使用例
 
