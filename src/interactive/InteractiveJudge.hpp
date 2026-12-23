@@ -5,8 +5,8 @@
 /**
  * @brief InteractiveJudge
  * @link https://github.com/amesyu/amesyu_cpplib/blob/main/src/interactive/InteractiveJudge.hpp
- * @date 2026-12-21 01:57 (JST)
- * @commit 2171c7a
+ * @date 2026-12-23 15:53 (JST)
+ * @commit af1fedc
  */
 namespace interactive {
 // int のまま return 1 と return QLE を同じラムダで使える。

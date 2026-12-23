@@ -67,7 +67,7 @@
 | PRandR | [src/graph/PRandR.hpp](src/graph/PRandR.hpp) | 2026-12-22 22:51 | [`ed64c9c`](https://github.com/amesyu/amesyu_cpplib/commit/ed64c9c86068ace7f4f21f96d09d9dc08881037f) |
 | SCC | [src/graph/SCC.hpp](src/graph/SCC.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | TwoSAT | [src/graph/TwoSAT.hpp](src/graph/TwoSAT.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
-| InteractiveJudge | [src/interactive/InteractiveJudge.hpp](src/interactive/InteractiveJudge.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
+| InteractiveJudge | [src/interactive/InteractiveJudge.hpp](src/interactive/InteractiveJudge.hpp) | 2026-12-23 15:53 | [`af1fedc`](https://github.com/amesyu/amesyu_cpplib/commit/af1fedcd8ed207ea9516fb9c546fdd2f37116f7f) |
 | BabyStepGiantStep | [src/math/BabyStepGiantStep.hpp](src/math/BabyStepGiantStep.hpp) | 2026-12-22 23:32 | [`9c1566d`](https://github.com/amesyu/amesyu_cpplib/commit/9c1566dc0e3b9e2fcf0edbeffa377509fc9100fd) |
 | Binom | [src/math/Binom.hpp](src/math/Binom.hpp) | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) |
 | BinomArbitraryMod | [src/math/BinomArbitraryMod.hpp](src/math/BinomArbitraryMod.hpp) | 2026-12-22 23:31 | [`ebec1e7`](https://github.com/amesyu/amesyu_cpplib/commit/ebec1e7a6861c8ad14b0ec071ccbb0c2f46748d7) |
@@ -1037,10 +1037,11 @@
 
 `src/interactive/InteractiveJudge.hpp`
 
-<details><summary>commit 履歴 (7)</summary>
+<details><summary>commit 履歴 (8)</summary>
 
 | 日時 | commit | message |
 | --- | --- | --- |
+| 2026-12-23 15:53 | [`af1fedc`](https://github.com/amesyu/amesyu_cpplib/commit/af1fedcd8ed207ea9516fb9c546fdd2f37116f7f) | Remove the legacy InteractiveJudge class and document run_interactive with random tests |
 | 2026-12-21 01:57 | [`2171c7a`](https://github.com/amesyu/amesyu_cpplib/commit/2171c7a0099e7805ff9169d23d0d4b45c8257b2b) | Use header names as library titles in documentation, history and TODO |
 | 2026-12-19 01:43 | [`8066aa0`](https://github.com/amesyu/amesyu_cpplib/commit/8066aa0b39a676ec3a2c33c174f44addf23765d7) | Run interactive judges and solvers over streams with stdin secrets and printable verdicts |
 | 2026-12-19 00:11 | [`e43ff2f`](https://github.com/amesyu/amesyu_cpplib/commit/e43ff2fd6282e91b1f8c1cd720a13c3c749b8212) | Connect interactive judge and solver through streams, add Rollback Mo, port Doubling to monoid types |
